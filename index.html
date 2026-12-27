@@ -1,0 +1,2280 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nortly · Reuniones B2B con IA</title>
+<meta name="claude:search" content="Web de Nortly, servicio de prospección B2B con IA que consigue reuniones con decisores y cobra solo por reunión válida. Incluye servicios (email, LinkedIn, plan mensual, implementación, mapa de mercado), garantías por escrito, análisis de mercado gratis con formulario, precios, recursos gratis, una calculadora que compara el coste con un comercial en plantilla, proceso, preguntas frecuentes y cambio de idioma entre español, inglés, francés, italiano y alemán. Estilo oscuro con metal líquido y violeta.">
+<meta name="description" content="Más reuniones con clientes potenciales. Más ventas para tu negocio. Prospección B2B con IA y revisión humana: pagas solo por reunión celebrada o con un plan mensual, sin permanencia.">
+<meta name="theme-color" content="#05060B">
+<link rel="icon" href="favicon.png">
+<link rel="preload" href="sora.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Sora";src:url("sora.woff2") format("woff2");font-weight:100 800;font-display:swap}
+:root{
+  --purple:#6945B8; --purple-2:#8A6BDA; --purple-3:#B9A4F0;
+  --silver:#BFC5D3; --space:#151827; --white:#F4F5F8;
+  --black:#05060B; --ink:#0A0C16; --line:rgba(191,197,211,.10); --line-2:rgba(191,197,211,.18);
+  --muted:#A3A9BB; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--white);font-family:'Sora',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+::selection{background:var(--purple);color:#fff}
+
+/* Grano cinematográfico y luz ambiental */
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vmax 40vmax at 15% 110%,rgba(105,69,184,.12),transparent 60%),radial-gradient(50vmax 35vmax at 95% 40%,rgba(21,24,39,.9),transparent 70%)}
+
+/* Intro: logo oficial que gotea mercurio */
+#intro{position:fixed;inset:0;z-index:100;background:var(--black);display:grid;place-items:center;transition:opacity 1s var(--ease),visibility 1s}
+#intro.gone{opacity:0;visibility:hidden}
+.intro-logo{position:relative;width:min(220px,50vw);display:grid;place-items:center}
+.intro-logo::before{content:"";position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,rgba(138,107,218,.45),rgba(105,69,184,.15) 40%,transparent 68%);animation:halo 2.6s ease-in-out infinite;filter:blur(10px)}
+.intro-logo img{position:relative;width:100%;animation:logoIn 1.2s var(--ease) both,glow 2.6s ease-in-out 1.2s infinite}
+@keyframes logoIn{from{opacity:0;transform:scale(.92);filter:blur(10px) drop-shadow(0 0 0 rgba(185,164,240,0))}to{opacity:1;transform:none;filter:blur(0) drop-shadow(0 0 18px rgba(185,164,240,.45))}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 18px rgba(185,164,240,.45)) drop-shadow(0 0 2px rgba(244,245,248,.5))}50%{filter:drop-shadow(0 0 40px rgba(138,107,218,.85)) drop-shadow(0 0 6px rgba(244,245,248,.8))}}
+@keyframes halo{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.05)}}
+
+/* Navegación */
+header{position:fixed;left:0;right:0;top:0;z-index:30;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(5,6,11,.62);backdrop-filter:blur(16px) saturate(140%);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:30px;width:auto}
+.brand .wordmark{height:20px;margin-top:2px}
+.links{display:flex;align-items:center;gap:30px}
+.links a{text-decoration:none;color:var(--muted);font-size:14px;transition:color .2s}
+.links a:hover{color:var(--white)}
+.right{display:flex;align-items:center;gap:12px}
+.lang{position:relative;display:flex}
+.lang select{appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.03) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BFC5D3' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 10px center/12px no-repeat;border:1px solid var(--line-2);border-radius:999px;color:var(--white);font:600 13px 'Sora',sans-serif;padding:0 30px 0 14px;min-height:40px;cursor:pointer}
+.lang select:focus-visible{outline:2px solid var(--purple-3);outline-offset:2px}
+.lang option{background:#151827;color:#F4F5F8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Botones */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font:600 15px 'Sora',sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .3s var(--ease),box-shadow .3s,background .3s,border-color .3s;isolation:isolate}
+.btn-primary{color:#fff;background:linear-gradient(180deg,#7A57CC,var(--purple));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 34px rgba(105,69,184,.38)}
+.btn-primary::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);background-size:250% 100%;background-position:120% 0;transition:background-position .9s var(--ease);z-index:-1}
+.btn-primary:hover::after{background-position:-20% 0}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 16px 44px rgba(105,69,184,.55)}
+.btn-ghost{color:var(--white);border-color:var(--line-2);background:rgba(255,255,255,.03);backdrop-filter:blur(8px)}
+.btn-ghost:hover{border-color:var(--silver);transform:translateY(-2px)}
+.btn svg{transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14px;gap:0}
+
+/* Hero cinematográfico */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:130px 0 90px}
+.hero canvas,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero video{display:none}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,11,.55) 0%,rgba(5,6,11,.05) 35%,rgba(5,6,11,.35) 70%,var(--black) 100%),radial-gradient(ellipse 70% 60% at 50% 42%,rgba(5,6,11,.55),transparent 75%)}
+.beam{position:absolute;top:-20%;left:50%;width:60vw;height:120%;transform:translateX(-50%) rotate(8deg);background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(191,197,211,.10) 178deg,rgba(185,164,240,.14) 182deg,transparent 200deg);filter:blur(30px);pointer-events:none;animation:beam 9s ease-in-out infinite alternate}
+@keyframes beam{to{transform:translateX(-46%) rotate(4deg);opacity:.7}}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--silver);border:1px solid var(--line-2);padding:8px 14px;border-radius:999px;background:rgba(10,12,22,.5);backdrop-filter:blur(10px)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--purple-3);box-shadow:0 0 12px var(--purple-3);animation:pulse 2.2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(38px,5.2vw,68px);line-height:1.02;font-weight:600;letter-spacing:-.035em;margin:24px 0 22px}
+.chrome{background:linear-gradient(100deg,#FFFFFF 0%,#BFC5D3 30%,#8E95A8 45%,#F4F5F8 55%,#B9A4F0 75%,#8A6BDA 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s ease-in-out infinite alternate}
+@keyframes sheen{to{background-position:100% 0}}
+.lead{font-size:19px;font-weight:300;color:#C9CDD8;max-width:560px;margin:0 0 34px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:20px;margin-top:34px;font-size:14px;color:var(--muted)}
+.trust span{display:flex;align-items:center;gap:8px}
+
+/* Tarjeta flotante de reunión (ejemplo ilustrativo) */
+.stack{position:relative;height:430px;perspective:1200px}
+.glass{position:absolute;border-radius:20px;border:1px solid var(--line-2);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));backdrop-filter:blur(18px) saturate(140%);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);padding:20px;transition:transform .6s var(--ease)}
+.g1{top:20px;left:6%;right:4%;transform:rotateX(8deg) rotateY(-12deg);animation:hover1 8s ease-in-out infinite}
+.g2{top:210px;left:0;width:64%;transform:rotateX(8deg) rotateY(-12deg) translateZ(40px);animation:hover2 9s ease-in-out infinite}
+.g3{top:250px;right:0;width:52%;transform:rotateX(8deg) rotateY(-12deg) translateZ(70px);animation:hover1 10s ease-in-out infinite reverse}
+@keyframes hover1{50%{translate:0 -10px}}
+@keyframes hover2{50%{translate:0 8px}}
+.g-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(105,69,184,.28);color:#D9CCFA}
+.pill.ok{background:rgba(120,200,160,.16);color:#A9E7C6}
+.g-title{font-size:17px;font-weight:600;margin:0 0 4px}
+.g-meta{font-size:13px;color:var(--muted);margin:0}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.slot{font-size:12px;text-align:center;padding:9px 4px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}
+.slot.on{border-color:rgba(138,107,218,.7);background:rgba(105,69,184,.25);color:#fff}
+.bubble{font-size:13px;line-height:1.5;color:#DADDE6}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12px;color:var(--muted)}
+.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#BFC5D3,#6945B8);flex:0 0 auto;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.metric{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.metric small{display:block;font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:6px}
+.example-tag{position:absolute;bottom:-28px;left:0;font-size:11px;color:rgba(163,169,187,.7)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;width:24px;height:40px;margin-left:-12px;border:1.5px solid rgba(191,197,211,.35);border-radius:14px}
+.scroll-hint::after{content:"";position:absolute;top:8px;left:50%;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--silver);animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+/* Secciones */
+section{position:relative;padding:110px 0}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--purple-3);margin:0 0 16px}
+.kicker::before{content:"";width:24px;height:1px;background:linear-gradient(90deg,transparent,var(--purple-3))}
+h2{font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px;font-weight:600}
+.sub{color:var(--muted);font-size:18px;font-weight:300;max-width:640px;margin:0 0 54px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(191,197,211,.25),rgba(185,164,240,.4),rgba(191,197,211,.25),transparent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+
+/* Tarjetas con foco de luz que sigue al cursor */
+.card{position:relative;border-radius:20px;padding:30px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));border:1px solid var(--line);overflow:hidden;transition:transform .5s var(--ease),border-color .4s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(138,107,218,.16),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card:hover{transform:translateY(-4px);border-color:rgba(185,164,240,.35)}
+.card h3{margin:18px 0 8px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:15px;font-weight:300}
+.icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#E3DAFB;background:linear-gradient(160deg,rgba(185,164,240,.28),rgba(105,69,184,.12));border:1px solid rgba(185,164,240,.25)}
+.step-n{font-size:44px;font-weight:600;line-height:1;letter-spacing:-.04em;background:linear-gradient(180deg,#F4F5F8,#6E7487);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Sección humana */
+.human{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.photo-grid{display:grid;grid-template-columns:1.2fr .8fr;grid-template-rows:200px 200px;gap:14px}
+.photo{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line-2);background:radial-gradient(circle at 30% 20%,rgba(185,164,240,.35),transparent 55%),linear-gradient(160deg,#1C2033,#0A0C16)}
+.photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);transition:transform 1.2s var(--ease)}
+.photo:hover img{transform:scale(1.05)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(5,6,11,.75)),linear-gradient(120deg,rgba(105,69,184,.25),transparent 50%);pointer-events:none}
+.photo.tall{grid-row:span 2}
+.photo .cap{position:absolute;left:16px;bottom:14px;z-index:1;font-size:12px;color:#DADDE6;display:flex;align-items:center;gap:8px}
+.photo .cap i{width:6px;height:6px;border-radius:50%;background:#A9E7C6;box-shadow:0 0 10px #A9E7C6}
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.msg{max-width:88%;padding:14px 18px;border-radius:16px;font-size:15px;font-weight:300;border:1px solid var(--line)}
+.msg.them{background:rgba(255,255,255,.04);border-top-left-radius:4px}
+.msg.us{margin-left:auto;background:linear-gradient(160deg,rgba(105,69,184,.4),rgba(105,69,184,.18));border-color:rgba(185,164,240,.3);border-top-right-radius:4px}
+.msg b{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.values div{font-size:13px;color:var(--muted);border-top:1px solid var(--line-2);padding-top:12px}
+.values strong{display:block;color:var(--white);font-size:15px;font-weight:600;margin-bottom:2px}
+
+/* Planes */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{display:flex;flex-direction:column;gap:14px}
+.cost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cost-col{display:flex;flex-direction:column;gap:18px}
+.cost-us{border-color:rgba(185,164,240,.45);background:linear-gradient(160deg,rgba(105,69,184,.22),rgba(255,255,255,.02) 60%)}
+.cost dl{margin:0;display:flex;flex-direction:column}
+.cost dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cost dt{color:var(--muted);font-weight:300;font-size:15px}
+.cost dd{margin:0;font-weight:500;font-size:15px;text-align:right;white-space:nowrap}
+.cost-total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin:auto 0 0;font-size:15px;color:var(--muted)}
+.cost-total b{font-size:34px;font-weight:600;letter-spacing:-.02em;color:var(--white)}
+.calc{display:flex;justify-content:space-between;font-size:15px;color:var(--muted)}
+.calc output{font-weight:600;color:var(--white)}
+#mtgs{width:100%;accent-color:#8A6BDA;min-height:32px}
+.plan.featured{border:1px solid transparent;background:linear-gradient(var(--ink),var(--ink)) padding-box,linear-gradient(160deg,#BFC5D3,#6945B8 45%,rgba(191,197,211,.2)) border-box}
+.plan.featured::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 50% 0%,rgba(105,69,184,.28),transparent 60%);pointer-events:none}
+.badge{align-self:flex-start;background:rgba(105,69,184,.3);border:1px solid rgba(185,164,240,.35);color:#E3DAFB;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px}
+.price{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.price small{font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;color:var(--muted);font-size:15px;font-weight:300;flex:1}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(105,69,184,.3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D9CCFA' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 8'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan .btn{position:relative;z-index:1}
+.note{font-size:13px;color:var(--muted);margin-top:20px}
+
+/* Comparativa */
+.table-box{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.015)}
+.compare{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+.compare th,.compare td{padding:18px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-weight:300}
+.compare tr:last-child td{border-bottom:0}
+.compare th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.compare td:first-child{color:var(--white);font-weight:500}
+.compare .us{color:var(--white);background:linear-gradient(180deg,rgba(105,69,184,.18),rgba(105,69,184,.08));font-weight:500}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:10px;max-width:840px}
+details{border:1px solid var(--line);border-radius:16px;padding:0 24px;background:rgba(255,255,255,.02);transition:border-color .3s,background .3s}
+details[open]{border-color:rgba(185,164,240,.3);background:rgba(105,69,184,.06)}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:500;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--purple-3);font-size:22px;line-height:1;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--muted);font-weight:300}
+
+/* CTA final */
+.final{position:relative;overflow:hidden;text-align:center;border-radius:28px;padding:88px 24px;border:1px solid var(--line-2);background:var(--ink)}
+.final canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
+.final .in-content{position:relative}
+.final h2{margin-bottom:14px}
+.final p{color:#C9CDD8;margin:0 auto 34px;max-width:560px;font-size:18px;font-weight:300}
+
+footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+.foot img{height:64px;width:auto}
+.foot nav{display:flex;flex-wrap:wrap;gap:22px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--white)}
+
+/* Movimiento al hacer scroll */
+.reveal{opacity:0;transform:translateY(30px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+
+/* Bloques nuevos */
+.priceline{margin:-18px 0 30px;font-size:14px;font-weight:500;color:var(--silver);letter-spacing:.01em}
+.when{display:inline-block;margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--purple-3)}
+.card h3 + p + .you,.card .you{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:#D9DCE5;font-size:14px;font-weight:400}
+.grid3 + .grid3{margin-top:18px}
+.svc{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.svc p{flex:1}
+.tag{align-self:flex-start;margin-top:18px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);color:var(--white);background:rgba(255,255,255,.03)}
+.tag-on{border-color:rgba(185,164,240,.45);background:rgba(105,69,184,.28);color:#E3DAFB}
+.svc-free{border-color:rgba(185,164,240,.4);background:linear-gradient(160deg,rgba(105,69,184,.2),rgba(255,255,255,.02) 60%)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.duo h3{margin-top:0}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;color:var(--muted);font-size:15px;font-weight:300}
+.ticks li{display:flex;gap:10px}
+.ticks li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(105,69,184,.3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D9CCFA' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 8'/%3E%3C/svg%3E") center/12px no-repeat}
+.analysis{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.analysis .sub{margin-bottom:28px}
+.report{position:relative;margin-top:34px}
+.report dl{margin:0}
+.report dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.report dt{color:var(--muted)}
+.report dd{margin:0;font-weight:600;text-align:right}
+.form{display:flex;flex-direction:column;gap:16px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--silver)}
+.form input:not([type=checkbox]),.form textarea,.form select{width:100%;font:400 15px 'Sora',sans-serif;color:var(--white);background:rgba(5,6,11,.6);border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;min-height:48px}
+.form select option{background:#151827}
+.form textarea{resize:vertical}
+.form input:focus,.form textarea:focus,.form select:focus{outline:2px solid var(--purple-3);outline-offset:1px}
+.form .check{flex-direction:row;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted)}
+.form .check input{margin-top:3px;accent-color:#8A6BDA;width:16px;height:16px}
+.form .check a{color:var(--purple-3)}
+.fine{font-size:12px;color:var(--muted);margin:0;font-weight:300}
+.form-msg{margin:0;font-size:14px}
+.form-msg.ok{color:#A9E7C6}.form-msg.err{color:#F3B3B3}
+.form h3{margin:0}
+.form-row{margin-top:18px}
+.form-row .row{display:grid;grid-template-columns:1.4fr 1fr auto;gap:12px;align-items:end}
+.roi{margin-top:18px}
+.roi h3{margin-top:0}
+.roi-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:18px;align-items:end;margin:10px 0 16px}
+.roi-grid label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted)}
+.roi-grid output{color:var(--white);font-weight:600;white-space:nowrap}
+.roi-grid input[type=number]{font:500 16px 'Sora',sans-serif;color:var(--white);background:rgba(5,6,11,.6);border:1px solid var(--line-2);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+#roiRate{width:100%;accent-color:#8A6BDA;min-height:32px}
+.roi-out{margin:0;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+.roi-out b{font-size:28px;font-weight:600;color:var(--white);letter-spacing:-.02em}
+.card .pill{align-self:flex-start}
+.foot-cols{display:flex;flex-wrap:wrap;align-items:center;gap:28px}
+.social{display:flex;gap:16px}
+.social a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2)}
+.social a:hover{border-color:var(--silver)}
+@media (max-width:980px){
+  .analysis,.duo{grid-template-columns:1fr}
+  .roi-grid{grid-template-columns:1fr 1fr}
+  .form-row .row{grid-template-columns:1fr}
+}
+@media (max-width:560px){ .roi-grid{grid-template-columns:1fr} }
+
+/* Ronda 3: mercados */
+.skel{display:inline-block;width:64px;height:10px;border-radius:6px;background:linear-gradient(90deg,rgba(185,164,240,.25),rgba(185,164,240,.55),rgba(185,164,240,.25));background-size:200% 100%;animation:skel 1.6s ease-in-out infinite;vertical-align:middle}
+@keyframes skel{to{background-position:-200% 0}}
+.plans.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}
+.mk{display:flex;align-items:center;gap:12px;margin:-24px 0 26px;font-size:14px;color:var(--muted)}
+.mk select{appearance:none;-webkit-appearance:none;font:600 14px 'Sora',sans-serif;color:var(--white);background:rgba(255,255,255,.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23BFC5D3' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center/12px no-repeat;border:1px solid var(--line-2);border-radius:999px;padding:0 34px 0 16px;min-height:42px;cursor:pointer}
+.mk select option{background:#151827}
+/* Ronda 2 */
+.cta-note{margin:14px 0 0;font-size:13px;color:var(--muted)}
+.prob h3{font-size:18px;font-style:normal;line-height:1.35}
+.calc2{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;padding:36px}
+.calc-in{display:flex;flex-direction:column;gap:20px}
+.calc-in label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--silver)}
+.calc-in .lbl{display:flex;justify-content:space-between;gap:12px}
+.calc-in output{color:var(--white);font-weight:600;white-space:nowrap}
+.calc-in small{font-size:12px;color:var(--muted);font-weight:300}
+.calc-in input[type=number]{font:500 16px 'Sora',sans-serif;color:var(--white);background:rgba(5,6,11,.6);border:1px solid var(--line-2);border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+.calc-in input[type=number]:focus{outline:2px solid var(--purple-3);outline-offset:1px}
+.calc-in input[type=range]{width:100%;accent-color:#8A6BDA;min-height:30px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.vs-col{border:1px solid var(--line-2);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.vs-col span{font-size:13px;color:var(--muted)}
+.vs-col b{font-size:38px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.vs-col small{font-size:12px;color:var(--muted)}
+.vs-col.us{border-color:rgba(185,164,240,.5);background:linear-gradient(160deg,rgba(105,69,184,.28),rgba(255,255,255,.02) 70%)}
+.calc-out dl{margin:0}
+.calc-out dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.calc-out dt{color:var(--muted);font-weight:300}
+.calc-out dd{margin:0;font-weight:600;white-space:nowrap}
+.note.src{margin-top:8px;font-size:12px;opacity:.8}
+.trustbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.trustbar > *{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02);text-decoration:none;color:inherit}
+.trustbar .icon{flex:0 0 46px}
+.trustbar p{margin:0;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted)}
+.trustbar b{color:var(--white);font-size:15px;font-weight:600}
+.faq-cat{margin:26px 0 6px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--purple-3)}
+.faq-cat:first-child{margin-top:0}
+.lm{position:fixed;right:20px;bottom:20px;z-index:40;width:min(360px,calc(100vw - 24px));padding:22px;border-radius:20px;border:1px solid rgba(185,164,240,.45);background:linear-gradient(160deg,rgba(40,30,80,.96),rgba(10,12,22,.97));box-shadow:0 30px 80px rgba(0,0,0,.6);backdrop-filter:blur(16px);transform:translateY(20px);opacity:0;transition:transform .5s var(--ease),opacity .5s}
+.lm.show{transform:none;opacity:1}
+.lm h3{margin:12px 0 6px;font-size:18px;line-height:1.3}
+.lm > p{margin:0 0 14px;font-size:14px;color:#C9CDD8;font-weight:300}
+.lm .form{gap:10px}
+.lm .btn{width:100%}
+.lm-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:none;color:var(--muted);font-size:22px;cursor:pointer;border-radius:50%}
+.lm-x:hover{color:var(--white);background:rgba(255,255,255,.06)}
+@media (max-width:980px){ .calc2{grid-template-columns:1fr;padding:24px} .trustbar{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ .trustbar{grid-template-columns:1fr} .vs-col b{font-size:30px} .lm{right:12px;bottom:12px;padding:18px} .lm > p{display:none} }
+@media (max-width:980px){
+  .hero-inner,.human{grid-template-columns:1fr}
+  .stack{height:400px;max-width:520px}
+  .grid3,.plans,.plans.two,.cost{grid-template-columns:1fr}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .links{display:none}
+}
+@media (max-width:560px){
+  .grid4,.values{grid-template-columns:1fr}
+  .nav .btn .long{display:none}
+  section{padding:80px 0}
+  .stack{height:380px}
+  .g1{left:0;right:0}
+  .photo-grid{grid-template-rows:160px 160px}
+  .cost-total b{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true">
+  <div class="intro-logo"><img src="logo-simbolo.png" alt=""></div>
+</div>
+<div class="ambient" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Nortly, inicio"><img src="logo-simbolo.png" alt=""><img class="wordmark" src="logo-texto.png" alt="Nortly"></a>
+    <nav class="links" aria-label="Principal">
+      <a href="#coste" data-i18n="nav_calc">Calculadora</a>
+      <a href="#servicios" data-i18n="nav_serv">Servicios</a>
+      <a href="#garantias" data-i18n="nav_guar">Garantías</a>
+      <a href="#planes" data-i18n="nav_plans">Precios</a>
+      <a href="#recursos" data-i18n="nav_res">Recursos</a>
+      <a href="#faq" data-i18n="nav_faq">Preguntas</a>
+    </nav>
+    <div class="right">
+      <label class="lang"><span class="sr">Idioma / Language</span>
+        <select id="langSel" aria-label="Idioma / Language">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+          <option value="it">IT</option>
+          <option value="de">DE</option>
+        </select>
+      </label>
+      <a class="btn btn-primary cal-link" href="#agendar"><span data-i18n="cta_short">Agendar</span><span class="long" data-i18n="cta_short2">&nbsp;llamada</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+    <section class="hero">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <video id="bgvideo" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow reveal"><i></i><span data-i18n="eyebrow">Prospección B2B con IA · Revisión humana</span></span>
+        <h1 class="reveal d1"><span data-i18n="h1c">Más reuniones con clientes potenciales.</span><br><span class="chrome" data-i18n="h1d">Más ventas para tu negocio.</span></h1>
+        <p class="lead reveal d2" data-i18n="lead">Conseguimos reuniones con las personas que deciden en las empresas que pueden comprarte. Tú solo vas a la reunión, y pagas solo por las que cumplen lo pactado.</p>
+        <p data-tpl class="priceline reveal d2" data-i18n="priceline2">Desde {M} por reunión · Sin cuota ni permanencia</p>
+        <div class="cta-row reveal d3">
+          <a class="btn btn-primary" href="#analisis"><span data-i18n="cta_free">Pide tu análisis de mercado gratis</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#coste" data-i18n="cta_sec2">Haz la cuenta</a>
+        </div>
+        <p class="cta-note reveal d3" data-i18n="cta_note">Lo recibes en 24 horas. Gratis y sin compromiso.</p>
+        <div class="trust reveal d3">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B9A4F0" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L19 8"/></svg><span data-i18n="t1b">Solo pagas reuniones celebradas</span></span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B9A4F0" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L19 8"/></svg><span data-i18n="t2b">Tus dominios y listas son tuyos</span></span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B9A4F0" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L19 8"/></svg><span data-i18n="t3">Tu dominio principal, intacto</span></span>
+        </div>
+      </div>
+
+      <div class="stack reveal d2" id="stack" aria-hidden="true">
+        <div class="glass g1">
+          <div class="g-head"><span data-i18n="g1h">Calendario · Nueva reunión</span><span class="pill ok" data-i18n="g1p">Confirmada</span></div>
+          <p class="g-title" data-i18n="g1t">Llamada de presentación · 30 min</p>
+          <p class="g-meta" data-i18n="g1m">Directora de Tecnología · Empresa de 120 empleados</p>
+          <div class="slots"><span class="slot" data-i18n="sl1">Mar 10:00</span><span class="slot on" data-i18n="sl2">Jue 10:00</span><span class="slot" data-i18n="sl3">Vie 16:00</span></div>
+        </div>
+        <div class="glass g2">
+          <div class="who"><span class="avatar" data-photo="avatar"></span><span data-i18n="g2w">Respuesta recibida</span></div>
+          <p class="bubble" data-i18n="g2b">«Nos interesa. ¿Podemos hablar el jueves por la mañana?»</p>
+        </div>
+        <div class="glass g3">
+          <div class="metric">+1<small data-i18n="g3s">reunión cualificada en tu agenda</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"></div>
+  </section>
+
+  <section id="coste">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="k2_kicker">Haz la cuenta</p>
+      <h2 class="reveal" data-i18n="k2_title">¿Cuánto te cuesta cada reunión con un comercial propio?</h2>
+      <p class="sub reveal" data-i18n="k2_sub">Pon tus números. Usamos las cotizaciones oficiales de 2026 y datos públicos del sector.</p>
+      <div class="card calc2 reveal">
+        <div class="calc-in">
+          <label><span data-tpl data-i18n="k2_sal">Salario bruto anual del comercial ({C})</span><input id="cSal" type="number" min="15000" max="90000" step="1000" value="28000" inputmode="numeric"></label>
+          <label><span data-i18n="k2_ss">Cargas sociales de la empresa (%)</span><input id="cSS" type="number" min="0" max="80" step="0.5" value="32" inputmode="decimal"><small data-i18n="k2_ss_h">Lo que paga la empresa además del sueldo. Cambia según el país.</small></label>
+          <label><span data-tpl data-i18n="k2_tools">Herramientas al mes ({C})</span><input id="cTools" type="number" min="0" max="2000" step="50" value="250" inputmode="numeric"><small data-i18n="k2_tools_h">LinkedIn Sales Navigator, datos de contacto y envío de email.</small></label>
+          <label><span class="lbl"><span data-i18n="k2_mtg">Reuniones al mes cuando ya rinde</span><output id="cMtgOut">10</output></span><input id="cMtg" type="range" min="4" max="25" step="1" value="10"><small data-i18n="k2_mtg_h">La mediana del sector es de 10 reuniones celebradas al mes.</small></label>
+          <label><span data-tpl data-i18n="k2_val">Valor medio de un cliente ({C})</span><input id="cVal" type="number" min="500" step="500" value="6000" inputmode="numeric"></label>
+          <label><span class="lbl"><span data-i18n="k2_rate">Reuniones que acaban en venta</span><output id="cRateOut">15 %</output></span><input id="cRate" type="range" min="5" max="40" step="1" value="15"></label>
+        </div>
+        <div class="calc-out">
+          <div class="vs">
+            <div class="vs-col"><span data-i18n="k2_in">Comercial propio</span><b id="oCpm">380 €</b><small data-i18n="k2_per">por reunión, el primer año</small></div>
+            <div class="vs-col us"><span>Nortly</span><b data-tpl>{M}</b><small data-i18n="k2_per2">por reunión, desde la primera</small></div>
+          </div>
+          <dl>
+            <div><dt data-i18n="k2_r1">Coste al mes del comercial</dt><dd id="oMonth">3.334 €</dd></div>
+            <div><dt data-i18n="k2_r2">Reuniones el primer año</dt><dd id="oMtgs">105</dd></div>
+            <div><dt data-i18n="k2_r3">Ahorro el primer año con Nortly</dt><dd id="oSave">24.361 €</dd></div>
+            <div><dt data-i18n="k2_r4">Ventas posibles con esas reuniones</dt><dd id="oSales">94.500 €</dd></div>
+            <div><dt data-i18n="k2_r5">Por cada euro pagado a Nortly</dt><dd id="oX">6,0 €</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="note reveal" data-i18n="k3_note">Cómo calculamos: (salario + cargas sociales de la empresa) ÷ 12 + herramientas. El primer año cuenta 3 meses de arranque a medio rendimiento. No incluye la selección, la formación ni el tiempo de quien lo dirige. Es una estimación, no una promesa de resultados.</p>
+      <p class="note src reveal" data-i18n="k3_src">Valores de partida según tu país. Salario medio de un SDR: España 24.729 €, Francia 37.974 €, Países Bajos 36.562 €, Irlanda 32.085 €, Reino Unido £29.462, EE. UU. $51.244 (Payscale, 2026); Alemania 36.000 € (JOIN, 2026); Italia 36.020 € (WorldSalaries, 2026). Cargas de la empresa: España 32 % (Orden PJC/297/2026); Reino Unido 15 % de National Insurance por encima de £5.000 (HMRC); EE. UU. ≈43 % en prestaciones (BLS); Francia ≈43 % (TopSource, 2026); Italia ≈30 % (TopSource, 2026); Países Bajos ≈27,65 %, Alemania ≈21 % e Irlanda 11,4 % de PRSI (HTLC, 2026). Arranque de 3 meses y mediana de 10 reuniones al mes: The Bridge Group, 2025.</p>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <section id="problema">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="pr_kicker">¿Te suena?</p>
+      <h2 class="reveal" data-i18n="pr_title">Tienes buen producto. Lo que te faltan son reuniones.</h2>
+      <p class="sub reveal" data-i18n="pr_sub">Si te reconoces en alguna, el problema no es lo que vendes: es cómo llegas a quien decide.</p>
+      <div class="grid3">
+        <div class="card prob reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg></div><h3 data-i18n="pr1t">«Este mes depende de que alguien nos recomiende.»</h3><p data-i18n="pr1d">Sin referidos no hay ventas, y así no se puede planificar.</p></div>
+        <div class="card prob reveal d1"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><h3 data-i18n="pr2t">«Probamos el email en frío y nadie respondió.»</h3><p data-i18n="pr2d">Mensajes genéricos, un dominio quemado y la idea de que eso no funciona.</p></div>
+        <div class="card prob reveal d2"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v4l-6 6v6l-4-2v-4L4 8z"/></svg></div><h3 data-i18n="pr3t">«Nos llegan contactos que nunca iban a comprar.»</h3><p data-i18n="pr3d">Tu equipo pierde horas con quien no decide ni tiene presupuesto.</p></div>
+        <div class="card prob reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 11l4 4M21 11l-4 4"/></svg></div><h3 data-i18n="pr4t">«Contratamos un comercial y no salió.»</h3><p data-i18n="pr4d">Meses de sueldo y formación, y la agenda igual de vacía.</p></div>
+        <div class="card prob reveal d1"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3 data-i18n="pr5t">«Mis comerciales cierran bien, pero no buscan.»</h3><p data-i18n="pr5d">Prospectar es el trabajo que nadie quiere hacer. Y se nota en la agenda.</p></div>
+        <div class="card prob reveal d2"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></div><h3 data-i18n="pr6t">«Todos escriben a los mismos clientes.»</h3><p data-i18n="pr6d">En un mercado saturado solo destaca el mensaje escrito para quien lo lee.</p></div>
+      </div>
+    </div>
+  </section>
+
+    <section id="como">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="h_kicker">Cómo funciona</p>
+      <h2 class="reveal" data-i18n="h_title">De tu cliente ideal a tu calendario</h2>
+      <p class="sub reveal" data-i18n="h_sub">La IA hace el trabajo pesado. Una persona revisa cada campaña.</p>
+      <div class="grid4">
+        <div class="card reveal"><div class="step-n">01</div><h3 data-i18n="s1t">Definimos a quién</h3><p data-i18n="s1d">En 45 minutos fijamos tu cliente ideal, la oferta y las señales de compra.</p><p class="you" data-i18n="y1">Tú: una llamada de 45 minutos.</p></div>
+        <div class="card reveal d1"><div class="step-n">02</div><h3 data-i18n="s2t">Investigamos y escribimos</h3><p data-i18n="s2d">Encontramos a quien decide y la IA redacta mensajes personalizados que revisamos uno a uno.</p><p class="you" data-i18n="y2">Tú: apruebas cada mensaje antes del envío.</p></div>
+        <div class="card reveal d2"><div class="step-n">03</div><h3 data-i18n="s3t">Contactamos y respondemos</h3><p data-i18n="s3d">Email y LinkedIn desde dominios dedicados. Respondemos cada interesado en menos de 24 h.</p><p class="you" data-i18n="y3">Tú: ves cada respuesta y cada interesado.</p></div>
+        <div class="card reveal d3"><div class="step-n">04</div><h3 data-i18n="s4t">Reunión en tu agenda</h3><p data-i18n="s4d">El interesado reserva en tu calendario y lo registramos en tu CRM. Cada mes, un informe claro.</p><p class="you" data-i18n="y4">Tú: vas a la reunión con el contexto del prospecto.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+    <section id="servicios">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="sv_kicker">Servicios</p>
+      <h2 class="reveal" data-i18n="sv_title">Elige cómo quieres llenar tu agenda</h2>
+      <p class="sub reveal" data-i18n="sv_sub">Todos los servicios empiezan igual: con un análisis gratis de tu mercado.</p>
+      <div class="grid3">
+        <div class="card svc reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><h3 data-i18n="sv1t">Reuniones por email</h3><p data-i18n="sv1d">Campañas de email B2B desde dominios a tu nombre, solo en países donde es legal.</p><span data-tpl class="tag" data-i18n="sv1p">{M} / reunión</span></div>
+        <div class="card svc reveal d1"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></div><h3 data-i18n="sv2t">Reuniones por LinkedIn</h3><p data-i18n="sv2d">Mensajes desde tu perfil a quienes deciden. También llega a mercados donde el email en frío no es viable.</p><span data-tpl class="tag" data-i18n="sv2p">{M} / reunión</span></div>
+        <div class="card svc reveal d2"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M8 17h6"/></svg></div><h3 data-i18n="sv3t">Plan mensual gestionado</h3><p data-i18n="sv3d">Email y LinkedIn en varios mercados e idiomas, con un mínimo de reuniones garantizado.</p><span data-tpl class="tag" data-i18n="sv3p">{MO} / mes</span></div>
+        <div class="card svc reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3 data-i18n="sv4t">Implementación para tu equipo</h3><p data-i18n="sv4d">Montamos tu sistema de prospección: dominios, buzones, calentamiento, herramienta y dos secuencias. Tu equipo lo usa.</p><span data-tpl class="tag" data-i18n="sv4p">Desde {I} · pago único</span></div>
+        <div class="card svc reveal d1"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3 data-i18n="sv5t">Base de datos de empresas</h3><p data-i18n="sv5d">Todas las empresas de tu mercado que encajan con tu cliente ideal: sector, tamaño, país, web y datos del registro mercantil. En Excel, lista para trabajar.</p><span data-tpl class="tag" data-i18n="sv5p">Desde {D}</span></div>
+        <a class="card svc svc-free reveal d2" href="#analisis"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></div><h3 data-i18n="sv6t">Análisis de mercado gratis</h3><p data-i18n="sv6d">Cuántas empresas y decisores podríamos contactar y cuántas reuniones esperar. En 24 horas.</p><span class="tag tag-on" data-i18n="sv6c">Pedirlo gratis →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+    <section id="garantias">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="g_kicker">Garantías</p>
+      <h2 class="reveal" data-i18n="g_title">Todo por escrito, sin letra pequeña</h2>
+      <p class="sub reveal" data-i18n="g_sub">Somos una empresa nueva y aún no tenemos cientos de casos que enseñarte. Por eso asumimos nosotros el riesgo y lo dejamos por escrito en el contrato.</p>
+      <div class="grid3">
+        <div class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3 data-i18n="ga1t">Solo pagas reuniones celebradas</h3><p data-i18n="ga1d">Si el prospecto no aparece o no cumple el perfil pactado, no se cobra.</p></div>
+        <div class="card reveal d1"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3 data-i18n="ga2t">48 h para revisar cada reunión</h3><p data-i18n="ga2d">Si una reunión no cumple lo pactado, la reclamas y no se factura.</p></div>
+        <div class="card reveal d2"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div><h3 data-i18n="ga3t">Nada sale sin tu visto bueno</h3><p data-i18n="ga3d">Apruebas la lista de empresas y cada mensaje antes del primer envío.</p></div>
+        <div class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3 data-i18n="ga4t2">Tu campaña es tuya</h3><p data-i18n="ga4d2">Las listas, los mensajes y los resultados son tuyos. Si te vas, te traspasamos los dominios y buzones pagando solo lo que cuestan.</p></div>
+        <div class="card reveal d1"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div><h3 data-i18n="ga5t">Sin permanencia</h3><p data-i18n="ga5d">Pago por reunión: lo dejas cuando quieras. Plan mensual: avisas con 30 días.</p></div>
+        <div class="card reveal d2"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></div><h3 data-i18n="ga6t">Legal en cada país</h3><p data-i18n="ga6d">Solo escribimos donde es legal, nos identificamos en el primer mensaje y respetamos cada baja. Firmamos contrato de encargado del tratamiento.</p></div>
+      </div>
+    </div>
+  </section>
+
+    <section id="analisis">
+    <div class="wrap analysis">
+      <div>
+        <p class="kicker reveal" data-i18n="an_kicker">Gratis y sin compromiso</p>
+        <h2 class="reveal" data-i18n="an_title">Tu análisis de mercado en 24 horas</h2>
+        <p class="sub reveal" data-i18n="an_sub">Antes de pagar nada, te enseñamos qué podemos hacer en tu mercado, con números.</p>
+        <ul class="ticks reveal">
+          <li data-i18n="an1">Cuántas empresas encajan con tu cliente ideal</li>
+          <li data-i18n="an2">Cuántos decisores podemos contactar y en qué países</li>
+          <li data-i18n="an3">Un mensaje de ejemplo escrito para tu oferta</li>
+          <li data-i18n="an4">Cuántas reuniones al mes es realista esperar</li>
+        </ul>
+        <div class="glass report reveal" aria-hidden="true">
+          <div class="g-head"><span data-i18n="rp_h2">Tu análisis de mercado</span><span class="pill" data-i18n="rp_tag">En 24 h</span></div>
+          <dl>
+            <div><dt data-i18n="rp1">Empresas que encajan</dt><dd><i class="skel"></i></dd></div>
+            <div><dt data-i18n="rp2">Decisores contactables</dt><dd><i class="skel"></i></dd></div>
+            <div><dt data-i18n="rp3">Mercados</dt><dd><i class="skel"></i></dd></div>
+            <div><dt data-i18n="rp4">Reuniones estimadas al mes</dt><dd><i class="skel"></i></dd></div>
+          </dl>
+        </div>
+      </div>
+      <form class="card form reveal" name="analisis" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="analisis">
+        <p hidden><label>No rellenar <input name="bot-field"></label></p>
+        <label><span data-i18n="fm_name">Nombre</span><input name="nombre" autocomplete="given-name" required></label>
+        <label><span data-i18n="fm_email">Email de empresa</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span data-i18n="fm_web">Web de tu empresa</span><input name="web" type="text" inputmode="url" placeholder="tuempresa.com" required></label>
+        <label><span data-i18n="fm_who">¿A quién vendes?</span><textarea name="cliente_ideal" rows="3" data-i18n-ph="fm_who_ph" placeholder="Ej.: directores financieros de empresas industriales de 50 a 200 empleados en Francia" required></textarea></label>
+        <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
+        <p class="fine" data-i18n="fm_info">Usamos tus datos solo para preparar tu análisis y responderte. Puedes pedir que los borremos cuando quieras.</p>
+        <button class="btn btn-primary" type="submit"><span data-i18n="fm_send">Quiero mi análisis gratis</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="form-msg ok" hidden data-i18n="fm_thanks">¡Recibido! Te enviamos tu análisis en 24 horas laborables.</p>
+        <p class="form-msg err" hidden data-i18n="fm_err">No se pudo enviar. Inténtalo de nuevo en unos minutos.</p>
+      </form>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+    <section id="planes">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="pl_kicker">Precios</p>
+      <h2 class="reveal" data-i18n="pl_title2">Dos formas de pagar. Ninguna permanencia.</h2>
+      <p class="sub reveal" data-i18n="pl_sub2">Por reunión celebrada o con un plan mensual. Una reunión cuenta si se celebra con alguien con cargo de decisión, en una empresa de tu perfil, y dura al menos 15 minutos.</p>
+      <div class="plans two">
+        <div class="card plan featured reveal">
+          <span class="badge" data-i18n="pl1b">El más elegido</span>
+          <h3 data-i18n="pl1t">Pago por reunión</h3>
+          <div class="price"><span data-tpl>{M}</span><small data-i18n="pl1p"> / reunión</small></div>
+          <ul>
+            <li data-i18n="pl1a">Sin cuota mensual ni permanencia</li>
+            <li data-i18n="pl1b2">Solo reuniones celebradas y válidas</li>
+            <li data-i18n="pl1c">Si el prospecto no se presenta, la reprogramamos sin coste</li>
+            <li data-i18n="pl1d">48 h para revisar cada reunión antes del cobro</li>
+          </ul>
+          <a class="btn btn-primary cal-link" href="#agendar" data-i18n="pl_cta">Empezar</a>
+        </div>
+        <div class="card plan reveal d1">
+          <h3 data-i18n="pm_t">Plan mensual</h3>
+          <div class="price"><span data-tpl data-i18n="pm_price">{MO}</span><small data-i18n="pm_p"> / mes</small></div>
+          <ul>
+            <li data-i18n="pm_a">Todas las reuniones que consigamos, incluidas</li>
+            <li data-tpl data-i18n="pm_b">Mínimo 5 reuniones al mes desde el segundo mes; por cada una que falte, te abonamos {M}</li>
+            <li data-i18n="pm_c">Email y LinkedIn, en varios mercados e idiomas</li>
+            <li data-i18n="pm_d">Informe semanal y revisión mensual contigo</li>
+            <li data-i18n="pm_e">Sin permanencia: aviso con 30 días</li>
+          </ul>
+          <a class="btn btn-ghost cal-link" href="#agendar" data-i18n="pl_cta2b">Hablemos</a>
+        </div>
+      </div>
+      <p class="note reveal" data-i18n="pl_note">Precios sin IVA. Puesta en marcha (dominios y buzones a tu nombre) según el caso: te lo decimos antes de empezar.</p>
+    </div>
+  </section>
+
+    <section id="por-que">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="w_kicker">Por qué Nortly</p>
+      <h2 class="reveal" data-i18n="w_title">Lo mejor de la IA, con criterio humano</h2>
+      <p class="sub reveal" data-i18n="w_sub">No vendemos una herramienta. Vendemos conversaciones con quien puede comprarte.</p>
+      <div class="table-box reveal">
+        <table class="compare">
+          <thead><tr><th></th><th data-i18n="c_sw">Software de IA</th><th data-i18n="c_ag">Agencia tradicional</th><th class="us">Nortly</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="c1">Qué pagas</td><td data-i18n="c1a">Licencias, haya resultados o no</td><td data-i18n="c1b">Una cuota fija mensual</td><td class="us" data-i18n="c1c">Reuniones válidas</td></tr>
+            <tr><td data-i18n="c2">Quién lo opera</td><td data-i18n="c2a">Tu equipo</td><td data-i18n="c2b">Comerciales de la agencia</td><td class="us" data-i18n="c2c">IA + revisión humana</td></tr>
+            <tr><td data-i18n="c3">Calidad de mensajes</td><td data-i18n="c3a">Genéricos si nadie revisa</td><td data-i18n="c3b">Depende de cada comercial</td><td class="us" data-i18n="c3c">Personalizados y revisados</td></tr>
+            <tr><td data-i18n="c4">Riesgo para ti</td><td data-i18n="c4a">Alto</td><td data-i18n="c4b">Medio</td><td class="us" data-i18n="c4c">Bajo: solo pagas reuniones válidas</td></tr>
+            <tr><td data-i18n="c5">Permanencia</td><td data-i18n="c5a">A menudo anual</td><td data-i18n="c5b">A menudo de 3 a 6 meses</td><td class="us" data-i18n="c5c">Ninguna</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="trustbar reveal">
+        <div><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg></div><p><b data-i18n="tb1t">Contrato firmado</b><span data-i18n="tb1d">Cada garantía de esta página va por escrito.</span></p></div>
+        <div><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><p><b data-i18n="tb2t">Cumplimos el RGPD</b><span data-i18n="tb2d">Contrato de encargado del tratamiento con cada cliente.</span></p></div>
+        <div><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><p><b data-i18n="tb3t">Nada por adelantado</b><span data-i18n="tb3d">En el pago por reunión, solo se cobra lo celebrado.</span></p></div>
+        <a class="tp" data-trust="trustpilot" href="#" target="_blank" rel="noopener"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div><p><b data-i18n="tb4t">Opiniones en Trustpilot</b><span data-i18n="tb4d">Opiniones verificadas de nuestros clientes.</span></p></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+    <section id="resultados">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="ts_kicker">Resultados</p>
+      <h2 class="reveal" data-i18n="ts_title">Nuestros primeros casos, en construcción</h2>
+      <p class="sub reveal" data-i18n="ts_sub">Somos una empresa nueva. No vamos a enseñarte logos ni cifras que no son nuestros. Aquí publicaremos los resultados de nuestros primeros clientes: reales, con números y con su permiso.</p>
+      <div class="grid3">
+        <div class="card reveal"><span class="pill" data-i18n="ts_soon">Próximamente</span><h3 data-i18n="ts1t">Reuniones conseguidas</h3><p data-i18n="ts1d">Cada mes, por cliente y por mercado.</p></div>
+        <div class="card reveal d1"><span class="pill" data-i18n="ts_soon">Próximamente</span><h3 data-i18n="ts2t">Tasa de respuesta</h3><p data-i18n="ts2d">Medida en nuestra herramienta de envío, con fecha.</p></div>
+        <div class="card reveal d2"><span class="pill" data-i18n="ts_soon">Próximamente</span><h3 data-i18n="ts3t">Opinión del cliente</h3><p data-i18n="ts3d">Solo opiniones reales de clientes que han pagado el servicio.</p></div>
+      </div>
+      <!-- PLANTILLA DE TESTIMONIO (copiar cuando haya un caso real, con permiso del cliente):
+      <figure class="card quote">
+        <blockquote>«Texto real del cliente.»</blockquote>
+        <figcaption><b>Nombre Apellido</b> · Cargo, Empresa</figcaption>
+        <p class="tag">12 reuniones en 2 meses · 7 % de respuesta</p>
+      </figure>
+      -->
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+    <section id="recursos">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="rs_kicker">Recursos gratis</p>
+      <h2 class="reveal" data-i18n="rs_title">Aprende a prospectar sin pagar nada</h2>
+      <p class="sub reveal" data-i18n="rs_sub">Las guías y herramientas que usamos nosotros. Gratis.</p>
+      <div class="grid3">
+        <a class="card svc reveal" href="#rform"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg></div><h3 data-i18n="rs1t">Guía 2027: ¿dónde es legal el email B2B en frío?</h3><p data-i18n="rs1d">País por país, en Europa, EE. UU. y Latinoamérica: qué se puede hacer, con qué condiciones y qué evitar.</p><span class="tag" data-i18n="rs1p">PDF gratis · Próximamente</span></a>
+        <a class="card svc reveal d1" href="#coste"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg></div><h3 data-i18n="rs2t">Calculadora de coste y retorno</h3><p data-i18n="rs2d">Compara un comercial propio con Nortly y calcula cuánto podrías vender.</p><span class="tag tag-on" data-i18n="rs2c">Usar la calculadora →</span></a>
+        <a class="card svc reveal d2" href="#rform"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M8 13h8M8 16h5"/></svg></div><h3 data-i18n="rs3t">Boletín mensual</h3><p data-i18n="rs3d">Lo que funciona en prospección B2B, con datos de nuestras campañas. Cinco minutos al mes.</p><span class="tag" data-i18n="rs3p">Gratis</span></a>
+      </div>
+      <form id="rform" class="card form form-row reveal" name="recursos" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="recursos">
+        <p hidden><label>No rellenar <input name="bot-field"></label></p>
+        <h3 data-i18n="rf_title">Recibe la guía y el boletín</h3>
+        <div class="row">
+          <label><span data-i18n="fm_email">Email de empresa</span><input name="email" type="email" autocomplete="email" required></label>
+          <label><span data-i18n="rf_what">Quiero recibir</span><select name="recurso"><option value="guia+boletin" data-i18n="rf_o1">La guía y el boletín</option><option value="guia" data-i18n="rf_o2">Solo la guía</option><option value="boletin" data-i18n="rf_o3">Solo el boletín</option></select></label>
+          <button class="btn btn-primary" type="submit" data-i18n="rf_send">Enviar</button>
+        </div>
+        <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
+        <p class="fine" data-i18n="rf_info">Te escribiremos solo para enviarte lo que pidas. Puedes darte de baja con un clic en cada email.</p>
+        <p class="form-msg ok" hidden data-i18n="rf_thanks">¡Hecho! Te avisaremos por email.</p>
+        <p class="form-msg err" hidden data-i18n="fm_err">No se pudo enviar. Inténtalo de nuevo en unos minutos.</p>
+      </form>
+      <p class="note reveal" data-i18n="rs_more">Vídeos y ebooks: próximamente.</p>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+    <section id="faq">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="f_kicker">Preguntas frecuentes</p>
+      <h2 class="reveal" data-i18n="f_title">Lo que suelen preguntarnos</h2>
+      <div class="faq">
+        <h3 class="faq-cat reveal" data-i18n="fqc1">Pago y riesgo</h3>
+        <details class="reveal"><summary data-i18n="fq1">¿Tengo que pagar algo por adelantado?</summary><p data-i18n="fa1">En el pago por reunión, no. Registras un método de pago al empezar y solo se cobra cada reunión que se celebra y cumple lo pactado. El plan mensual se factura cada mes, con un mínimo de reuniones garantizado.</p></details>
+        <details class="reveal"><summary data-i18n="fq2">¿Qué cuenta como reunión válida?</summary><p data-i18n="fa2">Una videollamada con alguien con cargo de decisión, en una empresa que encaja con tu perfil de cliente, que dura al menos 15 minutos. Lo definimos juntos por escrito antes de empezar.</p></details>
+        <details class="reveal"><summary data-i18n="fq3">¿Y si no conseguís reuniones?</summary><p data-tpl data-i18n="fa3">En el pago por reunión, no pagas nada. En el plan mensual, por cada reunión que falte para llegar al mínimo te abonamos {M}.</p></details>
+        <details class="reveal"><summary data-i18n="fq4">¿Qué pasa si el prospecto no se presenta?</summary><p data-i18n="fa4">No se cobra. La reprogramamos sin coste y solo se factura cuando la reunión se celebra.</p></details>
+        <details class="reveal"><summary data-i18n="fq5">¿Cómo y cuándo pago?</summary><p data-i18n="fa5">Después de cada reunión tienes 48 horas para revisarla. Si cumple lo pactado, se cobra y recibes factura con IVA. Si no cumple, la reclamas y no se factura.</p></details>
+        <details class="reveal"><summary data-i18n="fq6">¿Hay permanencia?</summary><p data-i18n="fa6">No. El pago por reunión lo dejas cuando quieras. El plan mensual se cancela avisando con 30 días.</p></details>
+        <h3 class="faq-cat reveal" data-i18n="fqc2">Confianza</h3>
+        <details class="reveal"><summary data-i18n="fq7">¿Quién está detrás de Nortly?</summary><p data-i18n="fa7">Nortly opera desde España. Sus datos fiscales están en el aviso legal, firmamos contrato con cada cliente y emitimos factura con IVA.</p></details>
+        <details class="reveal"><summary data-i18n="fq8">¿Por qué no tenéis casos publicados?</summary><p data-i18n="fa8">Porque somos nuevos y no vamos a inventarlos. Por eso asumimos el riesgo: si no hay reuniones válidas, no pagas. Publicaremos los resultados reales de nuestros primeros clientes, con su permiso.</p></details>
+        <details class="reveal"><summary data-i18n="fq9">¿Pondréis en riesgo mi dominio o mi marca?</summary><p data-i18n="fa9">No. Enviamos desde dominios secundarios a tu nombre, preparados para enviar. Tu dominio principal no se toca, y ningún mensaje sale sin tu aprobación.</p></details>
+        <details class="reveal"><summary data-i18n="fq10">¿Esto es spam? ¿Es legal?</summary><p data-i18n="fa10">No es spam. Escribimos a pocas personas elegidas, con mensajes personalizados, solo en países donde el email B2B en frío es legal. Cada mensaje dice quiénes somos y cómo darse de baja.</p></details>
+        <h3 class="faq-cat reveal" data-i18n="fqc3">Cómo trabajamos</h3>
+        <details class="reveal"><summary data-i18n="fq11">¿Qué tengo que hacer yo?</summary><p data-i18n="fa11">Tres cosas: aprobar los mensajes antes del envío (pedimos hacerlo en 5 días hábiles), responder a los interesados que te pasemos en 48 horas e ir a las reuniones o avisar con 24 horas. Si un interesado espera días, se enfría y perdemos la reunión los dos.</p></details>
+        <details class="reveal"><summary data-i18n="fq12">¿Cuánto se tarda en tener reuniones?</summary><p data-i18n="fa12">Depende del mercado. Los buzones nuevos necesitan unas semanas de preparación antes de enviar. En el análisis gratis te damos una estimación para tu caso, y mientras no haya reuniones, no pagas.</p></details>
+        <details class="reveal"><summary data-i18n="fq13">¿Cerráis las ventas por mí?</summary><p data-i18n="fa13">No. Conseguimos la reunión con la persona adecuada; la venta la cierras tú, que conoces tu producto mejor que nadie.</p></details>
+        <details class="reveal"><summary data-i18n="fq14">¿Usáis IA?</summary><p data-i18n="fa14">Sí, para investigar empresas y redactar borradores. Una persona revisa cada mensaje antes de enviarlo y responde a cada interesado.</p></details>
+        <details class="reveal"><summary data-i18n="fq15">¿Por qué no me enseñáis la tasa de apertura?</summary><p data-i18n="fa15">Porque ya no es fiable: muchos programas de correo abren los emails automáticamente aunque nadie los lea. Medimos lo que importa: respuestas y reuniones.</p></details>
+        <details class="reveal"><summary data-i18n="fq16">¿Qué pasa con los dominios si dejo de trabajar con vosotros?</summary><p data-i18n="fa16">Las listas, los mensajes y los resultados son tuyos. Si quieres quedarte con los dominios y buzones, te los traspasamos pagando solo lo que cuestan.</p></details>
+        <h3 class="faq-cat reveal" data-i18n="fqc4">¿Encaja con mi empresa?</h3>
+        <details class="reveal"><summary data-i18n="fq17">¿Sirve para productos técnicos o complejos?</summary><p data-i18n="fa17">Sí. En la primera llamada entendemos tu producto, y el mensaje se centra en un problema concreto de tu cliente, no en explicarlo todo.</p></details>
+        <details class="reveal"><summary data-i18n="fq18">¿Trabajáis con empresas pequeñas?</summary><p data-tpl data-i18n="fa18">Sí, si vendes a otras empresas y cada cliente vale más de {T}. Por debajo de esa cifra, una reunión de {M} rara vez sale a cuenta, y te lo diremos.</p></details>
+        <details class="reveal"><summary data-i18n="fq19">¿En qué idiomas y países trabajáis?</summary><p data-i18n="fa19">Escribimos en español, inglés, francés, italiano y alemán. Por email trabajamos en EE. UU., Reino Unido, Irlanda, Países Bajos, Francia y México. En el resto de mercados usamos LinkedIn.</p></details>
+        <details class="reveal"><summary data-i18n="fq20">Ya tengo comerciales. ¿Me sirve?</summary><p data-i18n="fa20">Sí. Ellos se centran en cerrar y nosotros les llenamos la agenda. Si prefieres que prospecten ellos, te montamos el sistema con la implementación.</p></details>
+        <details class="reveal"><summary data-i18n="fq21">¿Pago por reunión o plan mensual?</summary><p data-i18n="fa21">Si quieres probar o necesitas pocas reuniones, pago por reunión. Si quieres volumen estable en varios mercados, el plan mensual: incluye todas las reuniones y un mínimo garantizado.</p></details>
+      </div>
+    </div>
+  </section>
+
+    <section id="agendar">
+    <div class="wrap">
+      <div class="final reveal">
+        <canvas id="fx2" aria-hidden="true"></canvas>
+        <div class="in-content">
+          <h2 data-i18n="fin_title">¿Hablamos 20 minutos?</h2>
+          <p data-i18n="fin_sub2">Te llevamos tu análisis de mercado gratis: empresas, decisores y reuniones estimadas. Sin compromiso.</p>
+          <a class="btn btn-primary cal-link" href="#agendar"><span data-i18n="fin_cta">Agendar llamada</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<aside id="lm" class="lm" aria-label="Análisis gratis" hidden>
+  <button class="lm-x" type="button" aria-label="Cerrar">×</button>
+  <span class="pill" data-i18n="lm_tag">Gratis · en 24 h</span>
+  <h3 data-i18n="lm_t">¿Cuántas empresas de tu sector podrían estar en tu agenda?</h3>
+  <p data-i18n="lm_d">Déjanos tu email y tu web. Te enviamos cuántas empresas y decisores podríamos contactar por ti.</p>
+  <form class="form" name="analisis-rapido" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="analisis-rapido">
+    <p hidden><label>No rellenar <input name="bot-field"></label></p>
+    <input name="email" type="email" autocomplete="email" required data-i18n-ph="fm_email" placeholder="Email de empresa" aria-label="Email">
+    <input name="web" type="text" inputmode="url" required placeholder="tuempresa.com" aria-label="Web">
+    <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
+    <button class="btn btn-primary" type="submit" data-i18n="lm_send">Quiero saberlo gratis</button>
+    <p class="form-msg ok" hidden data-i18n="fm_thanks">¡Recibido! Te enviamos tu análisis en 24 horas laborables.</p>
+    <p class="form-msg err" hidden data-i18n="fm_err">No se pudo enviar. Inténtalo de nuevo en unos minutos.</p>
+  </form>
+</aside>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" aria-label="Nortly, inicio"><img src="logo-completo.png" alt="Nortly"></a>
+    <div class="foot-cols">
+      <nav aria-label="Redes" class="social">
+        <a data-social="linkedin" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+        <a data-social="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+        <a data-social="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+        <a data-social="tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.8-.4-4-1.2v6.3A6.2 6.2 0 1 1 10.4 9v3.3a3 3 0 1 0 3 3V3z"/></svg></a>
+      </nav>
+      <nav aria-label="Legal">
+        <a href="legal.html#aviso" data-i18n="legal1">Aviso legal</a>
+        <a href="legal.html#privacidad" data-i18n="legal2">Privacidad</a>
+        <a href="legal.html#cookies" data-i18n="legal3">Cookies</a>
+      </nav>
+    </div>
+    <span>© 2026 Nortly</span>
+  </div>
+</footer>
+
+<script>
+/* ===== AJUSTES RÁPIDOS ===== */
+// Tu enlace de Cal.com, por ejemplo "https://cal.com/nortly/20min"
+const CAL_URL = "";
+// Vídeo de fondo del Hero (MP4 corto, en bucle, sin sonido), por ejemplo "hero.mp4"
+const VIDEO_URL = "";
+// Fotos de personas (rutas a tus imágenes). Vacías = se muestra un fondo metálico.
+const PHOTOS = { meeting:"", person1:"", person2:"", avatar:"" };
+// Redes sociales de Nortly (vacío = el icono no se muestra)
+const SOCIAL = { linkedin:"https://www.linkedin.com/company/nortly/", instagram:"https://www.instagram.com/nortly.co/", x:"https://x.com/Nortlyco", tiktok:"https://www.tiktok.com/@nortly.co" };
+/* =========================== */
+
+if (CAL_URL) document.querySelectorAll('.cal-link').forEach(a => { a.href = CAL_URL; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll('[data-social]').forEach(a => { const u = SOCIAL[a.dataset.social]; if (u) a.href = u; else a.remove(); });
+document.querySelectorAll('[data-photo]').forEach(el => { const src = PHOTOS[el.dataset.photo]; if (src) { const i = new Image(); i.src = src; i.alt = ""; i.loading = "lazy"; el.prepend(i); } });
+
+const EN = {
+  nav_how:"How it works", nav_people:"People", nav_plans:"Pricing", nav_faq:"FAQ",
+  cta_short:"Book", cta_short2:" a call",
+  eyebrow:"AI-powered B2B prospecting · Human review",
+  h1a:"More meetings.", h1b:"More opportunities.",
+  lead:"We book meetings with decision-makers at companies that can buy from you. You just show up — and only pay for meetings that meet the agreed criteria.",
+  cta_main:"Book a 20-min call", cta_sec:"See how it works",
+  t1:"Pay per qualified meeting", t2:"No sales hires needed", t3:"Your main domain stays safe",
+  g1h:"Calendar · New meeting", g1p:"Confirmed", g1t:"Intro call · 30 min", g1m:"Head of Technology · 120-employee company",
+  sl1:"Tue 10:00", sl2:"Thu 10:00", sl3:"Fri 16:00", g2w:"Reply received", g2b:"“We're interested. Can we talk Thursday morning?”",
+  g3s:"qualified meeting on your calendar", ex:"Illustrative example",
+  p_kicker:"The problem", p_title:"Selling well is useless if you never get the meeting",
+  p_sub:"Most B2B companies depend on referrals: good months and empty months.",
+  p1t:"Unpredictable pipeline", p1d:"Relying on referrals makes growth impossible to plan.",
+  p2t:"Hiring is slow and costly", p2d:"A sales rep needs salary, tools and months of ramp-up before results.",
+  p3t:"AI alone doesn't work", p3d:"Generic messages end up in spam and hurt your brand.",
+  h_kicker:"How it works", h_title:"From your ideal customer to your calendar",
+  h_sub:"AI does the heavy lifting. A human reviews every campaign.",
+  s1t:"We define who", s1d:"In 45 minutes we set your ideal customer, your offer and buying signals.",
+  s2t:"We research and write", s2d:"We find the decision-maker and AI drafts personalised messages we review one by one.",
+  s3t:"We reach out and reply", s3d:"Email and LinkedIn from dedicated domains. Every interested lead answered within 24h.",
+  s4t:"Meeting on your calendar", s4d:"The prospect books into your calendar and we log it in your CRM. A clear report every month.",
+  cap1:"Meeting in progress", hu_kicker:"People, not just algorithms",
+  hu_title:"Technology opens the door. People have the conversation.",
+  hu_sub:"Every message is reviewed by someone who understands your business. Every reply is answered with judgement. That's how real conversations with decision-makers reach your calendar.",
+  m1w:"Founder · software company", m1:"Our clients come through referrals, but some months are very empty.",
+  m2:"That's why we only charge for meetings: if we don't get you valid meetings, you pay nothing.",
+  v1t:"Precision", v1:"Only decision-makers.", v2t:"Trust", v2:"Human review.", v3t:"Results", v3:"Pay per meeting.",
+  pl_kicker:"Pricing", pl_title:"You only pay when there's a meeting",
+  pl_sub:"No monthly fee and no lock-in. We only charge for meetings that take place and meet the agreed criteria: decision-making role, a company that fits your profile and at least 15 minutes of conversation.",
+  pl1b:"Most popular", pl1t:"Pay per meeting", pl1p:" / meeting",
+  pl1a:"No monthly fee or lock-in", pl1b2:"Only meetings that take place and qualify", pl1c:"If the prospect doesn't show, we reschedule at no cost", pl1d:"48 h to review each meeting before you're charged",
+  pl_cta:"Get started", pl2t:"Senior executives", pl2p:" / meeting",
+  pl2a:"CEOs or directors at companies with 200+ employees", pl2b:"Deeper account research", pl2c:"Same guarantees as pay per meeting", pl_cta2:"Ask us",
+  pl3t:"Volume", pl3from:"Custom", pl3a:"More than 15 meetings a month", pl3b:"Lower price per meeting", pl3c:"Several markets and languages at once", pl_cta2b:"Let's talk",
+  pl_note:"Prices exclude VAT. Setup (domains and inboxes in your name) depends on the case: we tell you before we start.",
+  k_kicker:"Comparison", k_title:"What does an in-house sales rep cost?",
+  k_sub:"An in-house SDR in Spain, with a manager and tools, costs €6,250–7,500 a month and takes 6–9 months to ramp up.",
+  k_in:"In-house sales rep", k_r1:"SDR salary (with social charges)", k_r2:"Manager overseeing them", k_r3:"Tools, data and phone", k_r4:"Time to ramp up", k_r4v:"6–9 months", k_r5:"Annual turnover", k_tot:"Total per month",
+  k_calc:"Meetings per month", k_n1:"Price per valid meeting", k_n2:"Fixed fee and lock-in", k_n3:"Time to first meetings", k_n3v:"3–4 weeks", k_tot2:"You pay per month",
+  k_note:"In-house cost: NoBuSales estimate for Spain (2026). Every company is different; use it as a reference.",
+  w_kicker:"Why Nortly", w_title:"The best of AI, with human judgement",
+  w_sub:"We don't sell a tool. We sell conversations with people who can buy from you.",
+  c_sw:"AI software", c_ag:"Traditional agency",
+  c1:"What you pay for", c1a:"Licences, results or not", c1b:"A fixed monthly fee", c1c:"Valid meetings",
+  c2:"Who runs it", c2a:"Your team", c2b:"Agency reps", c2c:"AI + human review",
+  c3:"Message quality", c3a:"Generic if nobody reviews", c3b:"Depends on each rep", c3c:"Personalised and reviewed",
+  c4:"Your risk", c4a:"High", c4b:"Medium", c4c:"Low: you only pay for valid meetings",
+  f_kicker:"FAQ", f_title:"What people usually ask us",
+  q1:"What is a qualified meeting?", a1:"A video call with a decision-maker at a company that fits your customer profile, who attends for at least 15 minutes. If it doesn't qualify, you don't pay.",
+  q2:"Will you put my domain at risk?", a2:"No. We send from secondary domains in your name, warmed up and configured. Your main domain is never touched.",
+  q3:"How long until results?", a3:"New inboxes need 2–3 weeks of warm-up. First meetings usually arrive in weeks 3–4, and you pay nothing until then.",
+  q4:"Are you compliant?", a4:"Yes. We use professional data only, disclose the source in the first contact, honour every opt-out and sign a data processing agreement.",
+  q5:"Do you close deals for me?", a5:"No. We get you the meeting with the right person; you close the deal, because nobody knows your product better.",
+  q6:"What if the prospect doesn't show up?", a6:"You don't pay. We reschedule at no cost and only invoice once the meeting takes place.",
+  q7:"How and when do I pay?", a7:"After each meeting you have 48 h to review it. If it meets the agreed criteria, it's charged to the payment method you registered at the start. No fees, no lock-in.",
+  fin_title:"Shall we talk for 20 minutes?", fin_sub:"We'll check whether your market can produce meetings and how many we could get you. No commitment.", fin_cta:"Book a call",
+  legal1:"Legal notice", legal2:"Privacy",
+  a10:"Yes, if you sell to other businesses and each customer is worth more than €3,000. Below that, a €149 meeting rarely pays off, and we'll tell you so.",
+  a11:"We write in Spanish, English, French, Italian and German. By email we work in the US, the UK, Ireland, the Netherlands, France and Mexico. In other markets we use LinkedIn.",
+  a12:"If you want to try it out or need few meetings, pay per meeting. If you want steady volume across several markets, the monthly plan: it includes every meeting and a guaranteed minimum.",
+  a13:"Yes, to research companies and draft messages. A person reviews every message before it goes out and replies to every interested lead.",
+  a14:"Yes. They focus on closing and we fill their calendar. If you'd rather they prospect, we set up the system for them with our setup service.",
+  a8:"No. We write to a small number of hand-picked people, with personalised messages, only in countries where cold B2B email is legal. Every message says who we are and how to opt out.",
+  a9:"Yes. In the first call we get to know your product, and the message focuses on one specific problem your customer has, rather than explaining everything.",
+  an1:"How many companies fit your ideal customer",
+  an2:"How many decision-makers we can reach, and in which countries",
+  an3:"A sample message written for your offer",
+  an4:"How many meetings a month it's realistic to expect",
+  an_kicker:"Free, no commitment",
+  an_sub:"Before you pay anything, we show you what we can do in your market, with numbers.",
+  an_title:"Your market analysis in 24 hours",
+  c5:"Lock-in",
+  c5a:"Often annual",
+  c5b:"Often 3 to 6 months",
+  c5c:"None",
+  cta_free:"Get your free market analysis",
+  duo_us:"We commit to",
+  duo_you:"We ask you to",
+  fin_sub2:"We'll bring your free market analysis: companies, decision-makers and estimated meetings. No commitment.",
+  fm_email:"Work email",
+  fm_err:"It couldn't be sent. Please try again in a few minutes.",
+  fm_info:"We only use your data to prepare your analysis and reply to you. You can ask us to delete it at any time.",
+  fm_name:"Name",
+  fm_ok:"I have read the",
+  fm_ok2:"privacy policy",
+  fm_send:"I want my free analysis",
+  fm_thanks:"Received! We'll send your analysis within 24 working hours.",
+  fm_web:"Your company website",
+  fm_who:"Who do you sell to?",
+  fm_who_ph:"E.g. CFOs at manufacturing companies with 50–200 employees in France",
+  g_kicker:"Guarantees",
+  g_sub:"We're a new company and don't have hundreds of case studies to show you yet. So we take on the risk and put it in writing in the contract.",
+  g_title:"Everything in writing, no small print",
+  ga1d:"If the prospect doesn't show up or doesn't fit the agreed profile, you don't pay.",
+  ga1t:"Only pay for meetings that take place",
+  ga2d:"If a meeting doesn't meet the agreed criteria, you flag it and it isn't invoiced.",
+  ga2t:"48 h to review each meeting",
+  ga3d:"You approve the company list and every message before the first send.",
+  ga3t:"Nothing goes out without your OK",
+  ga4d:"Domains, inboxes, lists and messages are yours, even if you stop working with us.",
+  ga4t:"Everything is yours",
+  ga5d:"Pay per meeting: stop whenever you like. Monthly plan: 30 days' notice.",
+  ga5t:"No lock-in",
+  ga6d:"We only write where it's legal, identify ourselves in the first message and honour every opt-out. We sign a data processing agreement.",
+  ga6t:"Legal in every country",
+  h1c:"More meetings with potential clients.",
+  h1d:"More sales for your business.",
+  legal3:"Cookies",
+  nav_guar:"Guarantees",
+  nav_res:"Resources",
+  nav_serv:"Services",
+  p4d:"You already tried cold email or an agency and only got silence or spam.",
+  p4t:"Campaigns that didn't work",
+  p5d:"Bought lists and contacts who were never going to buy waste your time.",
+  p5t:"Poor-quality contacts",
+  p6d:"Your reps would rather close than search, and the calendar empties.",
+  p6t:"Your team doesn't prospect",
+  pl_sub2:"Per meeting held or with a monthly plan. A meeting counts if it takes place with a decision-maker, at a company that fits your profile, and lasts at least 15 minutes.",
+  pl_title2:"Two ways to pay. No lock-in.",
+  pm_a:"Every meeting we get, included",
+  pm_b:"At least 5 meetings a month from the second month; for each one short, we credit you {M}",
+  pm_c:"Email and LinkedIn, across several markets and languages",
+  pm_d:"Weekly report and monthly review with you",
+  pm_e:"No lock-in: 30 days' notice",
+  pm_p:" / month",
+  pm_price:"{MO}",
+  pm_t:"Monthly plan",
+  priceline:"From €149 per meeting · No fees, no lock-in · First meetings in 3–4 weeks",
+  q10:"Do you work with small companies?",
+  q11:"Which languages and countries do you cover?",
+  q12:"Which suits me better: pay per meeting or the monthly plan?",
+  q13:"Do you use AI?",
+  q14:"I already have sales reps. Is this for me?",
+  q8:"Is this spam?",
+  q9:"Does it work for technical or complex products?",
+  rf_info:"We'll only email you what you ask for. You can unsubscribe with one click in every email.",
+  rf_o1:"The guide and the newsletter",
+  rf_o2:"Just the guide",
+  rf_o3:"Just the newsletter",
+  rf_send:"Send",
+  rf_thanks:"Done! We'll let you know by email.",
+  rf_title:"Get the guide and the newsletter",
+  rf_what:"I want to receive",
+  roi_note:"A rough estimate using the meetings you choose above. It is not a promise of results.",
+  roi_r:"Meetings that turn into a sale",
+  roi_s:"Estimated sales per month",
+  roi_t:"How much could you sell?",
+  roi_v:"Average customer value (€)",
+  roi_x:"For every euro invested",
+  rp1:"Companies that fit",
+  rp1v:"1,240",
+  rp2:"Reachable decision-makers",
+  rp2v:"2,870",
+  rp3:"Markets",
+  rp3v:"US · UK · Ireland",
+  rp4:"Estimated meetings per month",
+  rp_h:"Market analysis",
+  rs1d:"Country by country, across Europe, the US and Latin America: what you can do, under which conditions, and what to avoid.",
+  rs1p:"Free PDF · Coming soon",
+  rs1t:"2027 guide: where is cold B2B email legal?",
+  rs2c:"Use the calculator →",
+  rs2d:"Compare an in-house rep with Nortly and work out how much you could sell.",
+  rs2t:"Cost and return calculator",
+  rs3d:"What works in B2B prospecting, with data from our campaigns. Five minutes a month.",
+  rs3p:"Free",
+  rs3t:"Monthly newsletter",
+  rs_kicker:"Free resources",
+  rs_more:"Videos and ebooks: coming soon.",
+  rs_sub:"The guides and tools we use ourselves. Free.",
+  rs_title:"Learn to prospect without paying a thing",
+  sv1d:"B2B email campaigns from domains in your name, only in countries where it's legal.",
+  sv1p:"{M} / meeting",
+  sv1t:"Meetings via email",
+  sv2d:"Messages from your profile to decision-makers. It also reaches markets where cold email isn't viable.",
+  sv2p:"{M} / meeting",
+  sv2t:"Meetings via LinkedIn",
+  sv3d:"Email and LinkedIn across several markets and languages, with a guaranteed minimum of meetings.",
+  sv3p:"{MO} / month",
+  sv3t:"Managed monthly plan",
+  sv4d:"We build your prospecting system: domains, inboxes, warm-up, tooling and two sequences. Your team runs it.",
+  sv4p:"From {I} · one-off",
+  sv4t:"Setup for your own team",
+  sv5d:"Every company in your market that fits your ideal customer: industry, size, country, website and company-register data. In Excel, ready to work.",
+  sv5p:"From {D}",
+  sv5t:"Company database",
+  sv6c:"Get it free →",
+  sv6d:"How many companies and decision-makers we could reach and how many meetings to expect. Within 24 hours.",
+  sv6t:"Free market analysis",
+  sv_kicker:"Services",
+  sv_sub:"Every service starts the same way: with a free analysis of your market.",
+  sv_title:"Choose how to fill your calendar",
+  t1b:"Only pay for meetings that take place",
+  t2b:"Your domains and lists are yours",
+  ts1d:"Every month, by client and by market.",
+  ts1t:"Meetings booked",
+  ts2d:"Measured in our sending tool, with dates.",
+  ts2t:"Reply rate",
+  ts3d:"Only genuine reviews from clients who have paid for the service.",
+  ts3t:"Client feedback",
+  ts_kicker:"Results",
+  ts_soon:"Coming soon",
+  ts_sub:"We're a new company. We won't show you logos or numbers that aren't ours. This is where we'll publish our first clients' results: real, with numbers and with their permission.",
+  ts_title:"Our first case studies, in progress",
+  us1:"Replying to every interested lead within 24 h.",
+  us2:"Sending you the real numbers every week: sends, replies and meetings.",
+  us3:"Telling you before we start if your market can't produce meetings.",
+  w1:"Day 1",
+  w2:"Week 1",
+  w3:"Weeks 1–3",
+  w4:"From week 3–4",
+  y1:"You: one 45-minute call.",
+  y2:"You: approve every message before it goes out.",
+  y3:"You: see every reply and every interested lead.",
+  y4:"You: walk into the meeting with the prospect's context.",
+  yo1:"Approve messages within 5 working days.",
+  yo2:"Reply to interested leads within 48 h.",
+  yo3:"Attend meetings or give 24 h' notice.",
+  cta_note:"You get it within 24 hours. Free, no commitment.",
+  cta_sec2:"Do the maths",
+  fa1:"With pay per meeting, no. You register a payment method at the start and you're only charged for each meeting that takes place and meets the agreed criteria. The monthly plan is invoiced monthly, with a guaranteed minimum of meetings.",
+  fa10:"It isn't spam. We write to a small number of hand-picked people, with personalised messages, only in countries where cold B2B email is legal. Every message says who we are and how to opt out.",
+  fa11:"Three things: approve messages before they're sent (we ask for this within 5 working days), reply to the interested leads we pass you within 48 hours, and attend meetings or give 24 hours' notice. If an interested lead waits days, they go cold and we both lose the meeting.",
+  fa12:"It depends on the market. New inboxes need a few weeks of preparation before sending. In the free analysis we give you an estimate for your case, and until there are meetings, you don't pay.",
+  fa13:"No. We get you the meeting with the right person; you close the deal, because nobody knows your product better.",
+  fa14:"Yes, to research companies and draft messages. A person reviews every message before it goes out and replies to every interested lead.",
+  fa15:"Because they're no longer reliable: many email apps open messages automatically even if nobody reads them. We measure what matters: replies and meetings.",
+  fa16:"Lists, messages and results are yours. If you want to keep the domains and inboxes, we transfer them to you at cost.",
+  fa17:"Yes. In the first call we get to know your product, and the message focuses on one specific problem your customer has, rather than explaining everything.",
+  fa18:"Yes, if you sell to other businesses and each customer is worth more than {T}. Below that, a {M} meeting rarely pays off, and we'll tell you so.",
+  fa19:"We write in Spanish, English, French, Italian and German. By email we work in the US, the UK, Ireland, the Netherlands, France and Mexico. In other markets we use LinkedIn.",
+  fa2:"A video call with a decision-maker at a company that fits your customer profile, lasting at least 15 minutes. We define it together in writing before we start.",
+  fa20:"Yes. They focus on closing and we fill their calendar. If you'd rather they prospect, we set up the system for them with our setup service.",
+  fa21:"If you want to try it out or need few meetings, pay per meeting. If you want steady volume across several markets, the monthly plan: it includes every meeting and a guaranteed minimum.",
+  fa3:"With pay per meeting, you pay nothing. On the monthly plan, for each meeting short of the minimum we credit you {M}.",
+  fa4:"You're not charged. We reschedule at no cost and only invoice once the meeting takes place.",
+  fa5:"After each meeting you have 48 hours to review it. If it meets the agreed criteria, it's charged and you get a VAT invoice. If not, you flag it and it isn't invoiced.",
+  fa6:"No. You can stop pay per meeting whenever you like. The monthly plan is cancelled with 30 days' notice.",
+  fa7:"Nortly operates from Spain. Its tax details are in the legal notice, we sign a contract with every client and issue VAT invoices.",
+  fa8:"Because we're new and we won't make them up. That's why we take on the risk: no valid meetings, no payment. We'll publish our first clients' real results, with their permission.",
+  fa9:"No. We send from secondary domains in your name, prepared for sending. Your main domain is never touched, and no message goes out without your approval.",
+  fq1:"Do I have to pay anything upfront?",
+  fq10:"Is this spam? Is it legal?",
+  fq11:"What do I have to do?",
+  fq12:"How long until I get meetings?",
+  fq13:"Do you close deals for me?",
+  fq14:"Do you use AI?",
+  fq15:"Why don't you show me open rates?",
+  fq16:"What happens to the domains if I stop working with you?",
+  fq17:"Does it work for technical or complex products?",
+  fq18:"Do you work with small companies?",
+  fq19:"Which languages and countries do you cover?",
+  fq2:"What counts as a valid meeting?",
+  fq20:"I already have sales reps. Is this for me?",
+  fq21:"Pay per meeting or monthly plan?",
+  fq3:"What if you don't get any meetings?",
+  fq4:"What if the prospect doesn't show up?",
+  fq5:"How and when do I pay?",
+  fq6:"Is there a lock-in?",
+  fq7:"Who is behind Nortly?",
+  fq8:"Why don't you have published case studies?",
+  fq9:"Will you put my domain or brand at risk?",
+  fqc1:"Payment and risk",
+  fqc2:"Trust",
+  fqc3:"How we work",
+  fqc4:"Is it right for my company?",
+  ga4d2:"Lists, messages and results are yours. If you leave, we transfer the domains and inboxes to you at cost.",
+  ga4t2:"Your campaign is yours",
+  k2_in:"In-house rep",
+  k2_kicker:"Do the maths",
+  k2_mtg:"Meetings per month once ramped",
+  k2_mtg_h:"The industry median is 10 meetings held per month.",
+  k2_note:"How we calculate: salary × 1.32 (what the employer pays to Spanish social security in 2026: 23.6% common contingencies, 5.5% unemployment, 0.75% MEI, 0.6% training, 0.2% FOGASA and ≈1.5% workplace accidents) ÷ 12, plus tools. The first year includes 3 months of ramp-up at half output. It excludes hiring, training and the manager's time. It is an estimate, not a promise of results.",
+  k2_per:"per meeting, first year",
+  k2_per2:"per meeting, from the first one",
+  k2_r1:"Monthly cost of the rep",
+  k2_r2:"Meetings in the first year",
+  k2_r3:"First-year saving with Nortly",
+  k2_r4:"Possible sales from those meetings",
+  k2_r5:"For every euro paid to Nortly",
+  k2_rate:"Meetings that turn into a sale",
+  k2_sal:"Rep's gross annual salary ({C})",
+  k2_src:"Sources: Spanish Order PJC/297/2026 on contributions · Average SDR salary in Spain, €24,729 base (Payscale, 2026) · Average 3-month ramp and median of 10 meetings a month (The Bridge Group, 2025 report) · LinkedIn Sales Navigator Core, €120.99 a month (LinkedIn).",
+  k2_sub:"Enter your numbers. We use Spain's official 2026 social security rates and public industry data.",
+  k2_title:"What does each meeting cost you with an in-house rep?",
+  k2_tools:"Tools per month ({C})",
+  k2_tools_h:"LinkedIn Sales Navigator, contact data and email sending.",
+  k2_val:"Average customer value ({C})",
+  lm_d:"Leave your email and website. We'll tell you how many companies and decision-makers we could reach for you.",
+  lm_send:"Tell me for free",
+  lm_t:"How many companies in your sector could be in your calendar?",
+  lm_tag:"Free · within 24 h",
+  nav_calc:"Calculator",
+  pr1d:"No referrals means no sales, and you can't plan like that.",
+  pr1t:"“This month depends on someone recommending us.”",
+  pr2d:"Generic messages, a burnt domain and the idea that it doesn't work.",
+  pr2t:"“We tried cold email and nobody replied.”",
+  pr3d:"Your team wastes hours on people with no say and no budget.",
+  pr3t:"“We get leads who were never going to buy.”",
+  pr4d:"Months of salary and training, and the calendar just as empty.",
+  pr4t:"“We hired a sales rep and it didn't work out.”",
+  pr5d:"Prospecting is the job nobody wants. And it shows in the calendar.",
+  pr5t:"“My reps close well, but they don't prospect.”",
+  pr6d:"In a crowded market, only a message written for its reader stands out.",
+  pr6t:"“Everyone is emailing the same clients.”",
+  pr_kicker:"Sound familiar?",
+  pr_sub:"If you recognise yourself in any of these, the problem isn't what you sell: it's how you reach the people who decide.",
+  pr_title:"You have a good product. What you're missing is meetings.",
+  priceline2:"From {M} per meeting · No fees, no lock-in",
+  tb1d:"Every guarantee on this page is in writing.",
+  tb1t:"Signed contract",
+  tb2d:"A data processing agreement with every client.",
+  tb2t:"GDPR compliant",
+  tb3d:"With pay per meeting, you're only charged for meetings held.",
+  tb3t:"Nothing upfront",
+  tb4d:"Verified reviews from our clients.",
+  tb4t:"Reviews on Trustpilot",
+  mk_l:"Prices for:",
+  mk_es:"Spain and Latin America",
+  mk_eu:"Europe",
+  mk_uk:"United Kingdom",
+  mk_us:"United States",
+  k2_ss:"Employer payroll costs (%)",
+  k2_ss_h:"What the company pays on top of salary. It varies by country.",
+  k3_note:"How we calculate: (salary + employer payroll costs) ÷ 12 + tools. The first year includes 3 months of ramp-up at half output. It excludes hiring, training and the manager's time. It is an estimate, not a promise of results.",
+  k3_src:"Starting values for your country. Average SDR base salary: Spain €24,729, France €37,974, Netherlands €36,562, Ireland €32,085, UK £29,462, US $51,244 (Payscale, 2026); Germany €36,000 (JOIN, 2026); Italy €36,020 (WorldSalaries, 2026). Employer costs: Spain 32% (Order PJC/297/2026); UK 15% National Insurance above £5,000 (HMRC); US ≈43% in benefits (BLS); France ≈43% (TopSource, 2026); Italy ≈30% (TopSource, 2026); Netherlands ≈27.65%, Germany ≈21% and Ireland 11.4% PRSI (HTLC, 2026). 3-month ramp and median of 10 meetings a month: The Bridge Group, 2025.",
+  rp_h2:"Your market analysis",
+  rp_tag:"Within 24 h"
+};
+const FR = {
+  nav_how:"Fonctionnement", nav_people:"Humains", nav_plans:"Tarifs", nav_faq:"FAQ",
+  cta_short:"Réserver", cta_short2:"\u00a0un appel",
+  eyebrow:"Prospection B2B avec IA · Relecture humaine",
+  h1a:"Plus de rendez-vous.", h1b:"Plus d'opportunités.",
+  lead:"Nous obtenons des rendez-vous avec les décideurs des entreprises qui peuvent vous acheter. Vous n'avez qu'à vous présenter, et vous ne payez que les rendez-vous conformes aux critères convenus.",
+  cta_main:"Réserver un appel de 20 min", cta_sec:"Voir le fonctionnement",
+  t1:"Paiement par rendez-vous qualifié", t2:"Sans recruter de commerciaux", t3:"Votre domaine principal reste intact",
+  g1h:"Agenda · Nouveau rendez-vous", g1p:"Confirmé", g1t:"Appel de présentation · 30 min", g1m:"Directrice technique · entreprise de 120 salariés",
+  sl1:"Mar 10:00", sl2:"Jeu 10:00", sl3:"Ven 16:00", g2w:"Réponse reçue", g2b:"« Cela nous intéresse. Pouvons-nous en parler jeudi matin ? »",
+  g3s:"rendez-vous qualifié dans votre agenda", ex:"Exemple illustratif",
+  p_kicker:"Le problème", p_title:"Bien vendre ne sert à rien si vous n'obtenez pas le rendez-vous",
+  p_sub:"La plupart des entreprises B2B dépendent des recommandations : des mois pleins et des mois vides.",
+  p1t:"Pipeline irrégulier", p1d:"Dépendre des recommandations rend la croissance impossible à planifier.",
+  p2t:"Recruter coûte cher et prend du temps", p2d:"Un commercial demande un salaire, des outils et des mois de montée en charge avant de produire.",
+  p3t:"L'IA seule ne suffit pas", p3d:"Les messages génériques finissent en spam et nuisent à votre marque.",
+  h_kicker:"Fonctionnement", h_title:"De votre client idéal à votre agenda",
+  h_sub:"L'IA fait le gros du travail. Une personne relit chaque campagne.",
+  s1t:"Nous définissons la cible", s1d:"En 45 minutes, nous fixons votre client idéal, votre offre et les signaux d'achat.",
+  s2t:"Nous recherchons et rédigeons", s2d:"Nous trouvons le décideur et l'IA rédige des messages personnalisés que nous relisons un par un.",
+  s3t:"Nous contactons et répondons", s3d:"Email et LinkedIn depuis des domaines dédiés. Chaque intéressé reçoit une réponse en moins de 24 h.",
+  s4t:"Le rendez-vous dans votre agenda", s4d:"Le prospect réserve dans votre agenda et nous l'enregistrons dans votre CRM. Un rapport clair chaque mois.",
+  cap1:"Réunion en cours", hu_kicker:"Des humains, pas seulement des algorithmes",
+  hu_title:"La technologie ouvre la porte. Les humains mènent la conversation.",
+  hu_sub:"Chaque message est relu par quelqu'un qui comprend votre activité. Chaque réponse est traitée avec discernement. C'est ainsi que de vraies conversations avec des décideurs arrivent dans votre agenda.",
+  m1w:"Fondateur · éditeur de logiciels", m1:"Nos clients arrivent par recommandation, mais certains mois sont très vides.",
+  m2:"C'est pourquoi nous ne facturons que les rendez-vous : sans rendez-vous valide, vous ne payez rien.",
+  v1t:"Précision", v1:"Uniquement des décideurs.", v2t:"Confiance", v2:"Relecture humaine.", v3t:"Résultats", v3:"Paiement par rendez-vous.",
+  pl_kicker:"Tarifs", pl_title:"Vous ne payez que s'il y a rendez-vous",
+  pl_sub:"Sans abonnement ni engagement. Nous ne facturons que les rendez-vous qui ont lieu et respectent les critères convenus : poste décisionnaire, entreprise conforme à votre profil et au moins 15 minutes d'échange.",
+  pl1b:"Le plus choisi", pl1t:"Paiement par rendez-vous", pl1p:" / rendez-vous",
+  pl1a:"Sans abonnement ni engagement", pl1b2:"Uniquement des rendez-vous tenus et valides", pl1c:"Si le prospect ne vient pas, nous le reprogrammons sans frais", pl1d:"48 h pour vérifier chaque rendez-vous avant facturation",
+  pl_cta:"Commencer", pl2t:"Dirigeants", pl2p:" / rendez-vous",
+  pl2a:"PDG ou directeurs d'entreprises de plus de 200 salariés", pl2b:"Recherche approfondie sur chaque compte", pl2c:"Mêmes garanties que le paiement par rendez-vous", pl_cta2:"Nous consulter",
+  pl3t:"Volume", pl3from:"Sur mesure", pl3a:"Plus de 15 rendez-vous par mois", pl3b:"Prix par rendez-vous réduit", pl3c:"Plusieurs marchés et langues à la fois", pl_cta2b:"Parlons-en",
+  pl_note:"Prix hors TVA. La mise en place (domaines et boîtes mail à votre nom) dépend du cas : nous vous l'indiquons avant de commencer.",
+  k_kicker:"Comparatif", k_title:"Combien coûte un commercial en interne ?",
+  k_sub:"Un SDR salarié en Espagne, avec son manager et ses outils, coûte entre 6 250 et 7 500 € par mois et met 6 à 9 mois à être opérationnel.",
+  k_in:"Commercial salarié", k_r1:"Salaire du SDR (charges comprises)", k_r2:"Manager qui l'encadre", k_r3:"Outils, données et téléphone", k_r4:"Délai pour être opérationnel", k_r4v:"6–9 mois", k_r5:"Rotation annuelle", k_tot:"Total par mois",
+  k_calc:"Rendez-vous par mois", k_n1:"Prix par rendez-vous valide", k_n2:"Abonnement et engagement", k_n3:"Délai avant les premiers rendez-vous", k_n3v:"3–4 semaines", k_tot2:"Vous payez par mois",
+  k_note:"Coût d'un commercial interne : estimation de NoBuSales pour l'Espagne (2026). Chaque entreprise est différente ; à utiliser comme référence.",
+  w_kicker:"Pourquoi Nortly", w_title:"Le meilleur de l'IA, avec un regard humain",
+  w_sub:"Nous ne vendons pas un outil. Nous vendons des conversations avec ceux qui peuvent vous acheter.",
+  c_sw:"Logiciel d'IA", c_ag:"Agence traditionnelle",
+  c1:"Ce que vous payez", c1a:"Des licences, résultats ou pas", c1b:"Un forfait mensuel fixe", c1c:"Des rendez-vous valides",
+  c2:"Qui l'exploite", c2a:"Votre équipe", c2b:"Les commerciaux de l'agence", c2c:"IA + relecture humaine",
+  c3:"Qualité des messages", c3a:"Génériques sans relecture", c3b:"Dépend de chaque commercial", c3c:"Personnalisés et relus",
+  c4:"Votre risque", c4a:"Élevé", c4b:"Moyen", c4c:"Faible : vous ne payez que les rendez-vous valides",
+  f_kicker:"Questions fréquentes", f_title:"Ce qu'on nous demande souvent",
+  q1:"Qu'est-ce qu'un rendez-vous qualifié ?", a1:"Une visioconférence avec un décideur d'une entreprise correspondant à votre profil client, d'au moins 15 minutes. S'il ne remplit pas ces critères, il n'est pas facturé.",
+  q2:"Mettez-vous mon domaine en danger ?", a2:"Non. Nous envoyons depuis des domaines secondaires à votre nom, préchauffés et configurés. Votre domaine principal n'est jamais utilisé.",
+  q3:"Combien de temps avant les résultats ?", a3:"Les nouvelles boîtes mail ont besoin de 2 à 3 semaines de préchauffage. Les premiers rendez-vous arrivent en général entre la 3e et la 4e semaine, et vous ne payez rien d'ici là.",
+  q4:"Respectez-vous la réglementation ?", a4:"Oui. Nous n'utilisons que des données professionnelles, indiquons leur source dès le premier contact, respectons chaque désinscription et signons un accord de sous-traitance des données.",
+  q5:"Concluez-vous les ventes à ma place ?", a5:"Non. Nous obtenons le rendez-vous avec la bonne personne ; c'est vous qui concluez, car personne ne connaît mieux votre produit.",
+  q6:"Et si le prospect ne se présente pas ?", a6:"Vous ne payez pas. Nous le reprogrammons sans frais et ne facturons qu'une fois le rendez-vous tenu.",
+  q7:"Comment et quand dois-je payer ?", a7:"Après chaque rendez-vous, vous disposez de 48 h pour le vérifier. S'il respecte les critères, il est débité sur le moyen de paiement enregistré au départ. Sans abonnement ni engagement.",
+  fin_title:"On en parle 20 minutes ?", fin_sub:"Nous vérifions si votre marché peut générer des rendez-vous et combien nous pourrions vous en obtenir. Sans engagement.", fin_cta:"Réserver un appel",
+  legal1:"Mentions légales", legal2:"Confidentialité",
+  a10:"Oui, si vous vendez à des entreprises et que chaque client vaut plus de 3 000 €. En dessous, un rendez-vous à 149 € est rarement rentable, et nous vous le dirons.",
+  a11:"Nous écrivons en espagnol, anglais, français, italien et allemand. Par e-mail, nous travaillons aux États-Unis, au Royaume-Uni, en Irlande, aux Pays-Bas, en France et au Mexique. Sur les autres marchés, nous utilisons LinkedIn.",
+  a12:"Pour tester ou si vous avez besoin de peu de rendez-vous, le paiement par rendez-vous. Pour un volume régulier sur plusieurs marchés, la formule mensuelle : elle inclut tous les rendez-vous et un minimum garanti.",
+  a13:"Oui, pour étudier les entreprises et rédiger des brouillons. Une personne relit chaque message avant l'envoi et répond à chaque prospect intéressé.",
+  a14:"Oui. Ils se concentrent sur la conclusion et nous remplissons leur agenda. Si vous préférez qu'ils prospectent eux-mêmes, nous leur installons le système avec notre mise en place.",
+  a8:"Non. Nous écrivons à un petit nombre de personnes choisies, avec des messages personnalisés, uniquement dans les pays où l'e-mail B2B à froid est légal. Chaque message indique qui nous sommes et comment se désinscrire.",
+  a9:"Oui. Lors du premier appel, nous comprenons votre produit, et le message se concentre sur un problème précis de votre client, sans tout expliquer.",
+  an1:"Combien d'entreprises correspondent à votre client idéal",
+  an2:"Combien de décideurs nous pouvons contacter, et dans quels pays",
+  an3:"Un exemple de message rédigé pour votre offre",
+  an4:"Combien de rendez-vous par mois il est réaliste d'espérer",
+  an_kicker:"Gratuit et sans engagement",
+  an_sub:"Avant de payer quoi que ce soit, nous vous montrons ce que nous pouvons faire sur votre marché, chiffres à l'appui.",
+  an_title:"Votre analyse de marché en 24 heures",
+  c5:"Engagement",
+  c5a:"Souvent annuel",
+  c5b:"Souvent de 3 à 6 mois",
+  c5c:"Aucun",
+  cta_free:"Demandez votre analyse de marché gratuite",
+  duo_us:"Nous nous engageons à",
+  duo_you:"Nous vous demandons de",
+  fin_sub2:"Nous apportons votre analyse de marché gratuite : entreprises, décideurs et rendez-vous estimés. Sans engagement.",
+  fm_email:"E-mail professionnel",
+  fm_err:"L'envoi a échoué. Réessayez dans quelques minutes.",
+  fm_info:"Nous utilisons vos données uniquement pour préparer votre analyse et vous répondre. Vous pouvez demander leur suppression à tout moment.",
+  fm_name:"Prénom",
+  fm_ok:"J'ai lu la",
+  fm_ok2:"politique de confidentialité",
+  fm_send:"Je veux mon analyse gratuite",
+  fm_thanks:"Bien reçu ! Nous vous envoyons votre analyse sous 24 heures ouvrées.",
+  fm_web:"Site web de votre entreprise",
+  fm_who:"À qui vendez-vous ?",
+  fm_who_ph:"Ex. : directeurs financiers d'entreprises industrielles de 50 à 200 salariés en Espagne",
+  g_kicker:"Garanties",
+  g_sub:"Nous sommes une jeune entreprise et n'avons pas encore des centaines de cas à vous montrer. C'est pourquoi nous prenons le risque à notre charge et l'inscrivons dans le contrat.",
+  g_title:"Tout par écrit, sans petites lignes",
+  ga1d:"Si le prospect ne se présente pas ou ne correspond pas au profil convenu, rien n'est facturé.",
+  ga1t:"Vous ne payez que les rendez-vous tenus",
+  ga2d:"Si un rendez-vous ne respecte pas les critères convenus, vous le contestez et il n'est pas facturé.",
+  ga2t:"48 h pour vérifier chaque rendez-vous",
+  ga3d:"Vous validez la liste d'entreprises et chaque message avant le premier envoi.",
+  ga3t:"Rien ne part sans votre accord",
+  ga4d:"Domaines, boîtes mail, listes et messages vous appartiennent, même si vous arrêtez de travailler avec nous.",
+  ga4t:"Tout vous appartient",
+  ga5d:"Paiement par rendez-vous : vous arrêtez quand vous voulez. Formule mensuelle : préavis de 30 jours.",
+  ga5t:"Sans engagement",
+  ga6d:"Nous n'écrivons que là où c'est légal, nous nous identifions dès le premier message et respectons chaque désinscription. Nous signons un contrat de sous-traitance des données.",
+  ga6t:"Légal dans chaque pays",
+  h1c:"Plus de rendez-vous avec des clients potentiels.",
+  h1d:"Plus de ventes pour votre entreprise.",
+  legal3:"Cookies",
+  nav_guar:"Garanties",
+  nav_res:"Ressources",
+  nav_serv:"Services",
+  p4d:"Vous avez déjà essayé l'e-mail à froid ou une agence, et n'avez obtenu que du silence ou du spam.",
+  p4t:"Des campagnes qui n'ont pas marché",
+  p5d:"Les listes achetées et les contacts qui n'allaient jamais acheter vous font perdre du temps.",
+  p5t:"Des contacts de mauvaise qualité",
+  p6d:"Vos commerciaux préfèrent conclure que chercher, et l'agenda se vide.",
+  p6t:"Votre équipe ne prospecte pas",
+  pl_sub2:"Au rendez-vous tenu ou avec une formule mensuelle. Un rendez-vous compte s'il a lieu avec un décideur, dans une entreprise qui correspond à votre profil, et dure au moins 15 minutes.",
+  pl_title2:"Deux façons de payer. Aucun engagement.",
+  pm_a:"Tous les rendez-vous obtenus, inclus",
+  pm_b:"Au moins 5 rendez-vous par mois dès le deuxième mois ; pour chaque rendez-vous manquant, nous vous créditons {M}",
+  pm_c:"E-mail et LinkedIn, sur plusieurs marchés et langues",
+  pm_d:"Rapport hebdomadaire et point mensuel avec vous",
+  pm_e:"Sans engagement : préavis de 30 jours",
+  pm_p:" / mois",
+  pm_price:"{MO}",
+  pm_t:"Formule mensuelle",
+  priceline:"À partir de 149 € par rendez-vous · Sans abonnement ni engagement · Premiers rendez-vous en 3 à 4 semaines",
+  q10:"Travaillez-vous avec de petites entreprises ?",
+  q11:"Dans quelles langues et quels pays travaillez-vous ?",
+  q12:"Que choisir : paiement par rendez-vous ou formule mensuelle ?",
+  q13:"Utilisez-vous l'IA ?",
+  q14:"J'ai déjà des commerciaux. Est-ce pour moi ?",
+  q8:"Est-ce du spam ?",
+  q9:"Cela marche-t-il pour des produits techniques ou complexes ?",
+  rf_info:"Nous vous écrirons uniquement pour vous envoyer ce que vous avez demandé. Désinscription en un clic dans chaque e-mail.",
+  rf_o1:"Le guide et la newsletter",
+  rf_o2:"Uniquement le guide",
+  rf_o3:"Uniquement la newsletter",
+  rf_send:"Envoyer",
+  rf_thanks:"C'est fait ! Nous vous préviendrons par e-mail.",
+  rf_title:"Recevez le guide et la newsletter",
+  rf_what:"Je veux recevoir",
+  roi_note:"Estimation indicative à partir du nombre de rendez-vous choisi plus haut. Ce n'est pas une promesse de résultats.",
+  roi_r:"Rendez-vous qui se transforment en vente",
+  roi_s:"Ventes estimées par mois",
+  roi_t:"Combien pourriez-vous vendre ?",
+  roi_v:"Valeur moyenne d'un client (€)",
+  roi_x:"Pour chaque euro investi",
+  rp1:"Entreprises correspondantes",
+  rp1v:"1 240",
+  rp2:"Décideurs joignables",
+  rp2v:"2 870",
+  rp3:"Marchés",
+  rp3v:"États-Unis · Royaume-Uni · Irlande",
+  rp4:"Rendez-vous estimés par mois",
+  rp_h:"Analyse de marché",
+  rs1d:"Pays par pays, en Europe, aux États-Unis et en Amérique latine : ce que l'on peut faire, à quelles conditions et ce qu'il faut éviter.",
+  rs1p:"PDF gratuit · Bientôt",
+  rs1t:"Guide 2027 : où l'e-mail B2B à froid est-il légal ?",
+  rs2c:"Utiliser le calculateur →",
+  rs2d:"Comparez un commercial interne avec Nortly et calculez combien vous pourriez vendre.",
+  rs2t:"Calculateur de coût et de retour",
+  rs3d:"Ce qui marche en prospection B2B, avec les données de nos campagnes. Cinq minutes par mois.",
+  rs3p:"Gratuit",
+  rs3t:"Newsletter mensuelle",
+  rs_kicker:"Ressources gratuites",
+  rs_more:"Vidéos et e-books : bientôt.",
+  rs_sub:"Les guides et outils que nous utilisons nous-mêmes. Gratuits.",
+  rs_title:"Apprenez à prospecter sans rien payer",
+  sv1d:"Campagnes d'e-mailing B2B depuis des domaines à votre nom, uniquement dans les pays où c'est légal.",
+  sv1p:"{M} / rendez-vous",
+  sv1t:"Rendez-vous par e-mail",
+  sv2d:"Des messages depuis votre profil aux décideurs. Cela touche aussi les marchés où l'e-mail à froid n'est pas possible.",
+  sv2p:"{M} / rendez-vous",
+  sv2t:"Rendez-vous par LinkedIn",
+  sv3d:"E-mail et LinkedIn sur plusieurs marchés et langues, avec un minimum de rendez-vous garanti.",
+  sv3p:"{MO} / mois",
+  sv3t:"Formule mensuelle gérée",
+  sv4d:"Nous montons votre système de prospection : domaines, boîtes mail, préchauffage, outil et deux séquences. Votre équipe l'utilise.",
+  sv4p:"À partir de {I} · paiement unique",
+  sv4t:"Mise en place pour votre équipe",
+  sv5d:"Toutes les entreprises de votre marché qui correspondent à votre client idéal : secteur, taille, pays, site web et données du registre du commerce. Sous Excel, prêtes à être travaillées.",
+  sv5p:"À partir de {D}",
+  sv5t:"Base de données d'entreprises",
+  sv6c:"La demander gratuitement →",
+  sv6d:"Combien d'entreprises et de décideurs nous pourrions contacter, et combien de rendez-vous espérer. En 24 heures.",
+  sv6t:"Analyse de marché gratuite",
+  sv_kicker:"Services",
+  sv_sub:"Tous nos services commencent de la même façon : par une analyse gratuite de votre marché.",
+  sv_title:"Choisissez comment remplir votre agenda",
+  t1b:"Vous ne payez que les rendez-vous tenus",
+  t2b:"Vos domaines et vos listes vous appartiennent",
+  ts1d:"Chaque mois, par client et par marché.",
+  ts1t:"Rendez-vous obtenus",
+  ts2d:"Mesuré dans notre outil d'envoi, daté.",
+  ts2t:"Taux de réponse",
+  ts3d:"Uniquement des avis authentiques de clients qui ont payé le service.",
+  ts3t:"Avis client",
+  ts_kicker:"Résultats",
+  ts_soon:"Bientôt",
+  ts_sub:"Nous sommes une jeune entreprise. Nous ne vous montrerons ni logos ni chiffres qui ne sont pas les nôtres. C'est ici que nous publierons les résultats de nos premiers clients : réels, chiffrés et avec leur accord.",
+  ts_title:"Nos premiers cas clients, en cours",
+  us1:"Répondre à chaque prospect intéressé en moins de 24 h.",
+  us2:"Vous envoyer chaque semaine les vrais chiffres : envois, réponses et rendez-vous.",
+  us3:"Vous dire avant de commencer si votre marché ne permet pas d'obtenir des rendez-vous.",
+  w1:"Jour 1",
+  w2:"Semaine 1",
+  w3:"Semaines 1 à 3",
+  w4:"Dès la semaine 3–4",
+  y1:"Vous : un appel de 45 minutes.",
+  y2:"Vous : vous validez chaque message avant l'envoi.",
+  y3:"Vous : vous voyez chaque réponse et chaque prospect intéressé.",
+  y4:"Vous : vous arrivez au rendez-vous avec le contexte du prospect.",
+  yo1:"Valider les messages sous 5 jours ouvrés.",
+  yo2:"Répondre aux prospects intéressés sous 48 h.",
+  yo3:"Venir aux rendez-vous ou prévenir 24 h à l'avance.",
+  cta_note:"Vous la recevez sous 24 heures. Gratuit et sans engagement.",
+  cta_sec2:"Faites le calcul",
+  fa1:"Avec le paiement par rendez-vous, non. Vous enregistrez un moyen de paiement au départ et seuls les rendez-vous tenus et conformes sont facturés. La formule mensuelle est facturée chaque mois, avec un minimum de rendez-vous garanti.",
+  fa10:"Ce n'est pas du spam. Nous écrivons à un petit nombre de personnes choisies, avec des messages personnalisés, uniquement dans les pays où l'e-mail B2B à froid est légal. Chaque message indique qui nous sommes et comment se désinscrire.",
+  fa11:"Trois choses : valider les messages avant l'envoi (sous 5 jours ouvrés), répondre sous 48 heures aux prospects intéressés que nous vous transmettons, et venir aux rendez-vous ou prévenir 24 heures avant. Un prospect qui attend des jours se refroidit, et nous perdons tous les deux le rendez-vous.",
+  fa12:"Cela dépend du marché. Les nouvelles boîtes mail demandent quelques semaines de préparation avant l'envoi. Dans l'analyse gratuite, nous vous donnons une estimation pour votre cas, et tant qu'il n'y a pas de rendez-vous, vous ne payez pas.",
+  fa13:"Non. Nous obtenons le rendez-vous avec la bonne personne ; c'est vous qui concluez, car personne ne connaît mieux votre produit.",
+  fa14:"Oui, pour étudier les entreprises et rédiger des brouillons. Une personne relit chaque message avant l'envoi et répond à chaque prospect intéressé.",
+  fa15:"Parce qu'il n'est plus fiable : beaucoup de messageries ouvrent les e-mails automatiquement, même si personne ne les lit. Nous mesurons ce qui compte : les réponses et les rendez-vous.",
+  fa16:"Les listes, les messages et les résultats sont à vous. Si vous voulez garder les domaines et boîtes mail, nous vous les cédons à prix coûtant.",
+  fa17:"Oui. Lors du premier appel, nous comprenons votre produit, et le message se concentre sur un problème précis de votre client, sans tout expliquer.",
+  fa18:"Oui, si vous vendez à des entreprises et que chaque client vaut plus de {T}. En dessous, un rendez-vous à {M} est rarement rentable, et nous vous le dirons.",
+  fa19:"Nous écrivons en espagnol, anglais, français, italien et allemand. Par e-mail, nous travaillons aux États-Unis, au Royaume-Uni, en Irlande, aux Pays-Bas, en France et au Mexique. Sur les autres marchés, nous utilisons LinkedIn.",
+  fa2:"Une visioconférence avec un décideur, dans une entreprise qui correspond à votre profil client, d'au moins 15 minutes. Nous le définissons ensemble par écrit avant de commencer.",
+  fa20:"Oui. Ils se concentrent sur la conclusion et nous remplissons leur agenda. Si vous préférez qu'ils prospectent eux-mêmes, nous leur installons le système avec notre mise en place.",
+  fa21:"Pour tester ou pour peu de rendez-vous, le paiement par rendez-vous. Pour un volume régulier sur plusieurs marchés, la formule mensuelle : elle inclut tous les rendez-vous et un minimum garanti.",
+  fa3:"Avec le paiement par rendez-vous, vous ne payez rien. Avec la formule mensuelle, chaque rendez-vous manquant par rapport au minimum vous est crédité {M}.",
+  fa4:"Rien n'est facturé. Nous le reprogrammons sans frais et ne facturons qu'une fois le rendez-vous tenu.",
+  fa5:"Après chaque rendez-vous, vous avez 48 heures pour le vérifier. S'il est conforme, il est facturé avec TVA. Sinon, vous le contestez et il n'est pas facturé.",
+  fa6:"Non. Vous arrêtez le paiement par rendez-vous quand vous voulez. La formule mensuelle se résilie avec un préavis de 30 jours.",
+  fa7:"Nortly opère depuis l'Espagne. Ses données fiscales figurent dans les mentions légales, nous signons un contrat avec chaque client et émettons des factures avec TVA.",
+  fa8:"Parce que nous sommes nouveaux et que nous ne les inventerons pas. C'est pourquoi nous prenons le risque : pas de rendez-vous valides, pas de paiement. Nous publierons les vrais résultats de nos premiers clients, avec leur accord.",
+  fa9:"Non. Nous envoyons depuis des domaines secondaires à votre nom, préparés pour l'envoi. Votre domaine principal n'est jamais touché, et aucun message ne part sans votre accord.",
+  fq1:"Dois-je payer quelque chose à l'avance ?",
+  fq10:"Est-ce du spam ? Est-ce légal ?",
+  fq11:"Qu'est-ce que je dois faire ?",
+  fq12:"Combien de temps avant les premiers rendez-vous ?",
+  fq13:"Concluez-vous les ventes pour moi ?",
+  fq14:"Utilisez-vous l'IA ?",
+  fq15:"Pourquoi ne me montrez-vous pas le taux d'ouverture ?",
+  fq16:"Que deviennent les domaines si j'arrête ?",
+  fq17:"Cela marche-t-il pour des produits techniques ou complexes ?",
+  fq18:"Travaillez-vous avec de petites entreprises ?",
+  fq19:"Dans quelles langues et quels pays travaillez-vous ?",
+  fq2:"Qu'est-ce qu'un rendez-vous valide ?",
+  fq20:"J'ai déjà des commerciaux. Est-ce pour moi ?",
+  fq21:"Paiement par rendez-vous ou formule mensuelle ?",
+  fq3:"Et si vous n'obtenez pas de rendez-vous ?",
+  fq4:"Et si le prospect ne se présente pas ?",
+  fq5:"Comment et quand dois-je payer ?",
+  fq6:"Y a-t-il un engagement ?",
+  fq7:"Qui se cache derrière Nortly ?",
+  fq8:"Pourquoi n'avez-vous pas de cas clients publiés ?",
+  fq9:"Allez-vous mettre en danger mon domaine ou ma marque ?",
+  fqc1:"Paiement et risque",
+  fqc2:"Confiance",
+  fqc3:"Notre méthode",
+  fqc4:"Est-ce adapté à mon entreprise ?",
+  ga4d2:"Les listes, les messages et les résultats sont à vous. Si vous partez, nous vous cédons les domaines et boîtes mail à prix coûtant.",
+  ga4t2:"Votre campagne vous appartient",
+  k2_in:"Commercial interne",
+  k2_kicker:"Faites le calcul",
+  k2_mtg:"Rendez-vous par mois une fois opérationnel",
+  k2_mtg_h:"La médiane du secteur est de 10 rendez-vous tenus par mois.",
+  k2_note:"Notre calcul : salaire × 1,32 (ce que l'employeur verse à la sécurité sociale espagnole en 2026 : 23,6 % contingences communes, 5,5 % chômage, 0,75 % MEI, 0,6 % formation, 0,2 % FOGASA et ≈1,5 % accidents du travail) ÷ 12, plus les outils. La première année compte 3 mois de montée en charge à mi-rendement. Hors recrutement, formation et temps du manager. C'est une estimation, pas une promesse de résultats.",
+  k2_per:"par rendez-vous, la première année",
+  k2_per2:"par rendez-vous, dès le premier",
+  k2_r1:"Coût mensuel du commercial",
+  k2_r2:"Rendez-vous la première année",
+  k2_r3:"Économie la première année avec Nortly",
+  k2_r4:"Ventes possibles avec ces rendez-vous",
+  k2_r5:"Pour chaque euro payé à Nortly",
+  k2_rate:"Rendez-vous qui se transforment en vente",
+  k2_sal:"Salaire brut annuel du commercial ({C})",
+  k2_src:"Sources : arrêté espagnol PJC/297/2026 sur les cotisations · Salaire moyen d'un SDR en Espagne, 24 729 € de fixe (Payscale, 2026) · Montée en charge moyenne de 3 mois et médiane de 10 rendez-vous par mois (The Bridge Group, rapport 2025) · LinkedIn Sales Navigator Core, 120,99 € par mois (LinkedIn).",
+  k2_sub:"Saisissez vos chiffres. Nous utilisons les taux officiels de cotisations espagnols de 2026 et des données publiques du secteur.",
+  k2_title:"Combien vous coûte chaque rendez-vous avec un commercial interne ?",
+  k2_tools:"Outils par mois ({C})",
+  k2_tools_h:"LinkedIn Sales Navigator, données de contact et envoi d'e-mails.",
+  k2_val:"Valeur moyenne d'un client ({C})",
+  lm_d:"Laissez votre e-mail et votre site. Nous vous dirons combien d'entreprises et de décideurs nous pourrions contacter pour vous.",
+  lm_send:"Je veux le savoir",
+  lm_t:"Combien d'entreprises de votre secteur pourraient être dans votre agenda ?",
+  lm_tag:"Gratuit · en 24 h",
+  nav_calc:"Calculateur",
+  pr1d:"Sans recommandations, pas de ventes, et impossible de planifier.",
+  pr1t:"« Ce mois-ci dépend d'une recommandation. »",
+  pr2d:"Messages génériques, domaine grillé et l'idée que ça ne marche pas.",
+  pr2t:"« On a essayé l'e-mail à froid et personne n'a répondu. »",
+  pr3d:"Votre équipe perd des heures avec des gens sans pouvoir de décision ni budget.",
+  pr3t:"« On reçoit des contacts qui n'allaient jamais acheter. »",
+  pr4d:"Des mois de salaire et de formation, et l'agenda toujours aussi vide.",
+  pr4t:"« On a recruté un commercial et ça n'a pas marché. »",
+  pr5d:"Prospecter, c'est le travail que personne ne veut faire. Et ça se voit dans l'agenda.",
+  pr5t:"« Mes commerciaux concluent bien, mais ne prospectent pas. »",
+  pr6d:"Sur un marché saturé, seul ressort le message écrit pour celui qui le lit.",
+  pr6t:"« Tout le monde écrit aux mêmes clients. »",
+  pr_kicker:"Ça vous parle ?",
+  pr_sub:"Si vous vous reconnaissez dans l'une de ces phrases, le problème n'est pas ce que vous vendez : c'est la façon d'atteindre ceux qui décident.",
+  pr_title:"Vous avez un bon produit. Ce qui vous manque, ce sont des rendez-vous.",
+  priceline2:"À partir de {M} par rendez-vous · Sans abonnement ni engagement",
+  tb1d:"Chaque garantie de cette page est écrite noir sur blanc.",
+  tb1t:"Contrat signé",
+  tb2d:"Un contrat de sous-traitance des données avec chaque client.",
+  tb2t:"Conformes au RGPD",
+  tb3d:"Avec le paiement par rendez-vous, seuls les rendez-vous tenus sont facturés.",
+  tb3t:"Rien à l'avance",
+  tb4d:"Avis vérifiés de nos clients.",
+  tb4t:"Avis sur Trustpilot",
+  mk_l:"Tarifs pour :",
+  mk_es:"Espagne et Amérique latine",
+  mk_eu:"Europe",
+  mk_uk:"Royaume-Uni",
+  mk_us:"États-Unis",
+  k2_ss:"Charges patronales (%)",
+  k2_ss_h:"Ce que l'entreprise paie en plus du salaire. Varie selon le pays.",
+  k3_note:"Notre calcul : (salaire + charges patronales) ÷ 12 + outils. La première année compte 3 mois de montée en charge à mi-rendement. Hors recrutement, formation et temps du manager. C'est une estimation, pas une promesse de résultats.",
+  k3_src:"Valeurs de départ selon votre pays. Salaire fixe moyen d'un SDR : Espagne 24 729 €, France 37 974 €, Pays-Bas 36 562 €, Irlande 32 085 €, Royaume-Uni 29 462 £, États-Unis 51 244 $ (Payscale, 2026) ; Allemagne 36 000 € (JOIN, 2026) ; Italie 36 020 € (WorldSalaries, 2026). Charges patronales : Espagne 32 % (arrêté PJC/297/2026) ; Royaume-Uni 15 % de National Insurance au-delà de 5 000 £ (HMRC) ; États-Unis ≈43 % d'avantages (BLS) ; France ≈43 % (TopSource, 2026) ; Italie ≈30 % (TopSource, 2026) ; Pays-Bas ≈27,65 %, Allemagne ≈21 % et Irlande 11,4 % de PRSI (HTLC, 2026). Montée en charge de 3 mois et médiane de 10 rendez-vous par mois : The Bridge Group, 2025.",
+  rp_h2:"Votre analyse de marché",
+  rp_tag:"Sous 24 h"
+};
+const IT = {
+  nav_how:"Come funziona", nav_people:"Persone", nav_plans:"Prezzi", nav_faq:"FAQ",
+  cta_short:"Prenota", cta_short2:"\u00a0una chiamata",
+  eyebrow:"Prospezione B2B con IA · Revisione umana",
+  h1a:"Più riunioni.", h1b:"Più opportunità.",
+  lead:"Otteniamo riunioni con chi decide nelle aziende che possono comprare da te. Tu partecipi soltanto, e paghi solo le riunioni che rispettano i criteri concordati.",
+  cta_main:"Prenota una chiamata di 20 min", cta_sec:"Scopri come funziona",
+  t1:"Paghi per riunione qualificata", t2:"Senza assumere commerciali", t3:"Il tuo dominio principale resta intatto",
+  g1h:"Calendario · Nuova riunione", g1p:"Confermata", g1t:"Chiamata di presentazione · 30 min", g1m:"Direttrice tecnica · azienda di 120 dipendenti",
+  sl1:"Mar 10:00", sl2:"Gio 10:00", sl3:"Ven 16:00", g2w:"Risposta ricevuta", g2b:"«Ci interessa. Possiamo parlarne giovedì mattina?»",
+  g3s:"riunione qualificata nel tuo calendario", ex:"Esempio illustrativo",
+  p_kicker:"Il problema", p_title:"Vendere bene non serve se non arrivi alla riunione",
+  p_sub:"La maggior parte delle aziende B2B dipende dal passaparola: mesi pieni e mesi vuoti.",
+  p1t:"Pipeline irregolare", p1d:"Dipendere dalle referenze rende impossibile pianificare la crescita.",
+  p2t:"Assumere è lento e costoso", p2d:"Un commerciale richiede stipendio, strumenti e mesi di inserimento prima di dare risultati.",
+  p3t:"L'IA da sola non funziona", p3d:"I messaggi generici finiscono nello spam e danneggiano il tuo marchio.",
+  h_kicker:"Come funziona", h_title:"Dal tuo cliente ideale al tuo calendario",
+  h_sub:"L'IA fa il lavoro pesante. Una persona rivede ogni campagna.",
+  s1t:"Definiamo il target", s1d:"In 45 minuti fissiamo il tuo cliente ideale, l'offerta e i segnali d'acquisto.",
+  s2t:"Ricerchiamo e scriviamo", s2d:"Troviamo chi decide e l'IA scrive messaggi personalizzati che rivediamo uno per uno.",
+  s3t:"Contattiamo e rispondiamo", s3d:"Email e LinkedIn da domini dedicati. Ogni interessato riceve risposta entro 24 ore.",
+  s4t:"La riunione nel tuo calendario", s4d:"Il prospect prenota nel tuo calendario e la registriamo nel tuo CRM. Un report chiaro ogni mese.",
+  cap1:"Riunione in corso", hu_kicker:"Persone, non solo algoritmi",
+  hu_title:"La tecnologia apre la porta. La conversazione la fanno le persone.",
+  hu_sub:"Ogni messaggio è rivisto da qualcuno che capisce il tuo business. Ogni risposta è gestita con criterio. Così arrivano nel tuo calendario conversazioni reali con chi decide.",
+  m1w:"Fondatore · azienda di software", m1:"I clienti ci arrivano tramite referenze, ma alcuni mesi sono molto vuoti.",
+  m2:"Per questo facciamo pagare solo le riunioni: se non otteniamo riunioni valide, non paghi nulla.",
+  v1t:"Precisione", v1:"Solo chi decide.", v2t:"Fiducia", v2:"Revisione umana.", v3t:"Risultati", v3:"Paghi per riunione.",
+  pl_kicker:"Prezzi", pl_title:"Paghi solo quando c'è una riunione",
+  pl_sub:"Nessun canone mensile e nessun vincolo. Facciamo pagare solo le riunioni che si svolgono e rispettano i criteri concordati: ruolo decisionale, azienda in linea con il tuo profilo e almeno 15 minuti di conversazione.",
+  pl1b:"Il più scelto", pl1t:"Pagamento per riunione", pl1p:" / riunione",
+  pl1a:"Nessun canone né vincolo", pl1b2:"Solo riunioni svolte e valide", pl1c:"Se il prospect non si presenta, la ripianifichiamo senza costi", pl1d:"48 ore per verificare ogni riunione prima dell'addebito",
+  pl_cta:"Inizia", pl2t:"Top manager", pl2p:" / riunione",
+  pl2a:"CEO o direttori di aziende con oltre 200 dipendenti", pl2b:"Ricerca più approfondita sull'account", pl2c:"Stesse garanzie del pagamento per riunione", pl_cta2:"Chiedi info",
+  pl3t:"Volume", pl3from:"Su misura", pl3a:"Più di 15 riunioni al mese", pl3b:"Prezzo per riunione ridotto", pl3c:"Più mercati e lingue insieme", pl_cta2b:"Parliamone",
+  pl_note:"Prezzi IVA esclusa. L'avvio (domini e caselle email a tuo nome) dipende dal caso: te lo diciamo prima di iniziare.",
+  k_kicker:"Confronto", k_title:"Quanto costa un commerciale interno?",
+  k_sub:"Un SDR assunto in Spagna, con il suo responsabile e i suoi strumenti, costa tra 6.250 e 7.500 € al mese e impiega 6–9 mesi per rendere.",
+  k_in:"Commerciale interno", k_r1:"Stipendio dell'SDR (con contributi)", k_r2:"Responsabile che lo guida", k_r3:"Strumenti, dati e telefono", k_r4:"Tempo per rendere", k_r4v:"6–9 mesi", k_r5:"Turnover annuo", k_tot:"Totale al mese",
+  k_calc:"Riunioni al mese", k_n1:"Prezzo per riunione valida", k_n2:"Canone fisso e vincolo", k_n3:"Tempo fino alle prime riunioni", k_n3v:"3–4 settimane", k_tot2:"Paghi al mese",
+  k_note:"Costo di un commerciale interno: stima di NoBuSales per la Spagna (2026). Ogni azienda è diversa; usalo come riferimento.",
+  w_kicker:"Perché Nortly", w_title:"Il meglio dell'IA, con criterio umano",
+  w_sub:"Non vendiamo uno strumento. Vendiamo conversazioni con chi può comprare da te.",
+  c_sw:"Software di IA", c_ag:"Agenzia tradizionale",
+  c1:"Cosa paghi", c1a:"Licenze, con o senza risultati", c1b:"Un canone mensile fisso", c1c:"Riunioni valide",
+  c2:"Chi lo gestisce", c2a:"Il tuo team", c2b:"I commerciali dell'agenzia", c2c:"IA + revisione umana",
+  c3:"Qualità dei messaggi", c3a:"Generici se nessuno li rivede", c3b:"Dipende dal singolo commerciale", c3c:"Personalizzati e rivisti",
+  c4:"Il tuo rischio", c4a:"Alto", c4b:"Medio", c4c:"Basso: paghi solo le riunioni valide",
+  f_kicker:"Domande frequenti", f_title:"Cosa ci chiedono più spesso",
+  q1:"Cos'è una riunione qualificata?", a1:"Una videochiamata di almeno 15 minuti con una persona con potere decisionale, in un'azienda in linea con il tuo profilo cliente. Se non rispetta i criteri, non si paga.",
+  q2:"Mettete a rischio il mio dominio?", a2:"No. Inviamo da domini secondari a tuo nome, riscaldati e configurati. Il tuo dominio principale non viene mai toccato.",
+  q3:"Quanto ci vuole per avere risultati?", a3:"Le nuove caselle email hanno bisogno di 2–3 settimane di riscaldamento. Le prime riunioni arrivano di solito tra la terza e la quarta settimana, e fino ad allora non paghi nulla.",
+  q4:"Rispettate la normativa?", a4:"Sì. Usiamo solo dati professionali, indichiamo la fonte nel primo contatto, rispettiamo ogni disiscrizione e firmiamo un accordo di trattamento dei dati.",
+  q5:"Chiudete voi le vendite?", a5:"No. Otteniamo la riunione con la persona giusta; la vendita la chiudi tu, che conosci il tuo prodotto meglio di chiunque altro.",
+  q6:"E se il prospect non si presenta?", a6:"Non paghi. La ripianifichiamo senza costi e fatturiamo solo quando la riunione si svolge.",
+  q7:"Come e quando pago?", a7:"Dopo ogni riunione hai 48 ore per verificarla. Se rispetta i criteri, viene addebitata sul metodo di pagamento registrato all'inizio. Nessun canone, nessun vincolo.",
+  fin_title:"Ne parliamo per 20 minuti?", fin_sub:"Verifichiamo se il tuo mercato può generare riunioni e quante potremmo ottenerne per te. Senza impegno.", fin_cta:"Prenota una chiamata",
+  legal1:"Note legali", legal2:"Privacy",
+  a10:"Sì, se vendi ad altre aziende e ogni cliente vale più di 3.000 €. Sotto questa cifra, una riunione da 149 € raramente conviene, e te lo diremo.",
+  a11:"Scriviamo in spagnolo, inglese, francese, italiano e tedesco. Via email lavoriamo in USA, Regno Unito, Irlanda, Paesi Bassi, Francia e Messico. Negli altri mercati usiamo LinkedIn.",
+  a12:"Se vuoi provare o ti servono poche riunioni, il pagamento a riunione. Se vuoi un volume stabile su più mercati, il piano mensile: include tutte le riunioni e un minimo garantito.",
+  a13:"Sì, per studiare le aziende e scrivere bozze. Una persona rivede ogni messaggio prima dell'invio e risponde a ogni interessato.",
+  a14:"Sì. Loro si concentrano sul chiudere e noi riempiamo la loro agenda. Se preferisci che facciano prospezione loro, gli installiamo il sistema con l'implementazione.",
+  a8:"No. Scriviamo a poche persone scelte, con messaggi personalizzati, solo nei paesi dove le email B2B a freddo sono legali. Ogni messaggio dice chi siamo e come disiscriversi.",
+  a9:"Sì. Nella prima chiamata capiamo il tuo prodotto, e il messaggio si concentra su un problema concreto del tuo cliente, senza spiegare tutto.",
+  an1:"Quante aziende sono in linea con il tuo cliente ideale",
+  an2:"Quanti decisori possiamo contattare e in quali paesi",
+  an3:"Un messaggio di esempio scritto per la tua offerta",
+  an4:"Quante riunioni al mese è realistico aspettarsi",
+  an_kicker:"Gratis e senza impegno",
+  an_sub:"Prima che tu paghi qualcosa, ti mostriamo cosa possiamo fare nel tuo mercato, con i numeri.",
+  an_title:"La tua analisi di mercato in 24 ore",
+  c5:"Vincolo",
+  c5a:"Spesso annuale",
+  c5b:"Spesso da 3 a 6 mesi",
+  c5c:"Nessuno",
+  cta_free:"Richiedi la tua analisi di mercato gratuita",
+  duo_us:"Ci impegniamo a",
+  duo_you:"Ti chiediamo di",
+  fin_sub2:"Ti portiamo la tua analisi di mercato gratuita: aziende, decisori e riunioni stimate. Senza impegno.",
+  fm_email:"Email aziendale",
+  fm_err:"Invio non riuscito. Riprova tra qualche minuto.",
+  fm_info:"Usiamo i tuoi dati solo per preparare la tua analisi e risponderti. Puoi chiederci di cancellarli quando vuoi.",
+  fm_name:"Nome",
+  fm_ok:"Ho letto",
+  fm_ok2:"l'informativa sulla privacy",
+  fm_send:"Voglio la mia analisi gratuita",
+  fm_thanks:"Ricevuto! Ti inviamo la tua analisi entro 24 ore lavorative.",
+  fm_web:"Sito web della tua azienda",
+  fm_who:"A chi vendi?",
+  fm_who_ph:"Es.: direttori finanziari di aziende industriali da 50 a 200 dipendenti in Francia",
+  g_kicker:"Garanzie",
+  g_sub:"Siamo un'azienda nuova e non abbiamo ancora centinaia di casi da mostrarti. Per questo il rischio lo prendiamo noi e lo mettiamo per iscritto nel contratto.",
+  g_title:"Tutto per iscritto, senza clausole nascoste",
+  ga1d:"Se il prospect non si presenta o non rispetta il profilo concordato, non si paga.",
+  ga1t:"Paghi solo le riunioni che si tengono",
+  ga2d:"Se una riunione non rispetta quanto concordato, la contesti e non viene fatturata.",
+  ga2t:"48 ore per verificare ogni riunione",
+  ga3d:"Approvi la lista di aziende e ogni messaggio prima del primo invio.",
+  ga3t:"Nulla parte senza il tuo ok",
+  ga4d:"Domini, caselle, liste e messaggi sono tuoi, anche se smetti di lavorare con noi.",
+  ga4t:"Tutto è tuo",
+  ga5d:"Pagamento a riunione: smetti quando vuoi. Piano mensile: preavviso di 30 giorni.",
+  ga5t:"Nessun vincolo",
+  ga6d:"Scriviamo solo dove è legale, ci identifichiamo nel primo messaggio e rispettiamo ogni disiscrizione. Firmiamo un accordo sul trattamento dei dati.",
+  ga6t:"Legale in ogni paese",
+  h1c:"Più riunioni con potenziali clienti.",
+  h1d:"Più vendite per la tua azienda.",
+  legal3:"Cookie",
+  nav_guar:"Garanzie",
+  nav_res:"Risorse",
+  nav_serv:"Servizi",
+  p4d:"Hai già provato le email a freddo o un'agenzia e hai ottenuto solo silenzio o spam.",
+  p4t:"Campagne che non hanno funzionato",
+  p5d:"Liste comprate e contatti che non avrebbero mai comprato ti fanno perdere tempo.",
+  p5t:"Contatti di bassa qualità",
+  p6d:"I tuoi commerciali preferiscono chiudere che cercare, e l'agenda si svuota.",
+  p6t:"Il tuo team non fa prospezione",
+  pl_sub2:"A riunione tenuta o con un piano mensile. Una riunione conta se si tiene con un decisore, in un'azienda in linea con il tuo profilo, e dura almeno 15 minuti.",
+  pl_title2:"Due modi di pagare. Nessun vincolo.",
+  pm_a:"Tutte le riunioni che otteniamo, incluse",
+  pm_b:"Almeno 5 riunioni al mese dal secondo mese; per ognuna che manca, ti accreditiamo {M}",
+  pm_c:"Email e LinkedIn, su più mercati e lingue",
+  pm_d:"Report settimanale e revisione mensile con te",
+  pm_e:"Nessun vincolo: preavviso di 30 giorni",
+  pm_p:" / mese",
+  pm_price:"{MO}",
+  pm_t:"Piano mensile",
+  priceline:"Da 149 € a riunione · Nessun canone né vincolo · Prime riunioni in 3–4 settimane",
+  q10:"Lavorate con piccole aziende?",
+  q11:"In quali lingue e paesi lavorate?",
+  q12:"Cosa mi conviene: pagamento a riunione o piano mensile?",
+  q13:"Usate l'IA?",
+  q14:"Ho già dei commerciali. Fa per me?",
+  q8:"È spam?",
+  q9:"Funziona per prodotti tecnici o complessi?",
+  rf_info:"Ti scriveremo solo per inviarti ciò che hai chiesto. Puoi disiscriverti con un clic in ogni email.",
+  rf_o1:"La guida e la newsletter",
+  rf_o2:"Solo la guida",
+  rf_o3:"Solo la newsletter",
+  rf_send:"Invia",
+  rf_thanks:"Fatto! Ti avviseremo via email.",
+  rf_title:"Ricevi la guida e la newsletter",
+  rf_what:"Voglio ricevere",
+  roi_note:"Stima indicativa con le riunioni scelte sopra. Non è una promessa di risultati.",
+  roi_r:"Riunioni che diventano una vendita",
+  roi_s:"Vendite stimate al mese",
+  roi_t:"Quanto potresti vendere?",
+  roi_v:"Valore medio di un cliente (€)",
+  roi_x:"Per ogni euro investito",
+  rp1:"Aziende in linea",
+  rp1v:"1.240",
+  rp2:"Decisori contattabili",
+  rp2v:"2.870",
+  rp3:"Mercati",
+  rp3v:"USA · Regno Unito · Irlanda",
+  rp4:"Riunioni stimate al mese",
+  rp_h:"Analisi di mercato",
+  rs1d:"Paese per paese, in Europa, Stati Uniti e America Latina: cosa si può fare, a quali condizioni e cosa evitare.",
+  rs1p:"PDF gratuito · Prossimamente",
+  rs1t:"Guida 2027: dove sono legali le email B2B a freddo?",
+  rs2c:"Usa il calcolatore →",
+  rs2d:"Confronta un commerciale interno con Nortly e calcola quanto potresti vendere.",
+  rs2t:"Calcolatore di costi e ritorno",
+  rs3d:"Cosa funziona nella prospezione B2B, con i dati delle nostre campagne. Cinque minuti al mese.",
+  rs3p:"Gratis",
+  rs3t:"Newsletter mensile",
+  rs_kicker:"Risorse gratuite",
+  rs_more:"Video ed ebook: prossimamente.",
+  rs_sub:"Le guide e gli strumenti che usiamo noi. Gratis.",
+  rs_title:"Impara a fare prospezione senza pagare nulla",
+  sv1d:"Campagne email B2B da domini a tuo nome, solo nei paesi dove è legale.",
+  sv1p:"{M} / riunione",
+  sv1t:"Riunioni via email",
+  sv2d:"Messaggi dal tuo profilo a chi decide. Arriva anche nei mercati dove l'email a freddo non è praticabile.",
+  sv2p:"{M} / riunione",
+  sv2t:"Riunioni via LinkedIn",
+  sv3d:"Email e LinkedIn su più mercati e lingue, con un minimo di riunioni garantito.",
+  sv3p:"{MO} / mese",
+  sv3t:"Piano mensile gestito",
+  sv4d:"Costruiamo il tuo sistema di prospezione: domini, caselle, riscaldamento, strumento e due sequenze. Il tuo team lo usa.",
+  sv4p:"Da {I} · pagamento unico",
+  sv4t:"Implementazione per il tuo team",
+  sv5d:"Tutte le aziende del tuo mercato in linea con il tuo cliente ideale: settore, dimensione, paese, sito web e dati del registro delle imprese. In Excel, pronte da lavorare.",
+  sv5p:"Da {D}",
+  sv5t:"Database di aziende",
+  sv6c:"Richiedila gratis →",
+  sv6d:"Quante aziende e decisori potremmo contattare e quante riunioni aspettarti. In 24 ore.",
+  sv6t:"Analisi di mercato gratuita",
+  sv_kicker:"Servizi",
+  sv_sub:"Tutti i servizi iniziano allo stesso modo: con un'analisi gratuita del tuo mercato.",
+  sv_title:"Scegli come riempire la tua agenda",
+  t1b:"Paghi solo le riunioni che si tengono",
+  t2b:"Domini e liste sono tuoi",
+  ts1d:"Ogni mese, per cliente e per mercato.",
+  ts1t:"Riunioni ottenute",
+  ts2d:"Misurato nel nostro strumento di invio, con data.",
+  ts2t:"Tasso di risposta",
+  ts3d:"Solo opinioni autentiche di clienti che hanno pagato il servizio.",
+  ts3t:"Opinione del cliente",
+  ts_kicker:"Risultati",
+  ts_soon:"Prossimamente",
+  ts_sub:"Siamo un'azienda nuova. Non ti mostreremo loghi né numeri che non sono nostri. Qui pubblicheremo i risultati dei nostri primi clienti: reali, con i numeri e con il loro permesso.",
+  ts_title:"I nostri primi casi, in costruzione",
+  us1:"Rispondere a ogni interessato entro 24 ore.",
+  us2:"Inviarti ogni settimana i numeri reali: invii, risposte e riunioni.",
+  us3:"Dirti prima di iniziare se il tuo mercato non può generare riunioni.",
+  w1:"Giorno 1",
+  w2:"Settimana 1",
+  w3:"Settimane 1–3",
+  w4:"Dalla settimana 3–4",
+  y1:"Tu: una chiamata di 45 minuti.",
+  y2:"Tu: approvi ogni messaggio prima dell'invio.",
+  y3:"Tu: vedi ogni risposta e ogni interessato.",
+  y4:"Tu: arrivi alla riunione con il contesto del prospect.",
+  yo1:"Approvare i messaggi entro 5 giorni lavorativi.",
+  yo2:"Rispondere agli interessati entro 48 ore.",
+  yo3:"Presentarti alle riunioni o avvisare con 24 ore di anticipo.",
+  cta_note:"La ricevi entro 24 ore. Gratis e senza impegno.",
+  cta_sec2:"Fai i conti",
+  fa1:"Con il pagamento a riunione, no. Registri un metodo di pagamento all'inizio e si paga solo ogni riunione tenuta e conforme. Il piano mensile si fattura ogni mese, con un minimo di riunioni garantito.",
+  fa10:"Non è spam. Scriviamo a poche persone scelte, con messaggi personalizzati, solo nei paesi dove le email B2B a freddo sono legali. Ogni messaggio dice chi siamo e come disiscriversi.",
+  fa11:"Tre cose: approvare i messaggi prima dell'invio (entro 5 giorni lavorativi), rispondere entro 48 ore agli interessati che ti passiamo e presentarti alle riunioni o avvisare con 24 ore di anticipo. Se un interessato aspetta giorni, si raffredda e perdiamo la riunione entrambi.",
+  fa12:"Dipende dal mercato. Le caselle nuove richiedono alcune settimane di preparazione prima dell'invio. Nell'analisi gratuita ti diamo una stima per il tuo caso, e finché non ci sono riunioni, non paghi.",
+  fa13:"No. Otteniamo la riunione con la persona giusta; la vendita la chiudi tu, che conosci il tuo prodotto meglio di chiunque.",
+  fa14:"Sì, per studiare le aziende e scrivere bozze. Una persona rivede ogni messaggio prima dell'invio e risponde a ogni interessato.",
+  fa15:"Perché non è più affidabile: molti programmi di posta aprono le email in automatico anche se nessuno le legge. Misuriamo ciò che conta: risposte e riunioni.",
+  fa16:"Liste, messaggi e risultati sono tuoi. Se vuoi tenere domini e caselle, te li trasferiamo al solo costo.",
+  fa17:"Sì. Nella prima chiamata capiamo il tuo prodotto, e il messaggio si concentra su un problema concreto del tuo cliente, senza spiegare tutto.",
+  fa18:"Sì, se vendi ad altre aziende e ogni cliente vale più di {T}. Sotto questa cifra, una riunione da {M} raramente conviene, e te lo diremo.",
+  fa19:"Scriviamo in spagnolo, inglese, francese, italiano e tedesco. Via email lavoriamo in USA, Regno Unito, Irlanda, Paesi Bassi, Francia e Messico. Negli altri mercati usiamo LinkedIn.",
+  fa2:"Una videochiamata con un decisore, in un'azienda in linea con il tuo profilo cliente, di almeno 15 minuti. La definiamo insieme per iscritto prima di iniziare.",
+  fa20:"Sì. Loro si concentrano sul chiudere e noi riempiamo la loro agenda. Se preferisci che facciano prospezione loro, gli installiamo il sistema con l'implementazione.",
+  fa21:"Per provare o per poche riunioni, il pagamento a riunione. Per un volume stabile su più mercati, il piano mensile: include tutte le riunioni e un minimo garantito.",
+  fa3:"Con il pagamento a riunione, non paghi nulla. Nel piano mensile, per ogni riunione che manca al minimo ti accreditiamo {M}.",
+  fa4:"Non si paga. La riprogrammiamo senza costi e fatturiamo solo quando la riunione si tiene.",
+  fa5:"Dopo ogni riunione hai 48 ore per verificarla. Se è conforme, si addebita e ricevi fattura con IVA. Se non lo è, la contesti e non si fattura.",
+  fa6:"No. Il pagamento a riunione lo interrompi quando vuoi. Il piano mensile si disdice con 30 giorni di preavviso.",
+  fa7:"Nortly opera dalla Spagna. I suoi dati fiscali sono nelle note legali, firmiamo un contratto con ogni cliente ed emettiamo fattura con IVA.",
+  fa8:"Perché siamo nuovi e non li inventeremo. Per questo il rischio lo prendiamo noi: niente riunioni valide, niente pagamento. Pubblicheremo i risultati reali dei primi clienti, con il loro permesso.",
+  fa9:"No. Inviamo da domini secondari a tuo nome, preparati per l'invio. Il tuo dominio principale non si tocca, e nessun messaggio parte senza la tua approvazione.",
+  fq1:"Devo pagare qualcosa in anticipo?",
+  fq10:"È spam? È legale?",
+  fq11:"Cosa devo fare io?",
+  fq12:"Quanto ci vuole per avere riunioni?",
+  fq13:"Chiudete le vendite per me?",
+  fq14:"Usate l'IA?",
+  fq15:"Perché non mi mostrate il tasso di apertura?",
+  fq16:"Cosa succede ai domini se smetto di lavorare con voi?",
+  fq17:"Funziona per prodotti tecnici o complessi?",
+  fq18:"Lavorate con piccole aziende?",
+  fq19:"In quali lingue e paesi lavorate?",
+  fq2:"Cosa conta come riunione valida?",
+  fq20:"Ho già dei commerciali. Fa per me?",
+  fq21:"Pagamento a riunione o piano mensile?",
+  fq3:"E se non ottenete riunioni?",
+  fq4:"Cosa succede se il prospect non si presenta?",
+  fq5:"Come e quando pago?",
+  fq6:"C'è un vincolo?",
+  fq7:"Chi c'è dietro Nortly?",
+  fq8:"Perché non avete casi pubblicati?",
+  fq9:"Metterete a rischio il mio dominio o il mio marchio?",
+  fqc1:"Pagamento e rischio",
+  fqc2:"Fiducia",
+  fqc3:"Come lavoriamo",
+  fqc4:"Fa per la mia azienda?",
+  ga4d2:"Liste, messaggi e risultati sono tuoi. Se te ne vai, ti trasferiamo domini e caselle al solo costo.",
+  ga4t2:"La tua campagna è tua",
+  k2_in:"Commerciale interno",
+  k2_kicker:"Fai i conti",
+  k2_mtg:"Riunioni al mese a pieno regime",
+  k2_mtg_h:"La mediana del settore è di 10 riunioni tenute al mese.",
+  k2_note:"Come calcoliamo: stipendio × 1,32 (ciò che il datore di lavoro versa alla previdenza spagnola nel 2026: 23,6 % contingenze comuni, 5,5 % disoccupazione, 0,75 % MEI, 0,6 % formazione, 0,2 % FOGASA e ≈1,5 % infortuni) ÷ 12, più gli strumenti. Il primo anno conta 3 mesi di avviamento a metà rendimento. Esclusi selezione, formazione e tempo del responsabile. È una stima, non una promessa di risultati.",
+  k2_per:"a riunione, il primo anno",
+  k2_per2:"a riunione, dalla prima",
+  k2_r1:"Costo mensile del commerciale",
+  k2_r2:"Riunioni il primo anno",
+  k2_r3:"Risparmio il primo anno con Nortly",
+  k2_r4:"Vendite possibili con quelle riunioni",
+  k2_r5:"Per ogni euro pagato a Nortly",
+  k2_rate:"Riunioni che diventano una vendita",
+  k2_sal:"Stipendio lordo annuo del commerciale ({C})",
+  k2_src:"Fonti: Ordine spagnolo PJC/297/2026 sui contributi · Stipendio medio di un SDR in Spagna, 24.729 € di fisso (Payscale, 2026) · Avviamento medio di 3 mesi e mediana di 10 riunioni al mese (The Bridge Group, rapporto 2025) · LinkedIn Sales Navigator Core, 120,99 € al mese (LinkedIn).",
+  k2_sub:"Inserisci i tuoi numeri. Usiamo le aliquote contributive ufficiali spagnole del 2026 e dati pubblici del settore.",
+  k2_title:"Quanto ti costa ogni riunione con un commerciale interno?",
+  k2_tools:"Strumenti al mese ({C})",
+  k2_tools_h:"LinkedIn Sales Navigator, dati di contatto e invio email.",
+  k2_val:"Valore medio di un cliente ({C})",
+  lm_d:"Lasciaci la tua email e il tuo sito. Ti diciamo quante aziende e decisori potremmo contattare per te.",
+  lm_send:"Voglio saperlo gratis",
+  lm_t:"Quante aziende del tuo settore potrebbero essere nella tua agenda?",
+  lm_tag:"Gratis · in 24 h",
+  nav_calc:"Calcolatore",
+  pr1d:"Senza passaparola non ci sono vendite, e così non si può pianificare.",
+  pr1t:"«Questo mese dipende da una raccomandazione.»",
+  pr2d:"Messaggi generici, un dominio bruciato e l'idea che non funzioni.",
+  pr2t:"«Abbiamo provato le email a freddo e nessuno ha risposto.»",
+  pr3d:"Il tuo team perde ore con chi non decide e non ha budget.",
+  pr3t:"«Ci arrivano contatti che non avrebbero mai comprato.»",
+  pr4d:"Mesi di stipendio e formazione, e l'agenda vuota come prima.",
+  pr4t:"«Abbiamo assunto un commerciale e non è andata.»",
+  pr5d:"La prospezione è il lavoro che nessuno vuole fare. E si vede in agenda.",
+  pr5t:"«I miei commerciali chiudono bene, ma non cercano.»",
+  pr6d:"In un mercato saturo risalta solo il messaggio scritto per chi lo legge.",
+  pr6t:"«Tutti scrivono agli stessi clienti.»",
+  pr_kicker:"Ti suona familiare?",
+  pr_sub:"Se ti riconosci in una di queste frasi, il problema non è cosa vendi: è come arrivi a chi decide.",
+  pr_title:"Hai un buon prodotto. Ti mancano le riunioni.",
+  priceline2:"Da {M} a riunione · Nessun canone né vincolo",
+  tb1d:"Ogni garanzia di questa pagina è per iscritto.",
+  tb1t:"Contratto firmato",
+  tb2d:"Un accordo sul trattamento dei dati con ogni cliente.",
+  tb2t:"Conformi al GDPR",
+  tb3d:"Con il pagamento a riunione paghi solo quelle tenute.",
+  tb3t:"Niente in anticipo",
+  tb4d:"Recensioni verificate dei nostri clienti.",
+  tb4t:"Recensioni su Trustpilot",
+  mk_l:"Prezzi per:",
+  mk_es:"Spagna e America Latina",
+  mk_eu:"Europa",
+  mk_uk:"Regno Unito",
+  mk_us:"Stati Uniti",
+  k2_ss:"Contributi a carico dell'azienda (%)",
+  k2_ss_h:"Ciò che l'azienda paga oltre allo stipendio. Cambia da paese a paese.",
+  k3_note:"Come calcoliamo: (stipendio + contributi a carico dell'azienda) ÷ 12 + strumenti. Il primo anno conta 3 mesi di avviamento a metà rendimento. Esclusi selezione, formazione e tempo del responsabile. È una stima, non una promessa di risultati.",
+  k3_src:"Valori iniziali in base al tuo paese. Stipendio fisso medio di un SDR: Spagna 24.729 €, Francia 37.974 €, Paesi Bassi 36.562 €, Irlanda 32.085 €, Regno Unito £29.462, USA $51.244 (Payscale, 2026); Germania 36.000 € (JOIN, 2026); Italia 36.020 € (WorldSalaries, 2026). Contributi aziendali: Spagna 32 % (Ordine PJC/297/2026); Regno Unito 15 % di National Insurance oltre £5.000 (HMRC); USA ≈43 % in benefit (BLS); Francia ≈43 % (TopSource, 2026); Italia ≈30 % (TopSource, 2026); Paesi Bassi ≈27,65 %, Germania ≈21 % e Irlanda 11,4 % di PRSI (HTLC, 2026). Avviamento di 3 mesi e mediana di 10 riunioni al mese: The Bridge Group, 2025.",
+  rp_h2:"La tua analisi di mercato",
+  rp_tag:"In 24 h"
+};
+const DE = {
+  nav_how:"So funktioniert's", nav_people:"Menschen", nav_plans:"Preise", nav_faq:"FAQ",
+  cta_short:"Termin", cta_short2:"\u00a0buchen",
+  eyebrow:"B2B-Akquise mit KI · Menschliche Prüfung",
+  h1a:"Mehr Termine.", h1b:"Mehr Chancen.",
+  lead:"Wir vereinbaren Termine mit Entscheidern in Unternehmen, die bei Ihnen kaufen können. Sie nehmen nur am Termin teil – und zahlen nur für Termine, die die vereinbarten Kriterien erfüllen.",
+  cta_main:"20-Minuten-Gespräch buchen", cta_sec:"So funktioniert's",
+  t1:"Bezahlung pro qualifiziertem Termin", t2:"Ohne Vertriebler einzustellen", t3:"Ihre Hauptdomain bleibt unberührt",
+  g1h:"Kalender · Neuer Termin", g1p:"Bestätigt", g1t:"Kennenlerngespräch · 30 Min.", g1m:"Technische Leiterin · Unternehmen mit 120 Mitarbeitenden",
+  sl1:"Di 10:00", sl2:"Do 10:00", sl3:"Fr 16:00", g2w:"Antwort erhalten", g2b:"„Das interessiert uns. Können wir Donnerstagvormittag sprechen?“",
+  g3s:"qualifizierter Termin in Ihrem Kalender", ex:"Beispiel zur Veranschaulichung",
+  p_kicker:"Das Problem", p_title:"Gut verkaufen nützt nichts, wenn Sie nie zum Termin kommen",
+  p_sub:"Die meisten B2B-Unternehmen leben von Empfehlungen: volle Monate und leere Monate.",
+  p1t:"Unberechenbare Pipeline", p1d:"Wer auf Empfehlungen angewiesen ist, kann Wachstum nicht planen.",
+  p2t:"Einstellen ist teuer und langsam", p2d:"Ein Vertriebler braucht Gehalt, Tools und Monate der Einarbeitung, bevor er Ergebnisse liefert.",
+  p3t:"KI allein funktioniert nicht", p3d:"Generische Nachrichten landen im Spam und schaden Ihrer Marke.",
+  h_kicker:"So funktioniert's", h_title:"Von Ihrem Wunschkunden in Ihren Kalender",
+  h_sub:"Die KI übernimmt die Fleißarbeit. Ein Mensch prüft jede Kampagne.",
+  s1t:"Wir definieren die Zielgruppe", s1d:"In 45 Minuten legen wir Ihren Wunschkunden, Ihr Angebot und die Kaufsignale fest.",
+  s2t:"Wir recherchieren und schreiben", s2d:"Wir finden den Entscheider, die KI entwirft persönliche Nachrichten, die wir einzeln prüfen.",
+  s3t:"Wir kontaktieren und antworten", s3d:"E-Mail und LinkedIn über eigene Domains. Jeder Interessent erhält innerhalb von 24 Std. eine Antwort.",
+  s4t:"Termin in Ihrem Kalender", s4d:"Der Interessent bucht in Ihrem Kalender, wir erfassen ihn in Ihrem CRM. Jeden Monat ein klarer Bericht.",
+  cap1:"Laufendes Meeting", hu_kicker:"Menschen, nicht nur Algorithmen",
+  hu_title:"Die Technik öffnet die Tür. Das Gespräch führen Menschen.",
+  hu_sub:"Jede Nachricht prüft jemand, der Ihr Geschäft versteht. Jede Antwort wird mit Urteilsvermögen beantwortet. So landen echte Gespräche mit Entscheidern in Ihrem Kalender.",
+  m1w:"Gründer · Softwareunternehmen", m1:"Unsere Kunden kommen über Empfehlungen, aber manche Monate sind sehr leer.",
+  m2:"Deshalb berechnen wir nur Termine: Ohne gültige Termine zahlen Sie nichts.",
+  v1t:"Präzision", v1:"Nur Entscheider.", v2t:"Vertrauen", v2:"Menschliche Prüfung.", v3t:"Ergebnisse", v3:"Bezahlung pro Termin.",
+  pl_kicker:"Preise", pl_title:"Sie zahlen nur, wenn es einen Termin gibt",
+  pl_sub:"Keine Monatsgebühr und keine Mindestlaufzeit. Wir berechnen nur Termine, die stattfinden und die vereinbarten Kriterien erfüllen: Entscheiderrolle, passendes Unternehmen und mindestens 15 Minuten Gespräch.",
+  pl1b:"Am beliebtesten", pl1t:"Bezahlung pro Termin", pl1p:" / Termin",
+  pl1a:"Keine Monatsgebühr, keine Mindestlaufzeit", pl1b2:"Nur stattgefundene, gültige Termine", pl1c:"Erscheint der Interessent nicht, verschieben wir kostenlos", pl1d:"48 Std. zur Prüfung jedes Termins vor der Abrechnung",
+  pl_cta:"Jetzt starten", pl2t:"Top-Führungskräfte", pl2p:" / Termin",
+  pl2a:"CEOs oder Direktoren in Unternehmen mit über 200 Mitarbeitenden", pl2b:"Tiefere Account-Recherche", pl2c:"Gleiche Garantien wie bei der Bezahlung pro Termin", pl_cta2:"Anfragen",
+  pl3t:"Volumen", pl3from:"Individuell", pl3a:"Mehr als 15 Termine im Monat", pl3b:"Günstigerer Preis pro Termin", pl3c:"Mehrere Märkte und Sprachen gleichzeitig", pl_cta2b:"Sprechen wir",
+  pl_note:"Preise zzgl. MwSt. Die Einrichtung (Domains und Postfächer auf Ihren Namen) hängt vom Fall ab: Wir nennen sie Ihnen vor dem Start.",
+  k_kicker:"Vergleich", k_title:"Was kostet ein eigener Vertriebler?",
+  k_sub:"Ein angestellter SDR in Spanien kostet mit Vorgesetztem und Tools 6.250–7.500 € im Monat und braucht 6–9 Monate, bis er Ergebnisse liefert.",
+  k_in:"Angestellter Vertriebler", k_r1:"Gehalt des SDR (inkl. Abgaben)", k_r2:"Vorgesetzter, der ihn führt", k_r3:"Tools, Daten und Telefon", k_r4:"Zeit bis zur vollen Leistung", k_r4v:"6–9 Monate", k_r5:"Jährliche Fluktuation", k_tot:"Gesamt pro Monat",
+  k_calc:"Termine pro Monat", k_n1:"Preis pro gültigem Termin", k_n2:"Fixgebühr und Mindestlaufzeit", k_n3:"Zeit bis zu den ersten Terminen", k_n3v:"3–4 Wochen", k_tot2:"Sie zahlen pro Monat",
+  k_note:"Kosten eines eigenen Vertrieblers: Schätzung von NoBuSales für Spanien (2026). Jedes Unternehmen ist anders; nutzen Sie sie als Orientierung.",
+  w_kicker:"Warum Nortly", w_title:"Das Beste aus KI, mit menschlichem Urteilsvermögen",
+  w_sub:"Wir verkaufen kein Tool. Wir verkaufen Gespräche mit Menschen, die bei Ihnen kaufen können.",
+  c_sw:"KI-Software", c_ag:"Klassische Agentur",
+  c1:"Wofür Sie zahlen", c1a:"Lizenzen, mit oder ohne Ergebnis", c1b:"Eine feste Monatsgebühr", c1c:"Gültige Termine",
+  c2:"Wer es betreibt", c2a:"Ihr Team", c2b:"Vertriebler der Agentur", c2c:"KI + menschliche Prüfung",
+  c3:"Qualität der Nachrichten", c3a:"Generisch ohne Prüfung", c3b:"Hängt vom einzelnen Vertriebler ab", c3c:"Persönlich und geprüft",
+  c4:"Ihr Risiko", c4a:"Hoch", c4b:"Mittel", c4c:"Gering: Sie zahlen nur gültige Termine",
+  f_kicker:"Häufige Fragen", f_title:"Was man uns oft fragt",
+  q1:"Was ist ein qualifizierter Termin?", a1:"Ein Videocall von mindestens 15 Minuten mit einer Person mit Entscheidungsbefugnis in einem Unternehmen, das zu Ihrem Kundenprofil passt. Erfüllt er die Kriterien nicht, zahlen Sie nicht.",
+  q2:"Gefährden Sie meine Domain?", a2:"Nein. Wir versenden über Zweitdomains auf Ihren Namen, aufgewärmt und eingerichtet. Ihre Hauptdomain bleibt unberührt.",
+  q3:"Wie lange dauert es bis zu Ergebnissen?", a3:"Neue Postfächer brauchen 2–3 Wochen Aufwärmphase. Die ersten Termine kommen meist in Woche 3–4, und bis dahin zahlen Sie nichts.",
+  q4:"Arbeiten Sie rechtskonform?", a4:"Ja. Wir nutzen nur geschäftliche Daten, nennen die Quelle im ersten Kontakt, respektieren jede Abmeldung und schließen einen Auftragsverarbeitungsvertrag.",
+  q5:"Schließen Sie die Verkäufe für mich ab?", a5:"Nein. Wir verschaffen Ihnen den Termin mit der richtigen Person; den Abschluss machen Sie, denn niemand kennt Ihr Produkt besser.",
+  q6:"Was, wenn der Interessent nicht erscheint?", a6:"Sie zahlen nicht. Wir verschieben den Termin kostenlos und berechnen erst, wenn er stattgefunden hat.",
+  q7:"Wie und wann zahle ich?", a7:"Nach jedem Termin haben Sie 48 Std. Zeit, ihn zu prüfen. Erfüllt er die Kriterien, wird er über die zu Beginn hinterlegte Zahlungsart abgerechnet. Keine Gebühren, keine Mindestlaufzeit.",
+  fin_title:"Sprechen wir 20 Minuten?", fin_sub:"Wir prüfen, ob Ihr Markt Termine hergibt und wie viele wir für Sie gewinnen könnten. Unverbindlich.", fin_cta:"Gespräch buchen",
+  legal1:"Impressum", legal2:"Datenschutz",
+  a10:"Ja, wenn Sie an Unternehmen verkaufen und jeder Kunde mehr als 3.000 € wert ist. Darunter lohnt sich ein Termin für 149 € selten, und das sagen wir Ihnen.",
+  a11:"Wir schreiben auf Spanisch, Englisch, Französisch, Italienisch und Deutsch. Per E-Mail arbeiten wir in den USA, Großbritannien, Irland, den Niederlanden, Frankreich und Mexiko. In anderen Märkten nutzen wir LinkedIn.",
+  a12:"Zum Ausprobieren oder für wenige Termine: Zahlung pro Termin. Für ein stabiles Volumen in mehreren Märkten: der Monatsplan, mit allen Terminen und einer garantierten Mindestzahl.",
+  a13:"Ja, um Unternehmen zu recherchieren und Entwürfe zu schreiben. Ein Mensch prüft jede Nachricht vor dem Versand und antwortet jedem Interessenten.",
+  a14:"Ja. Sie konzentrieren sich aufs Abschließen, wir füllen ihren Kalender. Wenn Ihr Team lieber selbst akquiriert, richten wir ihm das System mit unserer Einrichtung ein.",
+  a8:"Nein. Wir schreiben an wenige, gezielt ausgewählte Personen, mit persönlichen Nachrichten, nur in Ländern, in denen B2B-Kalt-E-Mails erlaubt sind. Jede Nachricht sagt, wer wir sind und wie man sich abmeldet.",
+  a9:"Ja. Im ersten Gespräch lernen wir Ihr Produkt kennen, und die Nachricht konzentriert sich auf ein konkretes Problem Ihres Kunden, statt alles zu erklären.",
+  an1:"Wie viele Unternehmen zu Ihrem Idealkunden passen",
+  an2:"Wie viele Entscheider wir erreichen können und in welchen Ländern",
+  an3:"Eine Beispielnachricht für Ihr Angebot",
+  an4:"Wie viele Termine pro Monat realistisch sind",
+  an_kicker:"Kostenlos und unverbindlich",
+  an_sub:"Bevor Sie etwas bezahlen, zeigen wir Ihnen mit Zahlen, was wir in Ihrem Markt erreichen können.",
+  an_title:"Ihre Marktanalyse in 24 Stunden",
+  c5:"Bindung",
+  c5a:"Oft jährlich",
+  c5b:"Oft 3 bis 6 Monate",
+  c5c:"Keine",
+  cta_free:"Kostenlose Marktanalyse anfordern",
+  duo_us:"Wir verpflichten uns,",
+  duo_you:"Wir bitten Sie,",
+  fin_sub2:"Wir bringen Ihre kostenlose Marktanalyse mit: Unternehmen, Entscheider und geschätzte Termine. Unverbindlich.",
+  fm_email:"Geschäftliche E-Mail",
+  fm_err:"Senden fehlgeschlagen. Bitte versuchen Sie es in ein paar Minuten erneut.",
+  fm_info:"Wir nutzen Ihre Daten nur, um Ihre Analyse zu erstellen und Ihnen zu antworten. Sie können jederzeit die Löschung verlangen.",
+  fm_name:"Vorname",
+  fm_ok:"Ich habe die",
+  fm_ok2:"Datenschutzerklärung gelesen",
+  fm_send:"Kostenlose Analyse anfordern",
+  fm_thanks:"Erhalten! Wir senden Ihnen Ihre Analyse innerhalb von 24 Arbeitsstunden.",
+  fm_web:"Website Ihres Unternehmens",
+  fm_who:"An wen verkaufen Sie?",
+  fm_who_ph:"Z. B. Finanzvorstände von Industrieunternehmen mit 50–200 Mitarbeitenden in Frankreich",
+  g_kicker:"Garantien",
+  g_sub:"Wir sind ein junges Unternehmen und können Ihnen noch keine Hunderte von Fallstudien zeigen. Deshalb tragen wir das Risiko und halten es im Vertrag fest.",
+  g_title:"Alles schriftlich, ohne Kleingedrucktes",
+  ga1d:"Erscheint der Interessent nicht oder passt er nicht zum vereinbarten Profil, wird nichts berechnet.",
+  ga1t:"Sie zahlen nur stattgefundene Termine",
+  ga2d:"Erfüllt ein Termin die Vereinbarung nicht, reklamieren Sie ihn und er wird nicht berechnet.",
+  ga2t:"48 Std. zur Prüfung jedes Termins",
+  ga3d:"Sie geben die Unternehmensliste und jede Nachricht vor dem ersten Versand frei.",
+  ga3t:"Nichts geht ohne Ihr OK raus",
+  ga4d:"Domains, Postfächer, Listen und Nachrichten gehören Ihnen, auch wenn Sie die Zusammenarbeit beenden.",
+  ga4t:"Alles gehört Ihnen",
+  ga5d:"Zahlung pro Termin: jederzeit beendbar. Monatsplan: 30 Tage Kündigungsfrist.",
+  ga5t:"Keine Bindung",
+  ga6d:"Wir schreiben nur dort, wo es erlaubt ist, geben uns in der ersten Nachricht zu erkennen und respektieren jede Abmeldung. Wir unterzeichnen einen Auftragsverarbeitungsvertrag.",
+  ga6t:"Rechtskonform in jedem Land",
+  h1c:"Mehr Termine mit potenziellen Kunden.",
+  h1d:"Mehr Umsatz für Ihr Unternehmen.",
+  legal3:"Cookies",
+  nav_guar:"Garantien",
+  nav_res:"Ressourcen",
+  nav_serv:"Leistungen",
+  p4d:"Sie haben Kaltakquise per E-Mail oder eine Agentur schon ausprobiert und nur Schweigen oder Spam bekommen.",
+  p4t:"Kampagnen, die nicht funktioniert haben",
+  p5d:"Gekaufte Listen und Kontakte, die nie kaufen würden, kosten Sie Zeit.",
+  p5t:"Kontakte schlechter Qualität",
+  p6d:"Ihre Vertriebler schließen lieber ab, als zu suchen, und der Kalender leert sich.",
+  p6t:"Ihr Team akquiriert nicht",
+  pl_sub2:"Pro stattgefundenem Termin oder mit einem Monatsplan. Ein Termin zählt, wenn er mit einem Entscheider stattfindet, bei einem Unternehmen Ihres Profils, und mindestens 15 Minuten dauert.",
+  pl_title2:"Zwei Zahlungsarten. Keine Bindung.",
+  pm_a:"Alle Termine, die wir erzielen, inklusive",
+  pm_b:"Mindestens 5 Termine pro Monat ab dem zweiten Monat; für jeden fehlenden schreiben wir Ihnen {M} gut",
+  pm_c:"E-Mail und LinkedIn, in mehreren Märkten und Sprachen",
+  pm_d:"Wöchentlicher Bericht und monatliche Besprechung mit Ihnen",
+  pm_e:"Keine Bindung: 30 Tage Kündigungsfrist",
+  pm_p:" / Monat",
+  pm_price:"{MO}",
+  pm_t:"Monatsplan",
+  priceline:"Ab 149 € pro Termin · Keine Grundgebühr, keine Bindung · Erste Termine in 3–4 Wochen",
+  q10:"Arbeiten Sie mit kleinen Unternehmen?",
+  q11:"In welchen Sprachen und Ländern arbeiten Sie?",
+  q12:"Was passt besser: Zahlung pro Termin oder Monatsplan?",
+  q13:"Nutzen Sie KI?",
+  q14:"Ich habe schon Vertriebler. Lohnt sich das?",
+  q8:"Ist das Spam?",
+  q9:"Funktioniert das für technische oder komplexe Produkte?",
+  rf_info:"Wir schreiben Ihnen nur, um Ihnen das Angeforderte zu senden. Abmeldung mit einem Klick in jeder E-Mail.",
+  rf_o1:"Leitfaden und Newsletter",
+  rf_o2:"Nur den Leitfaden",
+  rf_o3:"Nur den Newsletter",
+  rf_send:"Senden",
+  rf_thanks:"Erledigt! Wir benachrichtigen Sie per E-Mail.",
+  rf_title:"Leitfaden und Newsletter erhalten",
+  rf_what:"Ich möchte erhalten",
+  roi_note:"Grobe Schätzung mit der oben gewählten Anzahl an Terminen. Keine Ergebnisgarantie.",
+  roi_r:"Termine, die zum Abschluss führen",
+  roi_s:"Geschätzter Umsatz pro Monat",
+  roi_t:"Wie viel könnten Sie verkaufen?",
+  roi_v:"Durchschnittlicher Kundenwert (€)",
+  roi_x:"Pro investiertem Euro",
+  rp1:"Passende Unternehmen",
+  rp1v:"1.240",
+  rp2:"Erreichbare Entscheider",
+  rp2v:"2.870",
+  rp3:"Märkte",
+  rp3v:"USA · Großbritannien · Irland",
+  rp4:"Geschätzte Termine pro Monat",
+  rp_h:"Marktanalyse",
+  rs1d:"Land für Land, in Europa, den USA und Lateinamerika: was erlaubt ist, unter welchen Bedingungen und was Sie vermeiden sollten.",
+  rs1p:"Kostenloses PDF · Demnächst",
+  rs1t:"Leitfaden 2027: Wo sind B2B-Kalt-E-Mails erlaubt?",
+  rs2c:"Rechner nutzen →",
+  rs2d:"Vergleichen Sie einen eigenen Vertriebler mit Nortly und berechnen Sie, wie viel Sie verkaufen könnten.",
+  rs2t:"Kosten- und Ertragsrechner",
+  rs3d:"Was in der B2B-Akquise funktioniert, mit Daten aus unseren Kampagnen. Fünf Minuten im Monat.",
+  rs3p:"Kostenlos",
+  rs3t:"Monatlicher Newsletter",
+  rs_kicker:"Kostenlose Ressourcen",
+  rs_more:"Videos und E-Books: demnächst.",
+  rs_sub:"Die Leitfäden und Tools, die wir selbst nutzen. Kostenlos.",
+  rs_title:"Akquise lernen, ohne etwas zu bezahlen",
+  sv1d:"B2B-E-Mail-Kampagnen von Domains auf Ihren Namen, nur in Ländern, in denen das erlaubt ist.",
+  sv1p:"{M} / Termin",
+  sv1t:"Termine per E-Mail",
+  sv2d:"Nachrichten von Ihrem Profil an Entscheider. Damit erreichen Sie auch Märkte, in denen Kalt-E-Mails nicht möglich sind.",
+  sv2p:"{M} / Termin",
+  sv2t:"Termine über LinkedIn",
+  sv3d:"E-Mail und LinkedIn in mehreren Märkten und Sprachen, mit einer garantierten Mindestzahl an Terminen.",
+  sv3p:"{MO} / Monat",
+  sv3t:"Betreuter Monatsplan",
+  sv4d:"Wir bauen Ihr Akquise-System auf: Domains, Postfächer, Aufwärmen, Tool und zwei Sequenzen. Ihr Team nutzt es.",
+  sv4p:"Ab {I} · einmalig",
+  sv4t:"Einrichtung für Ihr Team",
+  sv5d:"Alle Unternehmen in Ihrem Markt, die zu Ihrem Idealkunden passen: Branche, Größe, Land, Website und Handelsregisterdaten. In Excel, bereit zur Bearbeitung.",
+  sv5p:"Ab {D}",
+  sv5t:"Unternehmensdatenbank",
+  sv6c:"Kostenlos anfordern →",
+  sv6d:"Wie viele Unternehmen und Entscheider wir erreichen könnten und wie viele Termine zu erwarten sind. Innerhalb von 24 Stunden.",
+  sv6t:"Kostenlose Marktanalyse",
+  sv_kicker:"Leistungen",
+  sv_sub:"Jede Leistung beginnt gleich: mit einer kostenlosen Analyse Ihres Marktes.",
+  sv_title:"Wählen Sie, wie Sie Ihren Kalender füllen",
+  t1b:"Sie zahlen nur stattgefundene Termine",
+  t2b:"Ihre Domains und Listen gehören Ihnen",
+  ts1d:"Jeden Monat, pro Kunde und pro Markt.",
+  ts1t:"Gebuchte Termine",
+  ts2d:"Gemessen in unserem Versandtool, mit Datum.",
+  ts2t:"Antwortquote",
+  ts3d:"Nur echte Bewertungen von Kunden, die für den Service bezahlt haben.",
+  ts3t:"Kundenstimme",
+  ts_kicker:"Ergebnisse",
+  ts_soon:"Demnächst",
+  ts_sub:"Wir sind ein junges Unternehmen. Wir zeigen Ihnen keine Logos oder Zahlen, die nicht unsere sind. Hier veröffentlichen wir die Ergebnisse unserer ersten Kunden: echt, mit Zahlen und mit ihrer Erlaubnis.",
+  ts_title:"Unsere ersten Fallstudien, im Aufbau",
+  us1:"jedem Interessenten innerhalb von 24 Std. zu antworten.",
+  us2:"Ihnen jede Woche die echten Zahlen zu schicken: Versand, Antworten und Termine.",
+  us3:"Ihnen vor dem Start zu sagen, wenn Ihr Markt keine Termine hergibt.",
+  w1:"Tag 1",
+  w2:"Woche 1",
+  w3:"Wochen 1–3",
+  w4:"Ab Woche 3–4",
+  y1:"Sie: ein Gespräch von 45 Minuten.",
+  y2:"Sie: geben jede Nachricht vor dem Versand frei.",
+  y3:"Sie: sehen jede Antwort und jeden Interessenten.",
+  y4:"Sie: gehen mit dem Kontext des Interessenten ins Gespräch.",
+  yo1:"Nachrichten innerhalb von 5 Werktagen freizugeben.",
+  yo2:"Interessenten innerhalb von 48 Std. zu antworten.",
+  yo3:"zu den Terminen zu erscheinen oder 24 Std. vorher abzusagen.",
+  cta_note:"Sie erhalten sie innerhalb von 24 Stunden. Kostenlos und unverbindlich.",
+  cta_sec2:"Rechnen Sie nach",
+  fa1:"Bei Zahlung pro Termin nicht. Sie hinterlegen zu Beginn eine Zahlungsmethode, und berechnet wird nur jeder stattgefundene Termin, der die Vereinbarung erfüllt. Der Monatsplan wird monatlich abgerechnet, mit einer garantierten Mindestzahl an Terminen.",
+  fa10:"Es ist kein Spam. Wir schreiben wenige, gezielt ausgewählte Personen mit persönlichen Nachrichten an, nur in Ländern, in denen B2B-Kalt-E-Mails erlaubt sind. Jede Nachricht sagt, wer wir sind und wie man sich abmeldet.",
+  fa11:"Drei Dinge: Nachrichten vor dem Versand freigeben (innerhalb von 5 Werktagen), Interessenten, die wir Ihnen übergeben, innerhalb von 48 Stunden antworten und zu den Terminen erscheinen oder 24 Stunden vorher absagen. Wartet ein Interessent tagelang, kühlt er ab, und wir verlieren beide den Termin.",
+  fa12:"Das hängt vom Markt ab. Neue Postfächer brauchen vor dem Versand einige Wochen Vorbereitung. In der kostenlosen Analyse geben wir Ihnen eine Schätzung für Ihren Fall, und solange es keine Termine gibt, zahlen Sie nichts.",
+  fa13:"Nein. Wir holen den Termin mit der richtigen Person; abschließen tun Sie, denn niemand kennt Ihr Produkt besser.",
+  fa14:"Ja, um Unternehmen zu recherchieren und Entwürfe zu schreiben. Ein Mensch prüft jede Nachricht vor dem Versand und antwortet jedem Interessenten.",
+  fa15:"Weil sie nicht mehr zuverlässig sind: Viele E-Mail-Programme öffnen Nachrichten automatisch, auch wenn niemand sie liest. Wir messen, was zählt: Antworten und Termine.",
+  fa16:"Listen, Nachrichten und Ergebnisse gehören Ihnen. Wenn Sie Domains und Postfächer behalten möchten, übertragen wir sie Ihnen zum Selbstkostenpreis.",
+  fa17:"Ja. Im ersten Gespräch lernen wir Ihr Produkt kennen, und die Nachricht konzentriert sich auf ein konkretes Problem Ihres Kunden, statt alles zu erklären.",
+  fa18:"Ja, wenn Sie an Unternehmen verkaufen und jeder Kunde mehr als {T} wert ist. Darunter lohnt sich ein Termin für {M} selten, und das sagen wir Ihnen.",
+  fa19:"Wir schreiben auf Spanisch, Englisch, Französisch, Italienisch und Deutsch. Per E-Mail arbeiten wir in den USA, Großbritannien, Irland, den Niederlanden, Frankreich und Mexiko. In anderen Märkten nutzen wir LinkedIn.",
+  fa2:"Ein Videocall mit einem Entscheider bei einem Unternehmen, das zu Ihrem Kundenprofil passt, von mindestens 15 Minuten. Wir legen das vor dem Start gemeinsam schriftlich fest.",
+  fa20:"Ja. Sie konzentrieren sich aufs Abschließen, wir füllen ihren Kalender. Wenn Ihr Team lieber selbst akquiriert, richten wir ihm das System mit unserer Einrichtung ein.",
+  fa21:"Zum Ausprobieren oder für wenige Termine: Zahlung pro Termin. Für stabiles Volumen in mehreren Märkten: der Monatsplan, mit allen Terminen und einer garantierten Mindestzahl.",
+  fa3:"Bei Zahlung pro Termin zahlen Sie nichts. Beim Monatsplan schreiben wir Ihnen für jeden fehlenden Termin bis zum Minimum {M} gut.",
+  fa4:"Es wird nichts berechnet. Wir verlegen den Termin kostenlos und rechnen erst ab, wenn er stattfindet.",
+  fa5:"Nach jedem Termin haben Sie 48 Stunden zur Prüfung. Erfüllt er die Vereinbarung, wird er berechnet und Sie erhalten eine Rechnung mit MwSt. Andernfalls reklamieren Sie ihn, und er wird nicht berechnet.",
+  fa6:"Nein. Die Zahlung pro Termin beenden Sie jederzeit. Der Monatsplan ist mit 30 Tagen Frist kündbar.",
+  fa7:"Nortly ist von Spanien aus tätig. Die Steuerdaten stehen im Impressum, wir schließen mit jedem Kunden einen Vertrag und stellen Rechnungen mit MwSt. aus.",
+  fa8:"Weil wir neu sind und keine erfinden. Deshalb tragen wir das Risiko: keine gültigen Termine, keine Zahlung. Die echten Ergebnisse unserer ersten Kunden veröffentlichen wir mit deren Erlaubnis.",
+  fa9:"Nein. Wir senden von Zweitdomains auf Ihren Namen, die für den Versand vorbereitet sind. Ihre Hauptdomain bleibt unberührt, und keine Nachricht geht ohne Ihre Freigabe raus.",
+  fq1:"Muss ich etwas im Voraus zahlen?",
+  fq10:"Ist das Spam? Ist das legal?",
+  fq11:"Was muss ich selbst tun?",
+  fq12:"Wie lange dauert es bis zu den ersten Terminen?",
+  fq13:"Schließen Sie die Verkäufe für mich ab?",
+  fq14:"Nutzen Sie KI?",
+  fq15:"Warum zeigen Sie mir keine Öffnungsraten?",
+  fq16:"Was passiert mit den Domains, wenn ich aufhöre?",
+  fq17:"Funktioniert das für technische oder komplexe Produkte?",
+  fq18:"Arbeiten Sie mit kleinen Unternehmen?",
+  fq19:"In welchen Sprachen und Ländern arbeiten Sie?",
+  fq2:"Was gilt als gültiger Termin?",
+  fq20:"Ich habe schon Vertriebler. Lohnt sich das?",
+  fq21:"Zahlung pro Termin oder Monatsplan?",
+  fq3:"Und wenn Sie keine Termine erzielen?",
+  fq4:"Was passiert, wenn der Interessent nicht erscheint?",
+  fq5:"Wie und wann zahle ich?",
+  fq6:"Gibt es eine Mindestlaufzeit?",
+  fq7:"Wer steht hinter Nortly?",
+  fq8:"Warum gibt es keine veröffentlichten Fallstudien?",
+  fq9:"Gefährden Sie meine Domain oder Marke?",
+  fqc1:"Zahlung und Risiko",
+  fqc2:"Vertrauen",
+  fqc3:"So arbeiten wir",
+  fqc4:"Passt es zu meinem Unternehmen?",
+  ga4d2:"Listen, Nachrichten und Ergebnisse gehören Ihnen. Wenn Sie gehen, übertragen wir Ihnen Domains und Postfächer zum Selbstkostenpreis.",
+  ga4t2:"Ihre Kampagne gehört Ihnen",
+  k2_in:"Eigener Vertriebler",
+  k2_kicker:"Rechnen Sie nach",
+  k2_mtg:"Termine pro Monat nach der Einarbeitung",
+  k2_mtg_h:"Der Branchenmedian liegt bei 10 stattgefundenen Terminen pro Monat.",
+  k2_note:"So rechnen wir: Gehalt × 1,32 (Arbeitgeberanteil zur spanischen Sozialversicherung 2026: 23,6 % allgemeine Risiken, 5,5 % Arbeitslosigkeit, 0,75 % MEI, 0,6 % Weiterbildung, 0,2 % FOGASA und ≈1,5 % Arbeitsunfälle) ÷ 12, plus Tools. Das erste Jahr enthält 3 Monate Einarbeitung bei halber Leistung. Ohne Recruiting, Schulung und Zeit der Führungskraft. Eine Schätzung, keine Ergebnisgarantie.",
+  k2_per:"pro Termin im ersten Jahr",
+  k2_per2:"pro Termin, ab dem ersten",
+  k2_r1:"Monatliche Kosten des Vertrieblers",
+  k2_r2:"Termine im ersten Jahr",
+  k2_r3:"Ersparnis im ersten Jahr mit Nortly",
+  k2_r4:"Möglicher Umsatz aus diesen Terminen",
+  k2_r5:"Pro an Nortly gezahltem Euro",
+  k2_rate:"Termine, die zum Abschluss führen",
+  k2_sal:"Bruttojahresgehalt des Vertrieblers ({C})",
+  k2_src:"Quellen: Spanische Verordnung PJC/297/2026 zu Beiträgen · Durchschnittsgehalt eines SDR in Spanien, 24.729 € fix (Payscale, 2026) · Durchschnittliche Einarbeitung von 3 Monaten und Median von 10 Terminen pro Monat (The Bridge Group, Bericht 2025) · LinkedIn Sales Navigator Core, 120,99 € pro Monat (LinkedIn).",
+  k2_sub:"Geben Sie Ihre Zahlen ein. Wir nutzen die offiziellen spanischen Sozialversicherungssätze 2026 und öffentliche Branchendaten.",
+  k2_title:"Was kostet Sie jeder Termin mit einem eigenen Vertriebler?",
+  k2_tools:"Tools pro Monat ({C})",
+  k2_tools_h:"LinkedIn Sales Navigator, Kontaktdaten und E-Mail-Versand.",
+  k2_val:"Durchschnittlicher Kundenwert ({C})",
+  lm_d:"Hinterlassen Sie Ihre E-Mail und Website. Wir sagen Ihnen, wie viele Unternehmen und Entscheider wir für Sie erreichen könnten.",
+  lm_send:"Kostenlos herausfinden",
+  lm_t:"Wie viele Unternehmen Ihrer Branche könnten in Ihrem Kalender stehen?",
+  lm_tag:"Kostenlos · in 24 Std.",
+  nav_calc:"Rechner",
+  pr1d:"Ohne Empfehlungen kein Umsatz, und so lässt sich nichts planen.",
+  pr1t:"„Dieser Monat hängt davon ab, ob uns jemand empfiehlt.“",
+  pr2d:"Generische Nachrichten, eine verbrannte Domain und der Glaube, dass es nicht funktioniert.",
+  pr2t:"„Wir haben Kalt-E-Mails probiert, und niemand hat geantwortet.“",
+  pr3d:"Ihr Team verliert Stunden mit Leuten ohne Entscheidungsbefugnis und Budget.",
+  pr3t:"„Wir bekommen Kontakte, die nie kaufen würden.“",
+  pr4d:"Monate an Gehalt und Einarbeitung, und der Kalender bleibt leer.",
+  pr4t:"„Wir haben einen Vertriebler eingestellt, und es hat nicht geklappt.“",
+  pr5d:"Akquise ist der Job, den keiner machen will. Und das sieht man im Kalender.",
+  pr5t:"„Meine Vertriebler schließen gut ab, aber akquirieren nicht.“",
+  pr6d:"In einem gesättigten Markt fällt nur die Nachricht auf, die für ihren Leser geschrieben ist.",
+  pr6t:"„Alle schreiben dieselben Kunden an.“",
+  pr_kicker:"Kommt Ihnen das bekannt vor?",
+  pr_sub:"Wenn Sie sich in einem dieser Sätze wiedererkennen, liegt das Problem nicht in dem, was Sie verkaufen, sondern darin, wie Sie Entscheider erreichen.",
+  pr_title:"Sie haben ein gutes Produkt. Was fehlt, sind Termine.",
+  priceline2:"Ab {M} pro Termin · Keine Grundgebühr, keine Bindung",
+  tb1d:"Jede Garantie auf dieser Seite steht schriftlich im Vertrag.",
+  tb1t:"Unterschriebener Vertrag",
+  tb2d:"Ein Auftragsverarbeitungsvertrag mit jedem Kunden.",
+  tb2t:"DSGVO-konform",
+  tb3d:"Bei Zahlung pro Termin zahlen Sie nur stattgefundene Termine.",
+  tb3t:"Nichts im Voraus",
+  tb4d:"Verifizierte Bewertungen unserer Kunden.",
+  tb4t:"Bewertungen auf Trustpilot",
+  mk_l:"Preise für:",
+  mk_es:"Spanien und Lateinamerika",
+  mk_eu:"Europa",
+  mk_uk:"Großbritannien",
+  mk_us:"USA",
+  k2_ss:"Arbeitgeberanteil Sozialabgaben (%)",
+  k2_ss_h:"Was das Unternehmen zusätzlich zum Gehalt zahlt. Je nach Land verschieden.",
+  k3_note:"So rechnen wir: (Gehalt + Arbeitgeberanteil) ÷ 12 + Tools. Das erste Jahr enthält 3 Monate Einarbeitung bei halber Leistung. Ohne Recruiting, Schulung und Zeit der Führungskraft. Eine Schätzung, keine Ergebnisgarantie.",
+  k3_src:"Startwerte für Ihr Land. Durchschnittliches SDR-Fixgehalt: Spanien 24.729 €, Frankreich 37.974 €, Niederlande 36.562 €, Irland 32.085 €, Großbritannien £29.462, USA $51.244 (Payscale, 2026); Deutschland 36.000 € (JOIN, 2026); Italien 36.020 € (WorldSalaries, 2026). Arbeitgeberanteil: Spanien 32 % (Verordnung PJC/297/2026); Großbritannien 15 % National Insurance über £5.000 (HMRC); USA ≈43 % Zusatzleistungen (BLS); Frankreich ≈43 % (TopSource, 2026); Italien ≈30 % (TopSource, 2026); Niederlande ≈27,65 %, Deutschland ≈21 % und Irland 11,4 % PRSI (HTLC, 2026). 3 Monate Einarbeitung und Median von 10 Terminen pro Monat: The Bridge Group, 2025.",
+  rp_h2:"Ihre Marktanalyse",
+  rp_tag:"In 24 Std."
+};
+const ES = {};
+document.querySelectorAll('[data-i18n]').forEach(el => ES[el.dataset.i18n] = el.textContent);
+document.querySelectorAll('[data-i18n-ph]').forEach(el => ES[el.dataset.i18nPh] = el.placeholder);
+const DICTS = { en: EN, fr: FR, it: IT, de: DE };
+const TITLES = { es:'Nortly · Reuniones B2B con IA', en:'Nortly · AI-powered B2B meetings', fr:'Nortly · Rendez-vous B2B avec IA', it:'Nortly · Riunioni B2B con IA', de:'Nortly · B2B-Termine mit KI' };
+function setLang(lang){
+  if (!TITLES[lang]) lang = 'es';
+  const dict = DICTS[lang] || ES;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const t = dict[el.dataset.i18n]; if (t !== undefined) el.textContent = t; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { const t = dict[el.dataset.i18nPh]; if (t !== undefined) el.placeholder = t; });
+  document.documentElement.lang = lang;
+  if (typeof fillPrices === 'function') try { fillPrices(); } catch(e) {}
+  document.title = TITLES[lang];
+  langSel.value = lang;
+  try { localStorage.setItem('nortly-lang', lang); } catch(e) {}
+}
+const langSel = document.getElementById('langSel');
+langSel.addEventListener('change', () => setLang(langSel.value));
+let start = 'es';
+try { start = localStorage.getItem('nortly-lang') || (navigator.language || 'es').slice(0,2); } catch(e) {}
+setLang(start);
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
+setTimeout(() => document.getElementById('intro').classList.add('gone'), reduce ? 200 : 3000);
+
+// ===== Precios por mercado (según el país del visitante, detectado por IP en Netlify) =====
+const MARKETS = {
+  es: { cur:'EUR', m:149, mo:1990, t:3000, i:690,  d:490 },
+  eu: { cur:'EUR', m:290, mo:2490, t:5000, i:990,  d:690 },
+  uk: { cur:'GBP', m:275, mo:2490, t:5000, i:890,  d:590 },
+  us: { cur:'USD', m:350, mo:3900, t:7000, i:1490, d:790 }
+};
+// Calculadora: salario medio de un SDR (fijo) y cargas de la empresa por país. Fuentes en la nota de la calculadora.
+const COUNTRY = {
+  ES: { sal:25000, ss:32,    tools:250 },
+  GB: { sal:29500, ss:15,    tools:200 },
+  US: { sal:51000, ss:43,    tools:250 },
+  IE: { sal:32000, ss:11.4,  tools:250 },
+  NL: { sal:36500, ss:27.65, tools:250 },
+  FR: { sal:38000, ss:43,    tools:250 },
+  DE: { sal:36000, ss:21,    tools:250 },
+  IT: { sal:36000, ss:30,    tools:250 }
+};
+const TIER_DEFAULT = { es:'ES', eu:'FR', uk:'GB', us:'US' };
+const EU_CC = 'IE NL FR DE IT BE LU AT PT DK SE FI NO CH PL CZ SK HU SI HR RO BG GR CY MT EE LV LT IS LI MC';
+function marketFor(cc){ cc = (cc || '').toUpperCase(); if (cc === 'GB') return 'uk'; if (cc === 'US' || cc === 'CA' || cc === 'PR') return 'us'; if (EU_CC.split(' ').includes(cc)) return 'eu'; return 'es'; }
+const CC = (document.documentElement.dataset.cc || '').toUpperCase() || 'ES';
+let MK = marketFor(CC);
+function fmt(v, cur){
+  const l = document.documentElement.lang; const sep = { en:',', fr:'\u202f' }[l] || '.';
+  const n = String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  if (cur === 'GBP') return '£' + n;
+  if (cur === 'USD') return '$' + n;
+  return l === 'en' ? '€' + n : n + (l === 'fr' ? '\u00a0€' : ' €');
+}
+function money(v){ return fmt(v, MARKETS[MK].cur); }
+function fillPrices(){
+  const mk = MARKETS[MK], l = document.documentElement.lang, dict = DICTS[l] || ES;
+  const sym = { EUR:'€', GBP:'£', USD:'$' }[mk.cur];
+  document.querySelectorAll('[data-tpl]').forEach(el => {
+    const t = el.dataset.i18n ? (dict[el.dataset.i18n] ?? ES[el.dataset.i18n]) : (el._t || (el._t = el.textContent));
+    el.textContent = t.replace(/\{MO\}/g, fmt(mk.mo, mk.cur)).replace(/\{M\}/g, fmt(mk.m, mk.cur)).replace(/\{T\}/g, fmt(mk.t, mk.cur))
+      .replace(/\{I\}/g, fmt(mk.i, mk.cur)).replace(/\{D\}/g, fmt(mk.d, mk.cur)).replace(/\{C\}/g, sym);
+  });
+}
+function initMarket(){
+  const d = COUNTRY[CC] || COUNTRY[TIER_DEFAULT[MK]];
+  $('cSal').value = d.sal; $('cSS').value = d.ss; $('cTools').value = d.tools;
+  fillPrices(); calc();
+}
+function oldMoney(v){ const l = document.documentElement.lang; const sep = { en:',', fr:'\u202f' }[l] || '.'; const t = String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, sep); return l === 'en' ? '€' + t : t + (l === 'fr' ? '\u00a0€' : ' €'); }
+const $ = id => document.getElementById(id);
+function calc(){
+  const l = document.documentElement.lang, en = l === 'en';
+  const sal = Math.max(0, +$('cSal').value || 0), tools = Math.max(0, +$('cTools').value || 0), ss = Math.max(0, +$('cSS').value || 0) / 100, P = MARKETS[MK].m;
+  const m = +$('cMtg').value, rate = +$('cRate').value / 100, val = Math.max(0, +$('cVal').value || 0);
+  $('cMtgOut').textContent = m; $('cRateOut').textContent = $('cRate').value + (en ? '%' : (l === 'fr' ? '\u00a0%' : ' %'));
+  const month = sal * (1 + ss) / 12 + tools;
+  const mtgs = m * 9 + m * 0.5 * 3;            // 9 meses a pleno rendimiento + 3 de arranque a medio
+  const cpm = month * 12 / mtgs;
+  $('oMonth').textContent = money(month); $('oMtgs').textContent = Math.round(mtgs);
+  $('oCpm').textContent = money(cpm);
+  $('oSave').textContent = money(Math.max(0, (cpm - P) * mtgs));
+  const sales = mtgs * rate * val; $('oSales').textContent = money(sales);
+  const x = sales / (mtgs * P); const dec = en ? '.' : ',';
+  $('oX').textContent = fmt(0, MARKETS[MK].cur).replace('0', x.toFixed(1).replace('.', dec));
+}
+['cSal','cSS','cTools','cMtg','cVal','cRate'].forEach(id => $(id).addEventListener('input', calc));
+langSel.addEventListener('change', fillPrices);
+initMarket();
+
+// Opiniones (Trustpilot): pon aquí tu enlace cuando tengas perfil y opiniones
+const TRUSTPILOT_URL = "";
+document.querySelectorAll('[data-trust="trustpilot"]').forEach(a => { if (TRUSTPILOT_URL) a.href = TRUSTPILOT_URL; else a.remove(); });
+
+// Regalo: análisis gratis que aparece al bajar (una vez por visita)
+const lm = $('lm');
+function lmShow(){ try { if (sessionStorage.getItem('nortly-lm')) return; sessionStorage.setItem('nortly-lm', '1'); } catch(e) {} lm.hidden = false; requestAnimationFrame(() => lm.classList.add('show')); removeEventListener('scroll', lmScroll); }
+function lmScroll(){ const c = $('coste'); if (c && c.getBoundingClientRect().bottom < innerHeight * .4) lmShow(); }
+addEventListener('scroll', lmScroll, {passive:true});
+setTimeout(lmShow, 25000);
+lm.querySelector('.lm-x').addEventListener('click', () => { lm.classList.remove('show'); setTimeout(() => lm.hidden = true, 400); });
+
+// Formularios (Netlify Forms): envío sin salir de la página
+document.querySelectorAll('form[data-netlify]').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault();
+  const ok = f.querySelector('.form-msg.ok'), err = f.querySelector('.form-msg.err'), btn = f.querySelector('button[type=submit]');
+  ok.hidden = err.hidden = true; btn.disabled = true;
+  fetch('/', { method:'POST', headers:{ 'Content-Type':'application/x-www-form-urlencoded' }, body:new URLSearchParams(new FormData(f)).toString() })
+    .then(r => { if (!r.ok) throw 0; ok.hidden = false; f.reset(); })
+    .catch(() => { err.hidden = false; })
+    .finally(() => { btn.disabled = false; });
+}));
+langSel.addEventListener('change', calc);
+
+// Cabecera translúcida al desplazarse
+const hdr = document.getElementById('hdr');
+addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 30), {passive:true});
+
+// Apariciones al hacer scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.14});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Foco de luz en tarjetas
+document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}));
+
+// Profundidad: las tarjetas del hero siguen el cursor
+const stack = document.getElementById('stack');
+if (fine && !reduce) addEventListener('pointermove', e => {
+  const x = (e.clientX / innerWidth - .5), y = (e.clientY / innerHeight - .5);
+  stack.querySelectorAll('.glass').forEach((g, i) => { const k = (i + 1) * 6; g.style.translate = `${-x * k}px ${-y * k}px`; });
+});
+
+// Vídeo de fondo o mercurio líquido en tiempo real
+const video = document.getElementById('bgvideo');
+if (VIDEO_URL) { video.src = VIDEO_URL; video.style.display = 'block'; document.getElementById('fx').style.display = 'none'; }
+else liquidMetal(document.getElementById('fx'), 1);
+liquidMetal(document.getElementById('fx2'), .6);
+
+function liquidMetal(c, scale){
+  const gl = c.getContext('webgl', {antialias:false, powerPreference:'low-power'});
+  if (!gl) { c.style.background = 'radial-gradient(circle at 50% 40%,#2a1f55,#05060B 70%)'; return; }
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}';
+  const fs = `precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+  float field(vec2 uv,float T){vec2 q=vec2(fbm(uv*1.3+T),fbm(uv*1.3-T+3.1));return fbm(uv*1.1+1.9*q+vec2(1.7,9.2)+T*.6);}
+  void main(){vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;uv+=m*.05;float T=t*.05;
+    float e=.003;float f=field(uv,T);
+    vec3 nrm=normalize(vec3(field(uv+vec2(e,0),T)-f,field(uv+vec2(0,e),T)-f,e*1.6));
+    vec3 L=normalize(vec3(-.4,.6,.7));vec3 V=vec3(0,0,1);vec3 R=reflect(-V,nrm);
+    float spec=pow(max(dot(reflect(-L,nrm),V),0.),48.);
+    float fres=pow(1.-max(dot(nrm,V),0.),2.5);
+    vec3 black=vec3(.02,.024,.043),space=vec3(.082,.094,.153),purple=vec3(.41,.27,.72),silver=vec3(.75,.77,.83),white=vec3(.957,.961,.973);
+    float env=R.y*.5+.5;
+    vec3 col=mix(black,space,smoothstep(.1,.7,env));
+    col=mix(col,purple,smoothstep(.55,.95,env)*.85);
+    col+=silver*fres*.55;
+    col+=white*spec*1.3;
+    float mask=smoothstep(.35,.75,f);col*=.35+.65*mask;
+    col*=1.-.6*length(uv*vec2(.75,1.05));
+    gl_FragColor=vec4(col,1.);}`;
+  function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),um=gl.getUniformLocation(pr,'m');
+  let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=.5-e.clientY/innerHeight;});
+  function size(){const d=Math.min(devicePixelRatio,1.5)*.7*scale;c.width=Math.max(1,c.clientWidth*d);c.height=Math.max(1,c.clientHeight*d);gl.viewport(0,0,c.width,c.height);}
+  addEventListener('resize',size);size();
+  let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!reduce)requestAnimationFrame(frame);}).observe(c);
+  const t0=performance.now();
+  function frame(now){mx+=(tx-mx)*.04;my+=(ty-my)*.04;gl.uniform2f(ur,c.width,c.height);gl.uniform1f(ut,(now-t0)/1000+30.);gl.uniform2f(um,mx,my);gl.drawArrays(gl.TRIANGLES,0,3);if(visible&&!reduce)requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
