@@ -1,0 +1,48 @@
+@font-face{font-family:"Sora";src:url("/sora.woff2") format("woff2");font-weight:100 800;font-display:swap}
+:root{--bg:#05060B;--white:#F4F5F8;--silver:#BFC5D3;--muted:#A3A9BB;--line:rgba(191,197,211,.14);--line-2:rgba(191,197,211,.24);--purple:#6945B8;--purple-3:#B9A4F0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(105,69,184,.28),transparent 60%),var(--bg);color:var(--white);font:300 17px/1.7 'Sora',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--purple-3)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(5,6,11,.7);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+header.top img{height:34px;display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px 'Sora',sans-serif;text-decoration:none;border-radius:999px;padding:0 24px;min-height:48px;transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,#8A6BDA,#6945B8);color:#fff;box-shadow:0 10px 30px rgba(105,69,184,.35)}
+.btn-ghost{border:1px solid var(--line-2);color:var(--white)}
+.hero{padding:90px 0 50px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--purple-3);margin:0 0 18px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.06;letter-spacing:-.03em;font-weight:600;margin:0 0 22px;max-width:900px}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;letter-spacing:-.02em;font-weight:600;margin:70px 0 18px}
+h3{font-size:19px;font-weight:600;margin:0 0 8px}
+.lead{font-size:19px;color:var(--silver);max-width:760px;margin:0 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:20px;padding:26px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.price{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}
+.price .card{flex:1 1 240px}
+.price b{display:block;font-size:34px;letter-spacing:-.02em;font-weight:600;color:var(--white)}
+.legal-box{border:1px solid rgba(185,164,240,.4);background:rgba(105,69,184,.14);border-radius:20px;padding:26px;margin-top:16px}
+.legal-box p{margin:0 0 10px;color:#D9DCE5}.legal-box p:last-child{margin:0}
+ul.ticks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+ul.ticks li{padding-left:28px;position:relative;color:var(--silver)}
+ul.ticks li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:rgba(105,69,184,.45)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th,td{text-align:left;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+td b{color:var(--white);font-weight:600}
+.st{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.ok{background:rgba(80,200,140,.16);color:#9BE6BF}.mid{background:rgba(240,190,80,.16);color:#F3D18B}.no{background:rgba(240,100,100,.16);color:#F3A7A7}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:500}
+details p{color:var(--muted);margin:10px 0 0}
+.final{margin:80px 0;padding:46px;border-radius:26px;border:1px solid rgba(185,164,240,.35);background:linear-gradient(140deg,rgba(105,69,184,.35),rgba(10,12,22,.6));text-align:center}
+.final p{color:var(--silver);max-width:620px;margin:0 auto 24px}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 22px;justify-content:space-between}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--white)}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.hero{padding:60px 0 30px}.final{padding:32px 22px}table{font-size:14px}th:nth-child(4),td:nth-child(4){display:none}}

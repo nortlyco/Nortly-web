@@ -8,6 +8,7 @@
 <meta name="description" content="Más reuniones con clientes potenciales. Más ventas para tu negocio. Prospección B2B con IA y revisión humana: pagas solo por reunión celebrada o con un plan mensual, sin permanencia.">
 <meta name="theme-color" content="#05060B">
 <link rel="icon" href="favicon.png">
+<script defer src="/assets/analytics.js"></script>
 <link rel="preload" href="sora.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Sora";src:url("sora.woff2") format("woff2");font-weight:100 800;font-display:swap}
@@ -277,6 +278,12 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 }
 @media (max-width:560px){ .roi-grid{grid-template-columns:1fr} }
 
+/* Ronda 5 */
+.quote blockquote{margin:0 0 14px;font-size:17px;line-height:1.55;color:var(--white)}
+.quote figcaption{font-size:14px;color:var(--muted)}
+.rating{font-weight:600;color:#F3D18B}
+.mk-links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;width:100%}
+.mk-links a{color:var(--muted);text-decoration:none}.mk-links a:hover{color:var(--white)}
 /* Ronda 4: datos y agenda */
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .data-order{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:28px;align-items:start}
@@ -720,14 +727,14 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       <h2 class="reveal" data-i18n="rs_title">Aprende a prospectar sin pagar nada</h2>
       <p class="sub reveal" data-i18n="rs_sub">Las guías y herramientas que usamos nosotros. Gratis.</p>
       <div class="grid3">
-        <a class="card svc reveal" href="#rform"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg></div><h3 data-i18n="rs1t">Guía 2027: ¿dónde es legal el email B2B en frío?</h3><p data-i18n="rs1d">País por país, en Europa, EE. UU. y Latinoamérica: qué se puede hacer, con qué condiciones y qué evitar.</p><span class="tag" data-i18n="rs1p">PDF gratis · Próximamente</span></a>
+        <a class="card svc reveal" href="/guia-email-b2b" data-guide><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg></div><h3 data-i18n="rs1t">Guía 2027: ¿dónde es legal el email B2B en frío?</h3><p data-i18n="rs1d">País por país, en Europa, EE. UU. y Latinoamérica: qué se puede hacer, con qué condiciones y qué evitar.</p><span class="tag tag-on" data-i18n="rs1p2">Leer la guía gratis →</span></a>
         <a class="card svc reveal d1" href="#coste"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg></div><h3 data-i18n="rs2t">Calculadora de coste y retorno</h3><p data-i18n="rs2d">Compara un comercial propio con Nortly y calcula cuánto podrías vender.</p><span class="tag tag-on" data-i18n="rs2c">Usar la calculadora →</span></a>
         <a class="card svc reveal d2" href="#rform"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M8 13h8M8 16h5"/></svg></div><h3 data-i18n="rs3t">Boletín mensual</h3><p data-i18n="rs3d">Lo que funciona en prospección B2B, con datos de nuestras campañas. Cinco minutos al mes.</p><span class="tag" data-i18n="rs3p">Gratis</span></a>
       </div>
       <form id="rform" class="card form form-row reveal" name="recursos" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="recursos">
         <p hidden><label>No rellenar <input name="bot-field"></label></p>
-        <h3 data-i18n="rf_title">Recibe la guía y el boletín</h3>
+        <h3 data-i18n="rf_title">Recibe las novedades de la guía y el boletín</h3>
         <div class="row">
           <label><span data-i18n="fm_email">Email de empresa</span><input name="email" type="email" autocomplete="email" required></label>
           <label><span data-i18n="rf_what">Quiero recibir</span><select name="recurso"><option value="guia+boletin" data-i18n="rf_o1">La guía y el boletín</option><option value="guia" data-i18n="rf_o2">Solo la guía</option><option value="boletin" data-i18n="rf_o3">Solo el boletín</option></select></label>
@@ -771,7 +778,7 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <h3 class="faq-cat reveal" data-i18n="fqc4">¿Encaja con mi empresa?</h3>
         <details class="reveal"><summary data-i18n="fq17">¿Sirve para productos técnicos o complejos?</summary><p data-i18n="fa17">Sí. En la primera llamada entendemos tu producto, y el mensaje se centra en un problema concreto de tu cliente, no en explicarlo todo.</p></details>
         <details class="reveal"><summary data-i18n="fq18">¿Trabajáis con empresas pequeñas?</summary><p data-tpl data-i18n="fa18">Sí, si vendes a otras empresas y cada cliente vale más de {T}. Por debajo de esa cifra, una reunión de {M} rara vez sale a cuenta, y te lo diremos.</p></details>
-        <details class="reveal"><summary data-i18n="fq19">¿En qué idiomas y países trabajáis?</summary><p data-i18n="fa19">Escribimos en español, inglés, francés, italiano y alemán. Por email trabajamos en EE. UU., Reino Unido, Irlanda, Países Bajos, Francia y México. En el resto de mercados usamos LinkedIn.</p></details>
+        <details class="reveal"><summary data-i18n="fq19">¿En qué idiomas y países trabajáis?</summary><p data-i18n="fa19">Escribimos en español, inglés, francés, italiano y alemán. Por email trabajamos en EE. UU., Reino Unido, Irlanda, Francia y México. En el resto de mercados, como España, Alemania, Italia o Países Bajos, usamos LinkedIn.</p></details>
         <details class="reveal"><summary data-i18n="fq20">Ya tengo comerciales. ¿Me sirve?</summary><p data-i18n="fa20">Sí. Ellos se centran en cerrar y nosotros les llenamos la agenda. Si prefieres que prospecten ellos, te montamos el sistema con la implementación.</p></details>
         <details class="reveal"><summary data-i18n="fq21">¿Pago por reunión o plan mensual?</summary><p data-i18n="fa21">Si quieres probar o necesitas pocas reuniones, pago por reunión. Si quieres volumen estable en varios mercados, el plan mensual: incluye todas las reuniones y un mínimo garantizado.</p></details>
       </div>
@@ -824,6 +831,11 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <a href="legal.html#aviso" data-i18n="legal1">Aviso legal</a>
         <a href="legal.html#privacidad" data-i18n="legal2">Privacidad</a>
         <a href="legal.html#cookies" data-i18n="legal3">Cookies</a>
+        <a href="/guia-email-b2b" data-guide data-i18n="ft_guide">Guía legal del email B2B</a>
+      </nav>
+      <nav aria-label="Mercados" class="mk-links">
+        <a href="/uk">UK</a><a href="/us">US</a><a href="/ie">Ireland</a><a href="/fr">France</a><a href="/nl">Netherlands</a><a href="/de">Deutschland</a><a href="/it">Italia</a><a href="/es">España</a><a href="/mx">México</a>
+        <a href="/sectores/software">Software</a><a href="/sectores/consultoria">Consultoría</a><a href="/sectores/agencias">Agencias</a><a href="/sectores/industria">Industria</a>
       </nav>
     </div>
     <span>© 2026 Nortly</span>
@@ -1004,7 +1016,7 @@ const EN = {
   rf_o3:"Just the newsletter",
   rf_send:"Send",
   rf_thanks:"Done! We'll let you know by email.",
-  rf_title:"Get the guide and the newsletter",
+  rf_title:"Get guide updates and the newsletter",
   rf_what:"I want to receive",
   roi_note:"A rough estimate using the meetings you choose above. It is not a promise of results.",
   roi_r:"Meetings that turn into a sale",
@@ -1092,7 +1104,7 @@ const EN = {
   fa16:"Lists, messages and results are yours. If you want to keep the domains and inboxes, we transfer them to you at cost.",
   fa17:"Yes. In the first call we get to know your product, and the message focuses on one specific problem your customer has, rather than explaining everything.",
   fa18:"Yes, if you sell to other businesses and each customer is worth more than {T}. Below that, a {M} meeting rarely pays off, and we'll tell you so.",
-  fa19:"We write in Spanish, English, French, Italian and German. By email we work in the US, the UK, Ireland, the Netherlands, France and Mexico. In other markets we use LinkedIn.",
+  fa19:"We write in Spanish, English, French, Italian and German. By email we work in the US, the UK, Ireland, France and Mexico. In other markets, such as Spain, Germany, Italy or the Netherlands, we use LinkedIn.",
   fa2:"A video call with a decision-maker at a company that fits your customer profile, lasting at least 15 minutes. We define it together in writing before we start.",
   fa20:"Yes. They focus on closing and we fill their calendar. If you'd rather they prospect, we set up the system for them with our setup service.",
   fa21:"If you want to try it out or need few meetings, pay per meeting. If you want steady volume across several markets, the monthly plan: it includes every meeting and a guaranteed minimum.",
@@ -1224,7 +1236,9 @@ const EN = {
   df_send:"Request a sample or quote",
   df_thanks:"Received! We'll reply within 24 working hours.",
   nav_data:"Data",
-  cal_open:"Can't see the calendar? Open it here"
+  cal_open:"Can't see the calendar? Open it here",
+  rs1p2:"Read the free guide →",
+  ft_guide:"B2B email legal guide"
 };
 const FR = {
   nav_how:"Fonctionnement", nav_people:"Humains", nav_plans:"Tarifs", nav_faq:"FAQ",
@@ -1368,7 +1382,7 @@ const FR = {
   rf_o3:"Uniquement la newsletter",
   rf_send:"Envoyer",
   rf_thanks:"C'est fait ! Nous vous préviendrons par e-mail.",
-  rf_title:"Recevez le guide et la newsletter",
+  rf_title:"Recevez les mises à jour du guide et la newsletter",
   rf_what:"Je veux recevoir",
   roi_note:"Estimation indicative à partir du nombre de rendez-vous choisi plus haut. Ce n'est pas une promesse de résultats.",
   roi_r:"Rendez-vous qui se transforment en vente",
@@ -1456,7 +1470,7 @@ const FR = {
   fa16:"Les listes, les messages et les résultats sont à vous. Si vous voulez garder les domaines et boîtes mail, nous vous les cédons à prix coûtant.",
   fa17:"Oui. Lors du premier appel, nous comprenons votre produit, et le message se concentre sur un problème précis de votre client, sans tout expliquer.",
   fa18:"Oui, si vous vendez à des entreprises et que chaque client vaut plus de {T}. En dessous, un rendez-vous à {M} est rarement rentable, et nous vous le dirons.",
-  fa19:"Nous écrivons en espagnol, anglais, français, italien et allemand. Par e-mail, nous travaillons aux États-Unis, au Royaume-Uni, en Irlande, aux Pays-Bas, en France et au Mexique. Sur les autres marchés, nous utilisons LinkedIn.",
+  fa19:"Nous écrivons en espagnol, anglais, français, italien et allemand. Par e-mail, nous travaillons aux États-Unis, au Royaume-Uni, en Irlande, en France et au Mexique. Sur les autres marchés, comme l'Espagne, l'Allemagne, l'Italie ou les Pays-Bas, nous utilisons LinkedIn.",
   fa2:"Une visioconférence avec un décideur, dans une entreprise qui correspond à votre profil client, d'au moins 15 minutes. Nous le définissons ensemble par écrit avant de commencer.",
   fa20:"Oui. Ils se concentrent sur la conclusion et nous remplissons leur agenda. Si vous préférez qu'ils prospectent eux-mêmes, nous leur installons le système avec notre mise en place.",
   fa21:"Pour tester ou pour peu de rendez-vous, le paiement par rendez-vous. Pour un volume régulier sur plusieurs marchés, la formule mensuelle : elle inclut tous les rendez-vous et un minimum garanti.",
@@ -1588,7 +1602,9 @@ const FR = {
   df_send:"Demander un échantillon ou un devis",
   df_thanks:"Bien reçu ! Nous vous répondons sous 24 heures ouvrées.",
   nav_data:"Données",
-  cal_open:"Vous ne voyez pas le calendrier ? Ouvrez-le ici"
+  cal_open:"Vous ne voyez pas le calendrier ? Ouvrez-le ici",
+  rs1p2:"Lire le guide gratuit →",
+  ft_guide:"Guide légal de l'e-mail B2B"
 };
 const IT = {
   nav_how:"Come funziona", nav_people:"Persone", nav_plans:"Prezzi", nav_faq:"FAQ",
@@ -1732,7 +1748,7 @@ const IT = {
   rf_o3:"Solo la newsletter",
   rf_send:"Invia",
   rf_thanks:"Fatto! Ti avviseremo via email.",
-  rf_title:"Ricevi la guida e la newsletter",
+  rf_title:"Ricevi gli aggiornamenti della guida e la newsletter",
   rf_what:"Voglio ricevere",
   roi_note:"Stima indicativa con le riunioni scelte sopra. Non è una promessa di risultati.",
   roi_r:"Riunioni che diventano una vendita",
@@ -1820,7 +1836,7 @@ const IT = {
   fa16:"Liste, messaggi e risultati sono tuoi. Se vuoi tenere domini e caselle, te li trasferiamo al solo costo.",
   fa17:"Sì. Nella prima chiamata capiamo il tuo prodotto, e il messaggio si concentra su un problema concreto del tuo cliente, senza spiegare tutto.",
   fa18:"Sì, se vendi ad altre aziende e ogni cliente vale più di {T}. Sotto questa cifra, una riunione da {M} raramente conviene, e te lo diremo.",
-  fa19:"Scriviamo in spagnolo, inglese, francese, italiano e tedesco. Via email lavoriamo in USA, Regno Unito, Irlanda, Paesi Bassi, Francia e Messico. Negli altri mercati usiamo LinkedIn.",
+  fa19:"Scriviamo in spagnolo, inglese, francese, italiano e tedesco. Via email lavoriamo in USA, Regno Unito, Irlanda, Francia e Messico. Negli altri mercati, come Spagna, Germania, Italia o Paesi Bassi, usiamo LinkedIn.",
   fa2:"Una videochiamata con un decisore, in un'azienda in linea con il tuo profilo cliente, di almeno 15 minuti. La definiamo insieme per iscritto prima di iniziare.",
   fa20:"Sì. Loro si concentrano sul chiudere e noi riempiamo la loro agenda. Se preferisci che facciano prospezione loro, gli installiamo il sistema con l'implementazione.",
   fa21:"Per provare o per poche riunioni, il pagamento a riunione. Per un volume stabile su più mercati, il piano mensile: include tutte le riunioni e un minimo garantito.",
@@ -1952,7 +1968,9 @@ const IT = {
   df_send:"Richiedi campione o preventivo",
   df_thanks:"Ricevuto! Ti rispondiamo entro 24 ore lavorative.",
   nav_data:"Dati",
-  cal_open:"Non vedi il calendario? Aprilo qui"
+  cal_open:"Non vedi il calendario? Aprilo qui",
+  rs1p2:"Leggi la guida gratuita →",
+  ft_guide:"Guida legale email B2B"
 };
 const DE = {
   nav_how:"So funktioniert's", nav_people:"Menschen", nav_plans:"Preise", nav_faq:"FAQ",
@@ -2096,7 +2114,7 @@ const DE = {
   rf_o3:"Nur den Newsletter",
   rf_send:"Senden",
   rf_thanks:"Erledigt! Wir benachrichtigen Sie per E-Mail.",
-  rf_title:"Leitfaden und Newsletter erhalten",
+  rf_title:"Leitfaden-Updates und Newsletter erhalten",
   rf_what:"Ich möchte erhalten",
   roi_note:"Grobe Schätzung mit der oben gewählten Anzahl an Terminen. Keine Ergebnisgarantie.",
   roi_r:"Termine, die zum Abschluss führen",
@@ -2184,7 +2202,7 @@ const DE = {
   fa16:"Listen, Nachrichten und Ergebnisse gehören Ihnen. Wenn Sie Domains und Postfächer behalten möchten, übertragen wir sie Ihnen zum Selbstkostenpreis.",
   fa17:"Ja. Im ersten Gespräch lernen wir Ihr Produkt kennen, und die Nachricht konzentriert sich auf ein konkretes Problem Ihres Kunden, statt alles zu erklären.",
   fa18:"Ja, wenn Sie an Unternehmen verkaufen und jeder Kunde mehr als {T} wert ist. Darunter lohnt sich ein Termin für {M} selten, und das sagen wir Ihnen.",
-  fa19:"Wir schreiben auf Spanisch, Englisch, Französisch, Italienisch und Deutsch. Per E-Mail arbeiten wir in den USA, Großbritannien, Irland, den Niederlanden, Frankreich und Mexiko. In anderen Märkten nutzen wir LinkedIn.",
+  fa19:"Wir schreiben auf Spanisch, Englisch, Französisch, Italienisch und Deutsch. Per E-Mail arbeiten wir in den USA, Großbritannien, Irland, Frankreich und Mexiko. In anderen Märkten wie Spanien, Deutschland, Italien oder den Niederlanden nutzen wir LinkedIn.",
   fa2:"Ein Videocall mit einem Entscheider bei einem Unternehmen, das zu Ihrem Kundenprofil passt, von mindestens 15 Minuten. Wir legen das vor dem Start gemeinsam schriftlich fest.",
   fa20:"Ja. Sie konzentrieren sich aufs Abschließen, wir füllen ihren Kalender. Wenn Ihr Team lieber selbst akquiriert, richten wir ihm das System mit unserer Einrichtung ein.",
   fa21:"Zum Ausprobieren oder für wenige Termine: Zahlung pro Termin. Für stabiles Volumen in mehreren Märkten: der Monatsplan, mit allen Terminen und einer garantierten Mindestzahl.",
@@ -2316,7 +2334,9 @@ const DE = {
   df_send:"Stichprobe oder Angebot anfordern",
   df_thanks:"Erhalten! Wir antworten innerhalb von 24 Arbeitsstunden.",
   nav_data:"Daten",
-  cal_open:"Kalender nicht sichtbar? Hier öffnen"
+  cal_open:"Kalender nicht sichtbar? Hier öffnen",
+  rs1p2:"Kostenlosen Leitfaden lesen →",
+  ft_guide:"Rechtsleitfaden B2B-E-Mail"
 };
 const ES = {};
 document.querySelectorAll('[data-i18n]').forEach(el => ES[el.dataset.i18n] = el.textContent);
@@ -2375,7 +2395,9 @@ function fmt(v, cur){
   return l === 'en' ? '€' + n : n + (l === 'fr' ? '\u00a0€' : ' €');
 }
 function money(v){ return fmt(v, MARKETS[MK].cur); }
+function guideLinks(){ const es = document.documentElement.lang === 'es'; document.querySelectorAll('[data-guide]').forEach(a => a.href = es ? '/guia-email-b2b' : '/cold-email-guide'); }
 function fillPrices(){
+  try { guideLinks(); } catch(e) {}
   const mk = MARKETS[MK], l = document.documentElement.lang, dict = DICTS[l] || ES;
   const sym = { EUR:'€', GBP:'£', USD:'$' }[mk.cur];
   document.querySelectorAll('[data-tpl]').forEach(el => {
@@ -2410,9 +2432,24 @@ function calc(){
 langSel.addEventListener('change', fillPrices);
 initMarket();
 
-// Opiniones (Trustpilot): pon aquí tu enlace cuando tengas perfil y opiniones
+// ===== PRUEBAS SOCIALES: rellena SOLO con datos reales y con permiso del cliente =====
+// Valoración media real (por ejemplo de Trustpilot o Google). Déjalo en null hasta tener opiniones.
+const REVIEWS = { score: null, count: null, source: "Trustpilot" };
+// Ejemplo: { quote: "Texto real del cliente", name: "Nombre Apellido", role: "Cargo, Empresa", result: "12 reuniones en 2 meses" }
+const TESTIMONIALS = [];
 const TRUSTPILOT_URL = "";
 document.querySelectorAll('[data-trust="trustpilot"]').forEach(a => { if (TRUSTPILOT_URL) a.href = TRUSTPILOT_URL; else a.remove(); });
+(function(){
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  if (TESTIMONIALS.length) {
+    const grid = document.querySelector('#resultados .grid3');
+    if (grid) grid.innerHTML = TESTIMONIALS.map(t => `<figure class="card quote in"><blockquote>«${esc(t.quote)}»</blockquote><figcaption><b>${esc(t.name)}</b> · ${esc(t.role)}</figcaption>${t.result ? `<span class="tag">${esc(t.result)}</span>` : ''}</figure>`).join('');
+  }
+  if (REVIEWS.score && REVIEWS.count) {
+    const row = document.querySelector('.trust');
+    if (row) { const sp = document.createElement('span'); sp.className = 'rating'; sp.textContent = '★ ' + String(REVIEWS.score).replace('.', document.documentElement.lang === 'en' ? '.' : ',') + ' · ' + REVIEWS.count + ' ' + REVIEWS.source; row.appendChild(sp); }
+  }
+})();
 
 // Regalo: análisis gratis que aparece al bajar (una vez por visita)
 const lm = $('lm');
