@@ -476,7 +476,7 @@ body:not([data-page="home"]) main{padding-top:70px}
         </div>
       </div>
       <p class="note reveal" data-i18n="k3_note">Cómo calculamos: (salario + cargas sociales de la empresa) ÷ 12 + herramientas. El primer año cuenta 3 meses de arranque a medio rendimiento. No incluye la selección, la formación ni el tiempo de quien lo dirige. Es una estimación, no una promesa de resultados.</p>
-      <p class="note src reveal" data-i18n="k3_src">Valores de partida según tu país. Salario medio de un SDR: España 24.729 €, Francia 37.974 €, Países Bajos 36.562 €, Irlanda 32.085 €, Reino Unido £29.462, EE. UU. $51.244 (Payscale, 2026); Alemania 36.000 € (JOIN, 2026); Italia 36.020 € (WorldSalaries, 2026). Cargas de la empresa: España 32 % (Orden PJC/297/2026); Reino Unido 15 % de National Insurance por encima de £5.000 (HMRC); EE. UU. ≈43 % en prestaciones (BLS); Francia ≈43 % (TopSource, 2026); Italia ≈30 % (TopSource, 2026); Países Bajos ≈27,65 %, Alemania ≈21 % e Irlanda 11,4 % de PRSI (HTLC, 2026). Arranque de 3 meses y mediana de 10 reuniones al mes: The Bridge Group, 2025.</p>
+      <p class="note src reveal" data-i18n="k3_src">Valores de partida según tu país. Salario medio de un SDR: España 24.729 €, Francia 37.974 €, Países Bajos 36.562 €, Irlanda 32.085 €, Reino Unido £29.462, EE. UU. $51.244 (Payscale, 2026); Alemania 36.000 € (JOIN, 2026); Italia 36.020 € (WorldSalaries, 2026). Cargas de la empresa: España 32 % (Orden PJC/297/2026); Reino Unido 15 % de National Insurance por encima de £5.000 (HMRC); EE. UU. ≈43 % en prestaciones (BLS); Francia ≈43 % (TopSource, 2026); Italia ≈30 % (TopSource, 2026); Países Bajos ≈27,65 %, Alemania ≈21 % e Irlanda 11,4 % de PRSI (HTLC, 2026). Arranque de 3 meses y mediana de 10 reuniones al mes: The Bridge Group, 2025. México: sueldo base de unos 25.000 MXN al mes (Glassdoor, 2026), ≈13.800 € al año al cambio de diciembre de 2026, y ≈28 % de cargas (IMSS, INFONAVIT e ISN).</p>
     </div>
   </section>
 
@@ -577,7 +577,7 @@ body:not([data-page="home"]) main{padding-top:70px}
         <label><span data-i18n="fm_email">Email de empresa</span><input name="email" type="email" autocomplete="email" required></label>
         <label><span data-i18n="fm_web">Web de tu empresa</span><input name="web" type="text" inputmode="url" placeholder="tuempresa.com" required></label>
         <label><span data-i18n="fm_who">¿A quién vendes?</span><textarea name="cliente_ideal" rows="3" data-i18n-ph="fm_who_ph" placeholder="Ej.: directores financieros de empresas industriales de 50 a 200 empleados en Francia" required></textarea></label>
-        <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="/legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
+        <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a data-legal href="/legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
         <p class="fine" data-i18n="fm_info">Usamos tus datos solo para preparar tu análisis y responderte. Puedes pedir que los borremos cuando quieras.</p>
         <button class="btn btn-primary" type="submit"><span data-i18n="fm_send">Quiero mi análisis gratis</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <p class="form-msg ok" hidden data-i18n="fm_thanks">¡Recibido! Te enviamos tu análisis en 24 horas laborables.</p>
@@ -695,7 +695,7 @@ body:not([data-page="home"]) main{padding-top:70px}
             <option value="51-200" data-i18n="df_s3">51–200 empleados</option>
             <option value="200+" data-i18n="df_s4">Más de 200 empleados</option>
           </select></label>
-          <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="/legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
+          <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a data-legal href="/legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
           <button class="btn btn-primary" type="submit" data-i18n="df_send">Pedir muestra o presupuesto</button>
           <p class="form-msg ok" hidden data-i18n="df_thanks">¡Recibido! Te respondemos en 24 horas laborables.</p>
           <p class="form-msg err" hidden data-i18n="fm_err">No se pudo enviar. Inténtalo de nuevo en unos minutos.</p>
@@ -747,7 +747,7 @@ body:not([data-page="home"]) main{padding-top:70px}
           <label><span data-i18n="rf_what">Quiero recibir</span><select name="recurso"><option value="guia+boletin" data-i18n="rf_o1">La guía y el boletín</option><option value="guia" data-i18n="rf_o2">Solo la guía</option><option value="boletin" data-i18n="rf_o3">Solo el boletín</option></select></label>
           <button class="btn btn-primary" type="submit" data-i18n="rf_send">Enviar</button>
         </div>
-        <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="/legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
+        <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a data-legal href="/legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
         <p class="fine" data-i18n="rf_info">Te escribiremos solo para enviarte lo que pidas. Puedes darte de baja con un clic en cada email.</p>
         <p class="form-msg ok" hidden data-i18n="rf_thanks">¡Hecho! Te avisaremos por email.</p>
         <p class="form-msg err" hidden data-i18n="fm_err">No se pudo enviar. Inténtalo de nuevo en unos minutos.</p>
@@ -817,7 +817,7 @@ body:not([data-page="home"]) main{padding-top:70px}
     <p hidden><label>No rellenar <input name="bot-field"></label></p>
     <input name="email" type="email" autocomplete="email" required data-i18n-ph="fm_email" placeholder="Email de empresa" aria-label="Email">
     <input name="web" type="text" inputmode="url" required placeholder="tuempresa.com" aria-label="Web">
-    <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="/legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
+    <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a data-legal href="/legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
     <button class="btn btn-primary" type="submit" data-i18n="lm_send">Quiero saberlo gratis</button>
     <p class="form-msg ok" hidden data-i18n="fm_thanks">¡Recibido! Te enviamos tu análisis en 24 horas laborables.</p>
     <p class="form-msg err" hidden data-i18n="fm_err">No se pudo enviar. Inténtalo de nuevo en unos minutos.</p>
@@ -835,9 +835,9 @@ body:not([data-page="home"]) main{padding-top:70px}
         <a data-social="tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.8-.4-4-1.2v6.3A6.2 6.2 0 1 1 10.4 9v3.3a3 3 0 1 0 3 3V3z"/></svg></a>
       </nav>
       <nav aria-label="Legal">
-        <a href="/legal.html#aviso" data-i18n="legal1">Aviso legal</a>
-        <a href="/legal.html#privacidad" data-i18n="legal2">Privacidad</a>
-        <a href="/legal.html#cookies" data-i18n="legal3">Cookies</a>
+        <a data-legal href="/legal.html#aviso" data-i18n="legal1">Aviso legal</a>
+        <a data-legal href="/legal.html#privacidad" data-i18n="legal2">Privacidad</a>
+        <a data-legal href="/legal.html#cookies" data-i18n="legal3">Cookies</a>
         <a href="/guia-email-b2b" data-guide data-i18n="ft_guide">Guía legal del email B2B</a>
       </nav>
       <nav aria-label="Mercados" class="mk-links">
@@ -1206,7 +1206,7 @@ const EN = {
   k2_ss:"Employer payroll costs (%)",
   k2_ss_h:"What the company pays on top of salary. It varies by country.",
   k3_note:"How we calculate: (salary + employer payroll costs) ÷ 12 + tools. The first year includes 3 months of ramp-up at half output. It excludes hiring, training and the manager's time. It is an estimate, not a promise of results.",
-  k3_src:"Starting values for your country. Average SDR base salary: Spain €24,729, France €37,974, Netherlands €36,562, Ireland €32,085, UK £29,462, US $51,244 (Payscale, 2026); Germany €36,000 (JOIN, 2026); Italy €36,020 (WorldSalaries, 2026). Employer costs: Spain 32% (Order PJC/297/2026); UK 15% National Insurance above £5,000 (HMRC); US ≈43% in benefits (BLS); France ≈43% (TopSource, 2026); Italy ≈30% (TopSource, 2026); Netherlands ≈27.65%, Germany ≈21% and Ireland 11.4% PRSI (HTLC, 2026). 3-month ramp and median of 10 meetings a month: The Bridge Group, 2025.",
+  k3_src:"Starting values for your country. Average SDR base salary: Spain €24,729, France €37,974, Netherlands €36,562, Ireland €32,085, UK £29,462, US $51,244 (Payscale, 2026); Germany €36,000 (JOIN, 2026); Italy €36,020 (WorldSalaries, 2026). Employer costs: Spain 32% (Order PJC/297/2026); UK 15% National Insurance above £5,000 (HMRC); US ≈43% in benefits (BLS); France ≈43% (TopSource, 2026); Italy ≈30% (TopSource, 2026); Netherlands ≈27.65%, Germany ≈21% and Ireland 11.4% PRSI (HTLC, 2026). 3-month ramp and median of 10 meetings a month: The Bridge Group, 2025. Mexico: base salary of about MXN 25,000 a month (Glassdoor, 2026), ≈€13,800 a year at the December 2026 exchange rate, and ≈28% employer costs (IMSS, INFONAVIT and payroll tax).",
   rp_h2:"Your market analysis",
   rp_tag:"Within 24 h",
   dt_kicker:"Nortly Data",
@@ -1572,7 +1572,7 @@ const FR = {
   k2_ss:"Charges patronales (%)",
   k2_ss_h:"Ce que l'entreprise paie en plus du salaire. Varie selon le pays.",
   k3_note:"Notre calcul : (salaire + charges patronales) ÷ 12 + outils. La première année compte 3 mois de montée en charge à mi-rendement. Hors recrutement, formation et temps du manager. C'est une estimation, pas une promesse de résultats.",
-  k3_src:"Valeurs de départ selon votre pays. Salaire fixe moyen d'un SDR : Espagne 24 729 €, France 37 974 €, Pays-Bas 36 562 €, Irlande 32 085 €, Royaume-Uni 29 462 £, États-Unis 51 244 $ (Payscale, 2026) ; Allemagne 36 000 € (JOIN, 2026) ; Italie 36 020 € (WorldSalaries, 2026). Charges patronales : Espagne 32 % (arrêté PJC/297/2026) ; Royaume-Uni 15 % de National Insurance au-delà de 5 000 £ (HMRC) ; États-Unis ≈43 % d'avantages (BLS) ; France ≈43 % (TopSource, 2026) ; Italie ≈30 % (TopSource, 2026) ; Pays-Bas ≈27,65 %, Allemagne ≈21 % et Irlande 11,4 % de PRSI (HTLC, 2026). Montée en charge de 3 mois et médiane de 10 rendez-vous par mois : The Bridge Group, 2025.",
+  k3_src:"Valeurs de départ selon votre pays. Salaire fixe moyen d'un SDR : Espagne 24 729 €, France 37 974 €, Pays-Bas 36 562 €, Irlande 32 085 €, Royaume-Uni 29 462 £, États-Unis 51 244 $ (Payscale, 2026) ; Allemagne 36 000 € (JOIN, 2026) ; Italie 36 020 € (WorldSalaries, 2026). Charges patronales : Espagne 32 % (arrêté PJC/297/2026) ; Royaume-Uni 15 % de National Insurance au-delà de 5 000 £ (HMRC) ; États-Unis ≈43 % d'avantages (BLS) ; France ≈43 % (TopSource, 2026) ; Italie ≈30 % (TopSource, 2026) ; Pays-Bas ≈27,65 %, Allemagne ≈21 % et Irlande 11,4 % de PRSI (HTLC, 2026). Montée en charge de 3 mois et médiane de 10 rendez-vous par mois : The Bridge Group, 2025. Mexique : salaire de base d'environ 25 000 MXN par mois (Glassdoor, 2026), soit ≈13 800 € par an au taux de décembre 2026, et ≈28 % de charges (IMSS, INFONAVIT et taxe sur les salaires).",
   rp_h2:"Votre analyse de marché",
   rp_tag:"Sous 24 h",
   dt_kicker:"Nortly Data",
@@ -1938,7 +1938,7 @@ const IT = {
   k2_ss:"Contributi a carico dell'azienda (%)",
   k2_ss_h:"Ciò che l'azienda paga oltre allo stipendio. Cambia da paese a paese.",
   k3_note:"Come calcoliamo: (stipendio + contributi a carico dell'azienda) ÷ 12 + strumenti. Il primo anno conta 3 mesi di avviamento a metà rendimento. Esclusi selezione, formazione e tempo del responsabile. È una stima, non una promessa di risultati.",
-  k3_src:"Valori iniziali in base al tuo paese. Stipendio fisso medio di un SDR: Spagna 24.729 €, Francia 37.974 €, Paesi Bassi 36.562 €, Irlanda 32.085 €, Regno Unito £29.462, USA $51.244 (Payscale, 2026); Germania 36.000 € (JOIN, 2026); Italia 36.020 € (WorldSalaries, 2026). Contributi aziendali: Spagna 32 % (Ordine PJC/297/2026); Regno Unito 15 % di National Insurance oltre £5.000 (HMRC); USA ≈43 % in benefit (BLS); Francia ≈43 % (TopSource, 2026); Italia ≈30 % (TopSource, 2026); Paesi Bassi ≈27,65 %, Germania ≈21 % e Irlanda 11,4 % di PRSI (HTLC, 2026). Avviamento di 3 mesi e mediana di 10 riunioni al mese: The Bridge Group, 2025.",
+  k3_src:"Valori iniziali in base al tuo paese. Stipendio fisso medio di un SDR: Spagna 24.729 €, Francia 37.974 €, Paesi Bassi 36.562 €, Irlanda 32.085 €, Regno Unito £29.462, USA $51.244 (Payscale, 2026); Germania 36.000 € (JOIN, 2026); Italia 36.020 € (WorldSalaries, 2026). Contributi aziendali: Spagna 32 % (Ordine PJC/297/2026); Regno Unito 15 % di National Insurance oltre £5.000 (HMRC); USA ≈43 % in benefit (BLS); Francia ≈43 % (TopSource, 2026); Italia ≈30 % (TopSource, 2026); Paesi Bassi ≈27,65 %, Germania ≈21 % e Irlanda 11,4 % di PRSI (HTLC, 2026). Avviamento di 3 mesi e mediana di 10 riunioni al mese: The Bridge Group, 2025. Messico: stipendio base di circa 25.000 MXN al mese (Glassdoor, 2026), ≈13.800 € l'anno al cambio di dicembre 2026, e ≈28 % di contributi (IMSS, INFONAVIT e imposta sui salari).",
   rp_h2:"La tua analisi di mercato",
   rp_tag:"In 24 h",
   dt_kicker:"Nortly Data",
@@ -2304,7 +2304,7 @@ const DE = {
   k2_ss:"Arbeitgeberanteil Sozialabgaben (%)",
   k2_ss_h:"Was das Unternehmen zusätzlich zum Gehalt zahlt. Je nach Land verschieden.",
   k3_note:"So rechnen wir: (Gehalt + Arbeitgeberanteil) ÷ 12 + Tools. Das erste Jahr enthält 3 Monate Einarbeitung bei halber Leistung. Ohne Recruiting, Schulung und Zeit der Führungskraft. Eine Schätzung, keine Ergebnisgarantie.",
-  k3_src:"Startwerte für Ihr Land. Durchschnittliches SDR-Fixgehalt: Spanien 24.729 €, Frankreich 37.974 €, Niederlande 36.562 €, Irland 32.085 €, Großbritannien £29.462, USA $51.244 (Payscale, 2026); Deutschland 36.000 € (JOIN, 2026); Italien 36.020 € (WorldSalaries, 2026). Arbeitgeberanteil: Spanien 32 % (Verordnung PJC/297/2026); Großbritannien 15 % National Insurance über £5.000 (HMRC); USA ≈43 % Zusatzleistungen (BLS); Frankreich ≈43 % (TopSource, 2026); Italien ≈30 % (TopSource, 2026); Niederlande ≈27,65 %, Deutschland ≈21 % und Irland 11,4 % PRSI (HTLC, 2026). 3 Monate Einarbeitung und Median von 10 Terminen pro Monat: The Bridge Group, 2025.",
+  k3_src:"Startwerte für Ihr Land. Durchschnittliches SDR-Fixgehalt: Spanien 24.729 €, Frankreich 37.974 €, Niederlande 36.562 €, Irland 32.085 €, Großbritannien £29.462, USA $51.244 (Payscale, 2026); Deutschland 36.000 € (JOIN, 2026); Italien 36.020 € (WorldSalaries, 2026). Arbeitgeberanteil: Spanien 32 % (Verordnung PJC/297/2026); Großbritannien 15 % National Insurance über £5.000 (HMRC); USA ≈43 % Zusatzleistungen (BLS); Frankreich ≈43 % (TopSource, 2026); Italien ≈30 % (TopSource, 2026); Niederlande ≈27,65 %, Deutschland ≈21 % und Irland 11,4 % PRSI (HTLC, 2026). 3 Monate Einarbeitung und Median von 10 Terminen pro Monat: The Bridge Group, 2025. Mexiko: Grundgehalt von etwa 25.000 MXN pro Monat (Glassdoor, 2026), ≈13.800 € pro Jahr zum Wechselkurs vom Dezember 2026, und ≈28 % Arbeitgeberabgaben (IMSS, INFONAVIT und Lohnsteuer).",
   rp_h2:"Ihre Marktanalyse",
   rp_tag:"In 24 Std.",
   dt_kicker:"Nortly Data",
@@ -2387,7 +2387,8 @@ const COUNTRY = {
   NL: { sal:36500, ss:27.65, tools:250 },
   FR: { sal:38000, ss:43,    tools:250 },
   DE: { sal:36000, ss:21,    tools:250 },
-  IT: { sal:36000, ss:30,    tools:250 }
+  IT: { sal:36000, ss:30,    tools:250 },
+  MX: { sal:13800, ss:28,    tools:250 }
 };
 const TIER_DEFAULT = { es:'ES', eu:'FR', uk:'GB', us:'US' };
 const EU_CC = 'IE NL FR DE IT BE LU AT PT DK SE FI NO CH PL CZ SK HU SI HR RO BG GR CY MT EE LV LT IS LI MC';
@@ -2403,8 +2404,9 @@ function fmt(v, cur){
 }
 function money(v){ return fmt(v, MARKETS[MK].cur); }
 function guideLinks(){ const es = document.documentElement.lang === 'es'; document.querySelectorAll('[data-guide]').forEach(a => a.href = es ? '/guia-email-b2b' : '/cold-email-guide'); }
+function legalLinks(){ const l = document.documentElement.lang; const f = l === 'es' ? '/legal.html' : '/legal-' + l + '.html'; document.querySelectorAll('[data-legal]').forEach(a => { const h = a.getAttribute('href').split('#')[1]; a.href = f + (h ? '#' + h : ''); }); }
 function fillPrices(){
-  try { guideLinks(); } catch(e) {}
+  try { guideLinks(); legalLinks(); } catch(e) {}
   const mk = MARKETS[MK], l = document.documentElement.lang, dict = DICTS[l] || ES;
   const sym = { EUR:'€', GBP:'£', USD:'$' }[mk.cur];
   document.querySelectorAll('[data-tpl]').forEach(el => {
