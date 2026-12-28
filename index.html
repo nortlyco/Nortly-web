@@ -7,11 +7,11 @@
 <meta name="claude:search" content="Web de Nortly, servicio de prospección B2B con IA que consigue reuniones con decisores y cobra solo por reunión válida. Incluye servicios (email, LinkedIn, plan mensual, implementación, mapa de mercado), garantías por escrito, análisis de mercado gratis con formulario, precios, recursos gratis, una calculadora que compara el coste con un comercial en plantilla, proceso, preguntas frecuentes y cambio de idioma entre español, inglés, francés, italiano y alemán. Estilo oscuro con metal líquido y violeta.">
 <meta name="description" content="Más reuniones con clientes potenciales. Más ventas para tu negocio. Prospección B2B con IA y revisión humana: pagas solo por reunión celebrada o con un plan mensual, sin permanencia.">
 <meta name="theme-color" content="#05060B">
-<link rel="icon" href="favicon.png">
+<link rel="icon" href="/favicon.png">
 <script defer src="/assets/analytics.js"></script>
-<link rel="preload" href="sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/sora.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Sora";src:url("sora.woff2") format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Sora";src:url("/sora.woff2") format("woff2");font-weight:100 800;font-display:swap}
 :root{
   --purple:#6945B8; --purple-2:#8A6BDA; --purple-3:#B9A4F0;
   --silver:#BFC5D3; --space:#151827; --white:#F4F5F8;
@@ -19,7 +19,7 @@
   --muted:#A3A9BB; --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{margin:0;background:var(--black);color:var(--white);font-family:'Sora',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 img{max-width:100%;display:block}
@@ -278,6 +278,13 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 }
 @media (max-width:560px){ .roi-grid{grid-template-columns:1fr} }
 
+/* Ronda 6: páginas */
+main > [hidden]{display:none !important}
+main.pagein{animation:pagein .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body:not([data-page="home"]) main{padding-top:70px}
+#hdr .links a.active{color:var(--white)}
+#hdr .links a.active::after{transform:scaleX(1)}
 /* Ronda 5 */
 .quote blockquote{margin:0 0 14px;font-size:17px;line-height:1.55;color:var(--white)}
 .quote figcaption{font-size:14px;color:var(--muted)}
@@ -366,21 +373,21 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <body>
 
 <div id="intro" aria-hidden="true">
-  <div class="intro-logo"><img src="logo-simbolo.png" alt=""></div>
+  <div class="intro-logo"><img src="/logo-simbolo.png" alt=""></div>
 </div>
 <div class="ambient" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
 <header id="hdr">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Nortly, inicio"><img src="logo-simbolo.png" alt=""><img class="wordmark" src="logo-texto.png" alt="Nortly"></a>
+    <a class="brand" href="/" aria-label="Nortly, inicio"><img src="/logo-simbolo.png" alt=""><img class="wordmark" src="/logo-texto.png" alt="Nortly"></a>
     <nav class="links" aria-label="Principal">
-      <a href="#coste" data-i18n="nav_calc">Calculadora</a>
-      <a href="#servicios" data-i18n="nav_serv">Servicios</a>
-      <a href="#garantias" data-i18n="nav_guar">Garantías</a>
-      <a href="#planes" data-i18n="nav_plans">Precios</a>
-      <a href="#datos" data-i18n="nav_data">Datos</a>
-      <a href="#faq" data-i18n="nav_faq">Preguntas</a>
+      <a href="/servicios" data-i18n="nav_serv">Servicios</a>
+      <a href="/precios" data-i18n="nav_plans">Precios</a>
+      <a href="/garantias" data-i18n="nav_guar">Garantías</a>
+      <a href="/datos" data-i18n="nav_data">Datos</a>
+      <a href="/recursos" data-i18n="nav_res">Recursos</a>
+      <a href="/preguntas" data-i18n="nav_faq">Preguntas</a>
     </nav>
     <div class="right">
       <label class="lang"><span class="sr">Idioma / Language</span>
@@ -570,7 +577,7 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <label><span data-i18n="fm_email">Email de empresa</span><input name="email" type="email" autocomplete="email" required></label>
         <label><span data-i18n="fm_web">Web de tu empresa</span><input name="web" type="text" inputmode="url" placeholder="tuempresa.com" required></label>
         <label><span data-i18n="fm_who">¿A quién vendes?</span><textarea name="cliente_ideal" rows="3" data-i18n-ph="fm_who_ph" placeholder="Ej.: directores financieros de empresas industriales de 50 a 200 empleados en Francia" required></textarea></label>
-        <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
+        <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="/legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
         <p class="fine" data-i18n="fm_info">Usamos tus datos solo para preparar tu análisis y responderte. Puedes pedir que los borremos cuando quieras.</p>
         <button class="btn btn-primary" type="submit"><span data-i18n="fm_send">Quiero mi análisis gratis</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <p class="form-msg ok" hidden data-i18n="fm_thanks">¡Recibido! Te enviamos tu análisis en 24 horas laborables.</p>
@@ -688,7 +695,7 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
             <option value="51-200" data-i18n="df_s3">51–200 empleados</option>
             <option value="200+" data-i18n="df_s4">Más de 200 empleados</option>
           </select></label>
-          <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
+          <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="/legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
           <button class="btn btn-primary" type="submit" data-i18n="df_send">Pedir muestra o presupuesto</button>
           <p class="form-msg ok" hidden data-i18n="df_thanks">¡Recibido! Te respondemos en 24 horas laborables.</p>
           <p class="form-msg err" hidden data-i18n="fm_err">No se pudo enviar. Inténtalo de nuevo en unos minutos.</p>
@@ -740,7 +747,7 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
           <label><span data-i18n="rf_what">Quiero recibir</span><select name="recurso"><option value="guia+boletin" data-i18n="rf_o1">La guía y el boletín</option><option value="guia" data-i18n="rf_o2">Solo la guía</option><option value="boletin" data-i18n="rf_o3">Solo el boletín</option></select></label>
           <button class="btn btn-primary" type="submit" data-i18n="rf_send">Enviar</button>
         </div>
-        <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
+        <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="/legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
         <p class="fine" data-i18n="rf_info">Te escribiremos solo para enviarte lo que pidas. Puedes darte de baja con un clic en cada email.</p>
         <p class="form-msg ok" hidden data-i18n="rf_thanks">¡Hecho! Te avisaremos por email.</p>
         <p class="form-msg err" hidden data-i18n="fm_err">No se pudo enviar. Inténtalo de nuevo en unos minutos.</p>
@@ -810,7 +817,7 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     <p hidden><label>No rellenar <input name="bot-field"></label></p>
     <input name="email" type="email" autocomplete="email" required data-i18n-ph="fm_email" placeholder="Email de empresa" aria-label="Email">
     <input name="web" type="text" inputmode="url" required placeholder="tuempresa.com" aria-label="Web">
-    <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
+    <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="/legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
     <button class="btn btn-primary" type="submit" data-i18n="lm_send">Quiero saberlo gratis</button>
     <p class="form-msg ok" hidden data-i18n="fm_thanks">¡Recibido! Te enviamos tu análisis en 24 horas laborables.</p>
     <p class="form-msg err" hidden data-i18n="fm_err">No se pudo enviar. Inténtalo de nuevo en unos minutos.</p>
@@ -819,7 +826,7 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
 <footer>
   <div class="wrap foot">
-    <a href="#top" aria-label="Nortly, inicio"><img src="logo-completo.png" alt="Nortly"></a>
+    <a href="/" aria-label="Nortly, inicio"><img src="/logo-completo.png" alt="Nortly"></a>
     <div class="foot-cols">
       <nav aria-label="Redes" class="social">
         <a data-social="linkedin" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
@@ -828,9 +835,9 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <a data-social="tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.8-.4-4-1.2v6.3A6.2 6.2 0 1 1 10.4 9v3.3a3 3 0 1 0 3 3V3z"/></svg></a>
       </nav>
       <nav aria-label="Legal">
-        <a href="legal.html#aviso" data-i18n="legal1">Aviso legal</a>
-        <a href="legal.html#privacidad" data-i18n="legal2">Privacidad</a>
-        <a href="legal.html#cookies" data-i18n="legal3">Cookies</a>
+        <a href="/legal.html#aviso" data-i18n="legal1">Aviso legal</a>
+        <a href="/legal.html#privacidad" data-i18n="legal2">Privacidad</a>
+        <a href="/legal.html#cookies" data-i18n="legal3">Cookies</a>
         <a href="/guia-email-b2b" data-guide data-i18n="ft_guide">Guía legal del email B2B</a>
       </nav>
       <nav aria-label="Mercados" class="mk-links">
@@ -855,7 +862,7 @@ const SOCIAL = { linkedin:"https://www.linkedin.com/company/nortly/", instagram:
 /* =========================== */
 
 // Botones de llamada: bajan al calendario integrado
-document.querySelectorAll('.cal-link').forEach(a => { a.href = '#agendar'; a.removeAttribute('target'); });
+document.querySelectorAll('.cal-link').forEach(a => { a.href = '/agendar'; a.removeAttribute('target'); });
 // Calendario de Cal.com integrado en la web (se carga al acercarse a la sección)
 (function(){
   const box = document.getElementById('cal-inline'); if (!box || !CAL_URL) return;
@@ -2454,10 +2461,77 @@ document.querySelectorAll('[data-trust="trustpilot"]').forEach(a => { if (TRUSTP
 // Regalo: análisis gratis que aparece al bajar (una vez por visita)
 const lm = $('lm');
 function lmShow(){ try { if (sessionStorage.getItem('nortly-lm')) return; sessionStorage.setItem('nortly-lm', '1'); } catch(e) {} lm.hidden = false; requestAnimationFrame(() => lm.classList.add('show')); removeEventListener('scroll', lmScroll); }
-function lmScroll(){ const c = $('coste'); if (c && c.getBoundingClientRect().bottom < innerHeight * .4) lmShow(); }
+function lmScroll(){ const c = $('coste'); if (c && !c.hidden ? c.getBoundingClientRect().bottom < innerHeight * .4 : scrollY > 700) lmShow(); }
 addEventListener('scroll', lmScroll, {passive:true});
 setTimeout(lmShow, 25000);
 lm.querySelector('.lm-x').addEventListener('click', () => { lm.classList.remove('show'); setTimeout(() => lm.hidden = true, 400); });
+
+
+// ===== Páginas: cada opción del menú abre su propia página (misma pestaña, desde arriba) =====
+(function(){
+  const ROUTES = { '/':'home', '/servicios':'servicios', '/precios':'precios', '/garantias':'garantias', '/datos':'datos', '/recursos':'recursos', '/preguntas':'preguntas', '/agendar':'agendar', '/analisis':'analisis', '/calculadora':'calculadora' };
+  const PATH_OF = Object.fromEntries(Object.entries(ROUTES).map(([p, k]) => [k, p]));
+  // Qué secciones salen en cada página (el calendario sale al final de todas)
+  const SECTIONS = { hero:'home', coste:'home calculadora', problema:'home', como:'home servicios', servicios:'home servicios', garantias:'garantias', analisis:'analisis servicios', planes:'precios', 'por-que':'precios', datos:'datos', resultados:'garantias', recursos:'recursos', faq:'preguntas', agendar:'*' };
+  const NAV_TITLE = { servicios:'nav_serv', precios:'nav_plans', garantias:'nav_guar', datos:'nav_data', recursos:'nav_res', preguntas:'nav_faq', calculadora:'nav_calc', agendar:'fin_cta', analisis:'sv6t' };
+  try { history.scrollRestoration = 'manual'; } catch(e) {}
+  const main = document.getElementById('top');
+  const secs = [...main.children].filter(el => el.tagName === 'SECTION');
+  const idOf = el => el.id || (el.classList.contains('hero') ? 'hero' : '');
+  const pagesOf = id => (SECTIONS[id] || '').split(' ');
+  const onPage = (id, page) => SECTIONS[id] === '*' || pagesOf(id).includes(page);
+  let current = null;
+
+  function routeFor(path){ path = (path || '/').replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/'; return ROUTES[path] || 'home'; }
+  function pageForAnchor(id){
+    if (id === 'top' || !id) return 'home';
+    if (id === 'rform') return 'recursos';
+    if (id === 'cal-inline') return current || 'agendar';
+    if (current && onPage(id, current) && SECTIONS[id] !== '*') return current;
+    if (SECTIONS[id] === '*') return id === 'agendar' ? 'agendar' : current;
+    return pagesOf(id)[0] || 'home';
+  }
+  function render(page, anchor, instant){
+    current = page;
+    document.body.dataset.page = page;
+    secs.forEach(el => { el.hidden = !onPage(idOf(el), page); });
+    // separadores: solo entre secciones visibles
+    [...main.children].forEach(el => { if (el.classList.contains('divider')) { const p = el.previousElementSibling, n = el.nextElementSibling; el.hidden = !(p && n && !p.hidden && !n.hidden); } });
+    document.querySelectorAll('#hdr .links a').forEach(a => a.classList.toggle('active', routeFor(a.getAttribute('href')) === page && page !== 'home'));
+    const dict = (typeof DICTS !== 'undefined' && DICTS[document.documentElement.lang]) || ES;
+    const tk = NAV_TITLE[page];
+    document.title = tk ? 'Nortly · ' + (dict[tk] || ES[tk]) : TITLES[document.documentElement.lang] || document.title;
+    main.classList.remove('pagein'); void main.offsetWidth; main.classList.add('pagein');
+    const target = anchor && document.getElementById(anchor);
+    const first = target && target.tagName === 'SECTION' && secs.filter(x => !x.hidden)[0] === target;
+    const place = () => { if (target && !first) target.scrollIntoView({ block:'start' }); else window.scrollTo(0, 0); };
+    place(); requestAnimationFrame(place);
+    secs.forEach(el => { if (!el.hidden) el.querySelectorAll('.reveal').forEach(r => { const b = r.getBoundingClientRect(); if (b.top < innerHeight) r.classList.add('in'); }); });
+  }
+  function go(page, anchor, replace){
+    const url = (PATH_OF[page] || '/') + (anchor && anchor !== page && !(page === 'agendar' && anchor === 'agendar') ? '#' + anchor : '');
+    try { history[replace ? 'replaceState' : 'pushState']({ page, anchor }, '', url); } catch(e) {}
+    render(page, anchor);
+  }
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a'); if (!a || a.target === '_blank') return;
+    const href = a.getAttribute('href') || '';
+    let m;
+    if (href === '#') return;
+    if (href.startsWith('#')) { e.preventDefault(); const id = href.slice(1); go(pageForAnchor(id), id); return; }
+    if ((m = href.match(/^\/(#.*)?$/))) { e.preventDefault(); const id = (m[1] || '').slice(1); go(id ? pageForAnchor(id) : 'home', id); return; }
+    const path = href.split('#')[0];
+    if (path in ROUTES) { e.preventDefault(); go(ROUTES[path], href.split('#')[1]); }
+  });
+  addEventListener('popstate', () => render(routeFor(location.pathname), location.hash.slice(1)));
+  // Al entrar: página según la dirección (y el ancla, si la hay)
+  let page = routeFor(location.pathname), anchor = location.hash.slice(1);
+  if (anchor && !onPage(anchor, page) && SECTIONS[anchor]) { page = pageForAnchor(anchor); try { history.replaceState({}, '', (PATH_OF[page] || '/') + '#' + anchor); } catch(e) {} }
+  if (!(location.pathname in ROUTES) && !/\/index\.html$/.test(location.pathname)) page = page || 'home';
+  render(page, anchor);
+  langSel.addEventListener('change', () => render(current, null));
+})();
 
 // Formularios (Netlify Forms): envío sin salir de la página
 document.querySelectorAll('form[data-netlify]').forEach(f => f.addEventListener('submit', e => {

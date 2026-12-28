@@ -11,4 +11,4 @@ export default async (request, context) => {
   return new Response(html, { status: res.status, headers });
 };
 
-export const config = { path: ["/", "/index.html"] };
+export const config = { path: ["/", "/index.html", "/servicios", "/precios", "/garantias", "/datos", "/recursos", "/preguntas", "/agendar", "/analisis", "/calculadora"] };
