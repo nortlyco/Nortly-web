@@ -277,6 +277,16 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 }
 @media (max-width:560px){ .roi-grid{grid-template-columns:1fr} }
 
+/* Ronda 4: datos y agenda */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.data-order{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:28px;align-items:start}
+.data-order h3{margin-top:6px}
+.free-sample{margin:22px 0 0;padding:16px 18px;border-radius:14px;border:1px solid rgba(185,164,240,.4);background:rgba(105,69,184,.18);font-size:15px;color:#E3DAFB}
+.form .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cal-inline{width:100%;min-height:560px;margin:26px 0 14px;border-radius:18px;overflow:auto;background:rgba(5,6,11,.35)}
+.final .in-content{max-width:1000px}
+@media (max-width:980px){ .grid4{grid-template-columns:1fr 1fr} .data-order{grid-template-columns:1fr} }
+@media (max-width:560px){ .grid4,.form .row2{grid-template-columns:1fr} }
 /* Ronda 3: mercados */
 .skel{display:inline-block;width:64px;height:10px;border-radius:6px;background:linear-gradient(90deg,rgba(185,164,240,.25),rgba(185,164,240,.55),rgba(185,164,240,.25));background-size:200% 100%;animation:skel 1.6s ease-in-out infinite;vertical-align:middle}
 @keyframes skel{to{background-position:-200% 0}}
@@ -362,7 +372,7 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       <a href="#servicios" data-i18n="nav_serv">Servicios</a>
       <a href="#garantias" data-i18n="nav_guar">Garantías</a>
       <a href="#planes" data-i18n="nav_plans">Precios</a>
-      <a href="#recursos" data-i18n="nav_res">Recursos</a>
+      <a href="#datos" data-i18n="nav_data">Datos</a>
       <a href="#faq" data-i18n="nav_faq">Preguntas</a>
     </nav>
     <div class="right">
@@ -500,7 +510,7 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <div class="card svc reveal d1"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></div><h3 data-i18n="sv2t">Reuniones por LinkedIn</h3><p data-i18n="sv2d">Mensajes desde tu perfil a quienes deciden. También llega a mercados donde el email en frío no es viable.</p><span data-tpl class="tag" data-i18n="sv2p">{M} / reunión</span></div>
         <div class="card svc reveal d2"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M8 17h6"/></svg></div><h3 data-i18n="sv3t">Plan mensual gestionado</h3><p data-i18n="sv3d">Email y LinkedIn en varios mercados e idiomas, con un mínimo de reuniones garantizado.</p><span data-tpl class="tag" data-i18n="sv3p">{MO} / mes</span></div>
         <div class="card svc reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3 data-i18n="sv4t">Implementación para tu equipo</h3><p data-i18n="sv4d">Montamos tu sistema de prospección: dominios, buzones, calentamiento, herramienta y dos secuencias. Tu equipo lo usa.</p><span data-tpl class="tag" data-i18n="sv4p">Desde {I} · pago único</span></div>
-        <div class="card svc reveal d1"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3 data-i18n="sv5t">Base de datos de empresas</h3><p data-i18n="sv5d">Todas las empresas de tu mercado que encajan con tu cliente ideal: sector, tamaño, país, web y datos del registro mercantil. En Excel, lista para trabajar.</p><span data-tpl class="tag" data-i18n="sv5p">Desde {D}</span></div>
+        <a class="card svc reveal d1" href="#datos"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3 data-i18n="sv5t">Base de datos de empresas</h3><p data-i18n="sv5d">Todas las empresas de tu mercado que encajan con tu cliente ideal: sector, tamaño, país, web y datos del registro mercantil. En Excel, lista para trabajar.</p><span data-tpl class="tag" data-i18n="sv5p">Desde {D}</span></div>
         <a class="card svc svc-free reveal d2" href="#analisis"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></div><h3 data-i18n="sv6t">Análisis de mercado gratis</h3><p data-i18n="sv6d">Cuántas empresas y decisores podríamos contactar y cuántas reuniones esperar. En 24 horas.</p><span class="tag tag-on" data-i18n="sv6c">Pedirlo gratis →</span></a>
       </div>
     </div>
@@ -627,7 +637,62 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
   <div class="divider" aria-hidden="true"></div>
 
-    <section id="resultados">
+    <section id="datos">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="dt_kicker">Nortly Data</p>
+      <h2 class="reveal" data-i18n="dt_title">Las empresas de tu mercado, en un Excel listo para vender</h2>
+      <p class="sub reveal" data-i18n="dt_sub">Si tu equipo prefiere prospectar por su cuenta, te damos la materia prima: bases de datos de empresas verificadas y al día, de cualquier país y sector.</p>
+      <div class="grid4">
+        <div class="card svc reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><h3 data-i18n="dt1t">Base de datos por sector y país</h3><p data-i18n="dt1d">Todas las empresas de un sector en el país que elijas: nombre, web, sector, tamaño, ubicación, teléfono público y datos del registro mercantil.</p><span class="tag" data-tpl data-i18n="dt1p">Desde {D}</span></div>
+        <div class="card svc reveal d1"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3 data-i18n="dt2t">Mapa de mercado a medida</h3><p data-i18n="dt2d">Definimos contigo tu cliente ideal y te entregamos solo las empresas que encajan, ordenadas por potencial.</p><span class="tag" data-tpl data-i18n="dt2p">Desde {DM}</span></div>
+        <div class="card svc reveal d2"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div><h3 data-i18n="dt3t">Limpieza y enriquecimiento</h3><p data-i18n="dt3d">Completamos y limpiamos la lista de empresas que ya tienes: webs, sectores, tamaños, empresas cerradas y duplicados.</p><span class="tag" data-tpl data-i18n="dt3p">{E} / 1.000 empresas</span></div>
+        <div class="card svc reveal d3"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M9 15l2 2 4-4"/></svg></div><h3 data-i18n="dt4t">Actualización mensual</h3><p data-i18n="dt4d">Tu base siempre al día: cada mes te enviamos las empresas nuevas, los cambios y las bajas.</p><span class="tag" data-tpl data-i18n="dt4p">{U} / mes</span></div>
+      </div>
+      <div class="data-order reveal">
+        <div>
+          <h3 data-i18n="dt_inc">Qué incluye</h3>
+          <ul class="ticks">
+            <li data-i18n="dti1">Fuentes oficiales y públicas: registros mercantiles y la web de cada empresa</li>
+            <li data-i18n="dti2">Solo datos de empresas, sin datos personales: cumple el RGPD</li>
+            <li data-i18n="dti3">En Excel o CSV, listo para importar en tu CRM</li>
+            <li data-i18n="dti4">Los datos son tuyos para siempre, sin licencias ni renovaciones</li>
+          </ul>
+          <p class="free-sample" data-i18n="dt_free">Pide una muestra gratis de 50 empresas de tu mercado antes de comprar.</p>
+        </div>
+        <form class="card form" name="datos" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="datos">
+          <p hidden><label>No rellenar <input name="bot-field"></label></p>
+          <label><span data-i18n="fm_email">Email de empresa</span><input name="email" type="email" autocomplete="email" required></label>
+          <label><span data-i18n="df_need">¿Qué necesitas?</span><select name="producto">
+            <option value="muestra" data-i18n="df_o1">Muestra gratis de 50 empresas</option>
+            <option value="base" data-i18n="dt1t">Base de datos por sector y país</option>
+            <option value="mapa" data-i18n="dt2t">Mapa de mercado a medida</option>
+            <option value="enriquecimiento" data-i18n="dt3t">Limpieza y enriquecimiento</option>
+            <option value="actualizacion" data-i18n="dt4t">Actualización mensual</option>
+          </select></label>
+          <div class="row2">
+            <label><span data-i18n="df_country">País o países</span><input name="paises" required></label>
+            <label><span data-i18n="df_sector">Sector</span><input name="sector" required></label>
+          </div>
+          <label><span data-i18n="df_size">Tamaño de empresa</span><select name="tamano">
+            <option value="todas" data-i18n="df_s0">Cualquier tamaño</option>
+            <option value="1-10" data-i18n="df_s1">1–10 empleados</option>
+            <option value="11-50" data-i18n="df_s2">11–50 empleados</option>
+            <option value="51-200" data-i18n="df_s3">51–200 empleados</option>
+            <option value="200+" data-i18n="df_s4">Más de 200 empleados</option>
+          </select></label>
+          <label class="check"><input type="checkbox" name="privacidad" required><span><span data-i18n="fm_ok">He leído la</span> <a href="legal.html#privacidad" target="_blank" data-i18n="fm_ok2">política de privacidad</a></span></label>
+          <button class="btn btn-primary" type="submit" data-i18n="df_send">Pedir muestra o presupuesto</button>
+          <p class="form-msg ok" hidden data-i18n="df_thanks">¡Recibido! Te respondemos en 24 horas laborables.</p>
+          <p class="form-msg err" hidden data-i18n="fm_err">No se pudo enviar. Inténtalo de nuevo en unos minutos.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <section id="resultados">
     <div class="wrap">
       <p class="kicker reveal" data-i18n="ts_kicker">Resultados</p>
       <h2 class="reveal" data-i18n="ts_title">Nuestros primeros casos, en construcción</h2>
@@ -720,7 +785,8 @@ footer{padding:56px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <div class="in-content">
           <h2 data-i18n="fin_title">¿Hablamos 20 minutos?</h2>
           <p data-i18n="fin_sub2">Te llevamos tu análisis de mercado gratis: empresas, decisores y reuniones estimadas. Sin compromiso.</p>
-          <a class="btn btn-primary cal-link" href="#agendar"><span data-i18n="fin_cta">Agendar llamada</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div id="cal-inline" class="cal-inline" aria-label="Calendario"></div>
+          <a class="btn btn-ghost cal-fallback" href="https://cal.com/nortly/20min" target="_blank" rel="noopener"><span data-i18n="cal_open">¿No ves el calendario? Ábrelo aquí</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </div>
@@ -776,7 +842,23 @@ const PHOTOS = { meeting:"", person1:"", person2:"", avatar:"" };
 const SOCIAL = { linkedin:"https://www.linkedin.com/company/nortly/", instagram:"https://www.instagram.com/nortly.co/", x:"https://x.com/Nortlyco", tiktok:"https://www.tiktok.com/@nortly.co" };
 /* =========================== */
 
-if (CAL_URL) document.querySelectorAll('.cal-link').forEach(a => { a.href = CAL_URL; a.target = "_blank"; a.rel = "noopener"; });
+// Botones de llamada: bajan al calendario integrado
+document.querySelectorAll('.cal-link').forEach(a => { a.href = '#agendar'; a.removeAttribute('target'); });
+// Calendario de Cal.com integrado en la web (se carga al acercarse a la sección)
+(function(){
+  const box = document.getElementById('cal-inline'); if (!box || !CAL_URL) return;
+  const link = CAL_URL.replace(/^https?:\/\/cal\.com\//, '');
+  let done = false;
+  function load(){
+    if (done) return; done = true;
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "nortly", { origin: "https://cal.com" });
+    Cal.ns.nortly("inline", { elementOrSelector: "#cal-inline", calLink: link, config: { layout: "month_view", theme: "dark" } });
+    Cal.ns.nortly("ui", { theme: "dark", hideEventTypeDetails: false, layout: "month_view", cssVarsPerTheme: { dark: { "cal-brand": "#8A6BDA" } } });
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { load(); o.disconnect(); } }, { rootMargin: '600px' }).observe(box);
+  else load();
+})();
 document.querySelectorAll('[data-social]').forEach(a => { const u = SOCIAL[a.dataset.social]; if (u) a.href = u; else a.remove(); });
 document.querySelectorAll('[data-photo]').forEach(el => { const src = PHOTOS[el.dataset.photo]; if (src) { const i = new Image(); i.src = src; i.alt = ""; i.loading = "lazy"; el.prepend(i); } });
 
@@ -1107,7 +1189,42 @@ const EN = {
   k3_note:"How we calculate: (salary + employer payroll costs) ÷ 12 + tools. The first year includes 3 months of ramp-up at half output. It excludes hiring, training and the manager's time. It is an estimate, not a promise of results.",
   k3_src:"Starting values for your country. Average SDR base salary: Spain €24,729, France €37,974, Netherlands €36,562, Ireland €32,085, UK £29,462, US $51,244 (Payscale, 2026); Germany €36,000 (JOIN, 2026); Italy €36,020 (WorldSalaries, 2026). Employer costs: Spain 32% (Order PJC/297/2026); UK 15% National Insurance above £5,000 (HMRC); US ≈43% in benefits (BLS); France ≈43% (TopSource, 2026); Italy ≈30% (TopSource, 2026); Netherlands ≈27.65%, Germany ≈21% and Ireland 11.4% PRSI (HTLC, 2026). 3-month ramp and median of 10 meetings a month: The Bridge Group, 2025.",
   rp_h2:"Your market analysis",
-  rp_tag:"Within 24 h"
+  rp_tag:"Within 24 h",
+  dt_kicker:"Nortly Data",
+  dt_title:"Every company in your market, in a spreadsheet ready to sell to",
+  dt_sub:"If your team prefers to prospect on its own, we give you the raw material: verified, up-to-date company databases for any country and industry.",
+  dt1t:"Database by industry and country",
+  dt1d:"Every company in an industry in the country you choose: name, website, industry, size, location, public phone and company-register data.",
+  dt1p:"From {D}",
+  dt2t:"Custom market map",
+  dt2d:"We define your ideal customer with you and deliver only the companies that fit, ranked by potential.",
+  dt2p:"From {DM}",
+  dt3t:"Cleaning and enrichment",
+  dt3d:"We complete and clean the company list you already have: websites, industries, sizes, closed companies and duplicates.",
+  dt3p:"{E} / 1,000 companies",
+  dt4t:"Monthly updates",
+  dt4d:"Your database always up to date: every month we send you new companies, changes and closures.",
+  dt4p:"{U} / month",
+  dt_inc:"What's included",
+  dti1:"Official and public sources: company registers and each company's website",
+  dti2:"Company data only, no personal data: GDPR compliant",
+  dti3:"In Excel or CSV, ready to import into your CRM",
+  dti4:"The data is yours forever, with no licences or renewals",
+  dt_free:"Ask for a free sample of 50 companies in your market before you buy.",
+  df_need:"What do you need?",
+  df_o1:"Free sample of 50 companies",
+  df_country:"Country or countries",
+  df_sector:"Industry",
+  df_size:"Company size",
+  df_s0:"Any size",
+  df_s1:"1–10 employees",
+  df_s2:"11–50 employees",
+  df_s3:"51–200 employees",
+  df_s4:"More than 200 employees",
+  df_send:"Request a sample or quote",
+  df_thanks:"Received! We'll reply within 24 working hours.",
+  nav_data:"Data",
+  cal_open:"Can't see the calendar? Open it here"
 };
 const FR = {
   nav_how:"Fonctionnement", nav_people:"Humains", nav_plans:"Tarifs", nav_faq:"FAQ",
@@ -1436,7 +1553,42 @@ const FR = {
   k3_note:"Notre calcul : (salaire + charges patronales) ÷ 12 + outils. La première année compte 3 mois de montée en charge à mi-rendement. Hors recrutement, formation et temps du manager. C'est une estimation, pas une promesse de résultats.",
   k3_src:"Valeurs de départ selon votre pays. Salaire fixe moyen d'un SDR : Espagne 24 729 €, France 37 974 €, Pays-Bas 36 562 €, Irlande 32 085 €, Royaume-Uni 29 462 £, États-Unis 51 244 $ (Payscale, 2026) ; Allemagne 36 000 € (JOIN, 2026) ; Italie 36 020 € (WorldSalaries, 2026). Charges patronales : Espagne 32 % (arrêté PJC/297/2026) ; Royaume-Uni 15 % de National Insurance au-delà de 5 000 £ (HMRC) ; États-Unis ≈43 % d'avantages (BLS) ; France ≈43 % (TopSource, 2026) ; Italie ≈30 % (TopSource, 2026) ; Pays-Bas ≈27,65 %, Allemagne ≈21 % et Irlande 11,4 % de PRSI (HTLC, 2026). Montée en charge de 3 mois et médiane de 10 rendez-vous par mois : The Bridge Group, 2025.",
   rp_h2:"Votre analyse de marché",
-  rp_tag:"Sous 24 h"
+  rp_tag:"Sous 24 h",
+  dt_kicker:"Nortly Data",
+  dt_title:"Les entreprises de votre marché, dans un fichier prêt pour la vente",
+  dt_sub:"Si votre équipe préfère prospecter elle-même, nous vous fournissons la matière première : des bases de données d'entreprises vérifiées et à jour, pour tout pays et secteur.",
+  dt1t:"Base par secteur et pays",
+  dt1d:"Toutes les entreprises d'un secteur dans le pays de votre choix : nom, site web, secteur, taille, localisation, téléphone public et données du registre du commerce.",
+  dt1p:"À partir de {D}",
+  dt2t:"Cartographie de marché sur mesure",
+  dt2d:"Nous définissons avec vous votre client idéal et vous livrons uniquement les entreprises qui correspondent, classées par potentiel.",
+  dt2p:"À partir de {DM}",
+  dt3t:"Nettoyage et enrichissement",
+  dt3d:"Nous complétons et nettoyons votre liste d'entreprises existante : sites web, secteurs, tailles, entreprises fermées et doublons.",
+  dt3p:"{E} / 1 000 entreprises",
+  dt4t:"Mise à jour mensuelle",
+  dt4d:"Votre base toujours à jour : chaque mois, nous vous envoyons les nouvelles entreprises, les changements et les fermetures.",
+  dt4p:"{U} / mois",
+  dt_inc:"Ce qui est inclus",
+  dti1:"Sources officielles et publiques : registres du commerce et site web de chaque entreprise",
+  dti2:"Uniquement des données d'entreprises, sans données personnelles : conforme au RGPD",
+  dti3:"Sous Excel ou CSV, prêt à importer dans votre CRM",
+  dti4:"Les données vous appartiennent pour toujours, sans licence ni renouvellement",
+  dt_free:"Demandez un échantillon gratuit de 50 entreprises de votre marché avant d'acheter.",
+  df_need:"De quoi avez-vous besoin ?",
+  df_o1:"Échantillon gratuit de 50 entreprises",
+  df_country:"Pays",
+  df_sector:"Secteur",
+  df_size:"Taille d'entreprise",
+  df_s0:"Toutes tailles",
+  df_s1:"1 à 10 salariés",
+  df_s2:"11 à 50 salariés",
+  df_s3:"51 à 200 salariés",
+  df_s4:"Plus de 200 salariés",
+  df_send:"Demander un échantillon ou un devis",
+  df_thanks:"Bien reçu ! Nous vous répondons sous 24 heures ouvrées.",
+  nav_data:"Données",
+  cal_open:"Vous ne voyez pas le calendrier ? Ouvrez-le ici"
 };
 const IT = {
   nav_how:"Come funziona", nav_people:"Persone", nav_plans:"Prezzi", nav_faq:"FAQ",
@@ -1765,7 +1917,42 @@ const IT = {
   k3_note:"Come calcoliamo: (stipendio + contributi a carico dell'azienda) ÷ 12 + strumenti. Il primo anno conta 3 mesi di avviamento a metà rendimento. Esclusi selezione, formazione e tempo del responsabile. È una stima, non una promessa di risultati.",
   k3_src:"Valori iniziali in base al tuo paese. Stipendio fisso medio di un SDR: Spagna 24.729 €, Francia 37.974 €, Paesi Bassi 36.562 €, Irlanda 32.085 €, Regno Unito £29.462, USA $51.244 (Payscale, 2026); Germania 36.000 € (JOIN, 2026); Italia 36.020 € (WorldSalaries, 2026). Contributi aziendali: Spagna 32 % (Ordine PJC/297/2026); Regno Unito 15 % di National Insurance oltre £5.000 (HMRC); USA ≈43 % in benefit (BLS); Francia ≈43 % (TopSource, 2026); Italia ≈30 % (TopSource, 2026); Paesi Bassi ≈27,65 %, Germania ≈21 % e Irlanda 11,4 % di PRSI (HTLC, 2026). Avviamento di 3 mesi e mediana di 10 riunioni al mese: The Bridge Group, 2025.",
   rp_h2:"La tua analisi di mercato",
-  rp_tag:"In 24 h"
+  rp_tag:"In 24 h",
+  dt_kicker:"Nortly Data",
+  dt_title:"Le aziende del tuo mercato, in un Excel pronto per vendere",
+  dt_sub:"Se il tuo team preferisce fare prospezione da solo, ti diamo la materia prima: database di aziende verificati e aggiornati, di qualsiasi paese e settore.",
+  dt1t:"Database per settore e paese",
+  dt1d:"Tutte le aziende di un settore nel paese che scegli: nome, sito web, settore, dimensione, sede, telefono pubblico e dati del registro delle imprese.",
+  dt1p:"Da {D}",
+  dt2t:"Mappa di mercato su misura",
+  dt2d:"Definiamo con te il tuo cliente ideale e ti consegniamo solo le aziende in linea, ordinate per potenziale.",
+  dt2p:"Da {DM}",
+  dt3t:"Pulizia e arricchimento",
+  dt3d:"Completiamo e puliamo la lista di aziende che hai già: siti web, settori, dimensioni, aziende chiuse e duplicati.",
+  dt3p:"{E} / 1.000 aziende",
+  dt4t:"Aggiornamento mensile",
+  dt4d:"Il tuo database sempre aggiornato: ogni mese ti inviamo le nuove aziende, le modifiche e le chiusure.",
+  dt4p:"{U} / mese",
+  dt_inc:"Cosa include",
+  dti1:"Fonti ufficiali e pubbliche: registri delle imprese e sito web di ogni azienda",
+  dti2:"Solo dati aziendali, nessun dato personale: conforme al GDPR",
+  dti3:"In Excel o CSV, pronto da importare nel tuo CRM",
+  dti4:"I dati sono tuoi per sempre, senza licenze né rinnovi",
+  dt_free:"Chiedi un campione gratuito di 50 aziende del tuo mercato prima di acquistare.",
+  df_need:"Di cosa hai bisogno?",
+  df_o1:"Campione gratuito di 50 aziende",
+  df_country:"Paese o paesi",
+  df_sector:"Settore",
+  df_size:"Dimensione aziendale",
+  df_s0:"Qualsiasi dimensione",
+  df_s1:"1–10 dipendenti",
+  df_s2:"11–50 dipendenti",
+  df_s3:"51–200 dipendenti",
+  df_s4:"Più di 200 dipendenti",
+  df_send:"Richiedi campione o preventivo",
+  df_thanks:"Ricevuto! Ti rispondiamo entro 24 ore lavorative.",
+  nav_data:"Dati",
+  cal_open:"Non vedi il calendario? Aprilo qui"
 };
 const DE = {
   nav_how:"So funktioniert's", nav_people:"Menschen", nav_plans:"Preise", nav_faq:"FAQ",
@@ -2094,7 +2281,42 @@ const DE = {
   k3_note:"So rechnen wir: (Gehalt + Arbeitgeberanteil) ÷ 12 + Tools. Das erste Jahr enthält 3 Monate Einarbeitung bei halber Leistung. Ohne Recruiting, Schulung und Zeit der Führungskraft. Eine Schätzung, keine Ergebnisgarantie.",
   k3_src:"Startwerte für Ihr Land. Durchschnittliches SDR-Fixgehalt: Spanien 24.729 €, Frankreich 37.974 €, Niederlande 36.562 €, Irland 32.085 €, Großbritannien £29.462, USA $51.244 (Payscale, 2026); Deutschland 36.000 € (JOIN, 2026); Italien 36.020 € (WorldSalaries, 2026). Arbeitgeberanteil: Spanien 32 % (Verordnung PJC/297/2026); Großbritannien 15 % National Insurance über £5.000 (HMRC); USA ≈43 % Zusatzleistungen (BLS); Frankreich ≈43 % (TopSource, 2026); Italien ≈30 % (TopSource, 2026); Niederlande ≈27,65 %, Deutschland ≈21 % und Irland 11,4 % PRSI (HTLC, 2026). 3 Monate Einarbeitung und Median von 10 Terminen pro Monat: The Bridge Group, 2025.",
   rp_h2:"Ihre Marktanalyse",
-  rp_tag:"In 24 Std."
+  rp_tag:"In 24 Std.",
+  dt_kicker:"Nortly Data",
+  dt_title:"Die Unternehmen Ihres Marktes, in einer Excel-Liste bereit für den Vertrieb",
+  dt_sub:"Wenn Ihr Team lieber selbst akquiriert, liefern wir das Rohmaterial: geprüfte, aktuelle Unternehmensdatenbanken für jedes Land und jede Branche.",
+  dt1t:"Datenbank nach Branche und Land",
+  dt1d:"Alle Unternehmen einer Branche im Land Ihrer Wahl: Name, Website, Branche, Größe, Standort, öffentliche Telefonnummer und Handelsregisterdaten.",
+  dt1p:"Ab {D}",
+  dt2t:"Individuelle Marktkarte",
+  dt2d:"Wir definieren mit Ihnen Ihren Idealkunden und liefern nur die passenden Unternehmen, nach Potenzial sortiert.",
+  dt2p:"Ab {DM}",
+  dt3t:"Bereinigung und Anreicherung",
+  dt3d:"Wir vervollständigen und bereinigen Ihre bestehende Unternehmensliste: Websites, Branchen, Größen, geschlossene Firmen und Dubletten.",
+  dt3p:"{E} / 1.000 Unternehmen",
+  dt4t:"Monatliche Aktualisierung",
+  dt4d:"Ihre Datenbank immer aktuell: Jeden Monat schicken wir Ihnen neue Unternehmen, Änderungen und Schließungen.",
+  dt4p:"{U} / Monat",
+  dt_inc:"Was enthalten ist",
+  dti1:"Offizielle und öffentliche Quellen: Handelsregister und die Website jedes Unternehmens",
+  dti2:"Nur Unternehmensdaten, keine personenbezogenen Daten: DSGVO-konform",
+  dti3:"Als Excel oder CSV, bereit für den Import in Ihr CRM",
+  dti4:"Die Daten gehören Ihnen für immer, ohne Lizenzen oder Verlängerungen",
+  dt_free:"Fordern Sie vor dem Kauf eine kostenlose Stichprobe mit 50 Unternehmen Ihres Marktes an.",
+  df_need:"Was brauchen Sie?",
+  df_o1:"Kostenlose Stichprobe mit 50 Unternehmen",
+  df_country:"Land oder Länder",
+  df_sector:"Branche",
+  df_size:"Unternehmensgröße",
+  df_s0:"Jede Größe",
+  df_s1:"1–10 Mitarbeitende",
+  df_s2:"11–50 Mitarbeitende",
+  df_s3:"51–200 Mitarbeitende",
+  df_s4:"Mehr als 200 Mitarbeitende",
+  df_send:"Stichprobe oder Angebot anfordern",
+  df_thanks:"Erhalten! Wir antworten innerhalb von 24 Arbeitsstunden.",
+  nav_data:"Daten",
+  cal_open:"Kalender nicht sichtbar? Hier öffnen"
 };
 const ES = {};
 document.querySelectorAll('[data-i18n]').forEach(el => ES[el.dataset.i18n] = el.textContent);
@@ -2124,10 +2346,10 @@ setTimeout(() => document.getElementById('intro').classList.add('gone'), reduce 
 
 // ===== Precios por mercado (según el país del visitante, detectado por IP en Netlify) =====
 const MARKETS = {
-  es: { cur:'EUR', m:149, mo:1990, t:3000, i:690,  d:490 },
-  eu: { cur:'EUR', m:290, mo:2490, t:5000, i:990,  d:690 },
-  uk: { cur:'GBP', m:275, mo:2490, t:5000, i:890,  d:590 },
-  us: { cur:'USD', m:350, mo:3900, t:7000, i:1490, d:790 }
+  es: { cur:'EUR', m:149, mo:1990, t:3000, i:690,  d:490, dm:790,  e:190, u:290 },
+  eu: { cur:'EUR', m:290, mo:2490, t:5000, i:990,  d:690, dm:990,  e:290, u:390 },
+  uk: { cur:'GBP', m:275, mo:2490, t:5000, i:890,  d:590, dm:890,  e:250, u:350 },
+  us: { cur:'USD', m:350, mo:3900, t:7000, i:1490, d:790, dm:1290, e:350, u:490 }
 };
 // Calculadora: salario medio de un SDR (fijo) y cargas de la empresa por país. Fuentes en la nota de la calculadora.
 const COUNTRY = {
@@ -2159,7 +2381,7 @@ function fillPrices(){
   document.querySelectorAll('[data-tpl]').forEach(el => {
     const t = el.dataset.i18n ? (dict[el.dataset.i18n] ?? ES[el.dataset.i18n]) : (el._t || (el._t = el.textContent));
     el.textContent = t.replace(/\{MO\}/g, fmt(mk.mo, mk.cur)).replace(/\{M\}/g, fmt(mk.m, mk.cur)).replace(/\{T\}/g, fmt(mk.t, mk.cur))
-      .replace(/\{I\}/g, fmt(mk.i, mk.cur)).replace(/\{D\}/g, fmt(mk.d, mk.cur)).replace(/\{C\}/g, sym);
+      .replace(/\{I\}/g, fmt(mk.i, mk.cur)).replace(/\{DM\}/g, fmt(mk.dm, mk.cur)).replace(/\{D\}/g, fmt(mk.d, mk.cur)).replace(/\{E\}/g, fmt(mk.e, mk.cur)).replace(/\{U\}/g, fmt(mk.u, mk.cur)).replace(/\{C\}/g, sym);
   });
 }
 function initMarket(){
