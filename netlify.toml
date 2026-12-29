@@ -1,40 +1,26 @@
 [build]
   publish = "."
 
-# Páginas de la web principal: misma página, cada una muestra su contenido
-[[redirects]]
-  from = "/servicios"
-  to = "/index.html"
-  status = 200
-[[redirects]]
-  from = "/precios"
-  to = "/index.html"
-  status = 200
-[[redirects]]
-  from = "/garantias"
-  to = "/index.html"
-  status = 200
-[[redirects]]
-  from = "/datos"
-  to = "/index.html"
-  status = 200
-[[redirects]]
-  from = "/recursos"
-  to = "/index.html"
-  status = 200
-[[redirects]]
-  from = "/preguntas"
-  to = "/index.html"
-  status = 200
-[[redirects]]
-  from = "/agendar"
-  to = "/index.html"
-  status = 200
+# Nueva web: cada pestaña es su propia página (carpeta con index.html).
+# El código fuente está en web-src/ (npm run build regenera los HTML).
+
+# Direcciones antiguas que ya no son página propia
 [[redirects]]
   from = "/analisis"
-  to = "/index.html"
-  status = 200
+  to = "/#analisis"
+  status = 301
 [[redirects]]
   from = "/calculadora"
-  to = "/index.html"
-  status = 200
+  to = "/precios#calculadora"
+  status = 301
+[[redirects]]
+  from = "/recursos"
+  to = "/guia-email-b2b"
+  status = 301
+
+# El código fuente no se publica
+[[redirects]]
+  from = "/web-src/*"
+  to = "/404.html"
+  status = 404
+  force = true
