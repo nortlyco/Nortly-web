@@ -17,7 +17,7 @@ export const SEC_CSS = `
 .scene{position:relative;height:580px;--mx:0;--my:0}
 .ly{position:absolute;will-change:transform;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .ly-photo{right:0;top:0;width:84%;transform:translate3d(calc(var(--mx)*-10px),calc(var(--my)*-8px),0)}
-.ly-photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:46% 50%;border-radius:4px}
+.ly-photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%;border-radius:4px}
 .ly-photo .chair{position:absolute;right:14px;bottom:14px;background:#07080D;color:#F4F5F8;font-size:10px;letter-spacing:.12em;padding:8px 10px;border-left:2px solid #B9A4F0}
 .ly-week{left:0;top:200px;width:210px;transform:translate3d(calc(var(--mx)*22px),calc(var(--my)*16px),0)}
 .wk{background:#0D0F17;border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:16px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
@@ -272,7 +272,7 @@ export function Hero({ cc }: { cc: string }) {
           <p className="proof">{fill(t("Desde {M} por reunión celebrada."), { M: f(mk.m) })}</p>
         </div>
         <div className="scene" ref={sceneRef} aria-hidden="true">
-          <div className="ly ly-photo"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O6ru5htN7RLXi0OZ3hH9VOGTZ0/419e5f79-b57c-412d-8426-80de58f99df9.webp" alt="" /><span className="chair mo">{t("REUNIÓN CON QUIEN DECIDE")}</span></div>
+          <div className="ly ly-photo"><img src="https://images.unsplash.com/photo-1758691737543-09a1b2b715fa?w=1200&h=1200&fit=crop&q=80&auto=format" alt="" /><span className="chair mo">{t("REUNIÓN CON QUIEN DECIDE")}</span></div>
           <div className="ly ly-week"><div className="wk"><p className="mo"><span>{t("TU SEMANA")}</span><span>{t("EJEMPLO")}</span></p>
             <ul>{days.map(([d, x, delay]) => <li key={d}><b className="mo" style={{ fontWeight: 400 }}>{t(d)}</b><span>{x && <i style={{ animationDelay: delay + "s" }}>{x}</i>}</span></li>)}</ul>
           </div></div>
